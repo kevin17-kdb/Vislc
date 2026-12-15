@@ -1,0 +1,26 @@
+{
+  "batchId": "batch-3-trees-graphs-dp",
+  "remainingDedicatedTargetCount": 132,
+  "nextSlugs": [
+    "median-of-two-sorted-arrays",
+    "merge-k-sorted-lists",
+    "find-the-index-of-the-first-occurrence-in-a-string",
+    "combination-sum-ii",
+    "first-missing-positive",
+    "multiply-strings",
+    "jump-game-ii",
+    "group-anagrams",
+    "powx-n",
+    "n-queens",
+    "insert-interval",
+    "unique-paths",
+    "plus-one",
+    "edit-distance",
+    "set-matrix-zeroes",
+    "search-a-2d-matrix",
+    "sort-colors",
+    "combinations",
+    "subsets",
+    "word-search"
+  ]
+}

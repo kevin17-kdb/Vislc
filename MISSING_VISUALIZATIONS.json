@@ -1,0 +1,247 @@
+{
+  "generatedAt": "2026-12-12T04:56:47.623Z",
+  "note": "Indexed problems currently using shared pattern previews rather than bespoke problem-specific scenes.",
+  "count": 132,
+  "nextPriorityBatch": [
+    {
+      "id": 4,
+      "slug": "median-of-two-sorted-arrays",
+      "title": "Median of Two Sorted Arrays",
+      "patternSlug": "binary-search-answer"
+    },
+    {
+      "id": 23,
+      "slug": "merge-k-sorted-lists",
+      "title": "Merge k Sorted Lists",
+      "patternSlug": "top-k-heaps"
+    },
+    {
+      "id": 28,
+      "slug": "find-the-index-of-the-first-occurrence-in-a-string",
+      "title": "Find Index of First Occurrence (KMP / StrStr)",
+      "patternSlug": "kmp-string-matching"
+    },
+    {
+      "id": 40,
+      "slug": "combination-sum-ii",
+      "title": "Combination Sum II",
+      "patternSlug": "backtracking"
+    },
+    {
+      "id": 41,
+      "slug": "first-missing-positive",
+      "title": "First Missing Positive",
+      "patternSlug": "cyclic-sort"
+    },
+    {
+      "id": 43,
+      "slug": "multiply-strings",
+      "title": "Multiply Strings",
+      "patternSlug": "two-pointers"
+    },
+    {
+      "id": 45,
+      "slug": "jump-game-ii",
+      "title": "Jump Game II",
+      "patternSlug": "greedy-vs-dp"
+    },
+    {
+      "id": 49,
+      "slug": "group-anagrams",
+      "title": "Group Anagrams",
+      "patternSlug": "frequency-hashing"
+    },
+    {
+      "id": 50,
+      "slug": "powx-n",
+      "title": "Pow(x, n) (Binary Exponentiation)",
+      "patternSlug": "binary-search-answer"
+    },
+    {
+      "id": 51,
+      "slug": "n-queens",
+      "title": "N-Queens",
+      "patternSlug": "backtracking"
+    },
+    {
+      "id": 57,
+      "slug": "insert-interval",
+      "title": "Insert Interval",
+      "patternSlug": "merge-intervals"
+    },
+    {
+      "id": 62,
+      "slug": "unique-paths",
+      "title": "Unique Paths",
+      "patternSlug": "dp-1d-2d"
+    },
+    {
+      "id": 66,
+      "slug": "plus-one",
+      "title": "Plus One",
+      "patternSlug": "two-pointers"
+    },
+    {
+      "id": 72,
+      "slug": "edit-distance",
+      "title": "Edit Distance",
+      "patternSlug": "dp-1d-2d"
+    },
+    {
+      "id": 73,
+      "slug": "set-matrix-zeroes",
+      "title": "Set Matrix Zeroes",
+      "patternSlug": "frequency-hashing"
+    },
+    {
+      "id": 74,
+      "slug": "search-a-2d-matrix",
+      "title": "Search a 2D Matrix",
+      "patternSlug": "binary-search-answer"
+    },
+    {
+      "id": 75,
+      "slug": "sort-colors",
+      "title": "Sort Colors (Dutch National Flag)",
+      "patternSlug": "two-pointers"
+    },
+    {
+      "id": 77,
+      "slug": "combinations",
+      "title": "Combinations",
+      "patternSlug": "backtracking"
+    },
+    {
+      "id": 78,
+      "slug": "subsets",
+      "title": "Subsets",
+      "patternSlug": "backtracking"
+    },
+    {
+      "id": 79,
+      "slug": "word-search",
+      "title": "Word Search",
+      "patternSlug": "backtracking"
+    },
+    {
+      "id": 90,
+      "slug": "subsets-ii",
+      "title": "Subsets II (With Duplicates)",
+      "patternSlug": "backtracking"
+    },
+    {
+      "id": 91,
+      "slug": "decode-ways",
+      "title": "Decode Ways",
+      "patternSlug": "dp-1d-2d"
+    },
+    {
+      "id": 98,
+      "slug": "validate-binary-search-tree",
+      "title": "Validate Binary Search Tree",
+      "patternSlug": "tree-bfs-dfs"
+    },
+    {
+      "id": 100,
+      "slug": "same-tree",
+      "title": "Same Tree",
+      "patternSlug": "tree-bfs-dfs"
+    },
+    {
+      "id": 102,
+      "slug": "binary-tree-level-order-traversal",
+      "title": "Binary Tree Level Order Traversal",
+      "patternSlug": "tree-bfs-dfs"
+    },
+    {
+      "id": 104,
+      "slug": "maximum-depth-of-binary-tree",
+      "title": "Maximum Depth of Binary Tree",
+      "patternSlug": "tree-bfs-dfs"
+    },
+    {
+      "id": 105,
+      "slug": "construct-binary-tree-from-preorder-and-inorder-traversal",
+      "title": "Construct Binary Tree from Preorder and Inorder",
+      "patternSlug": "tree-bfs-dfs"
+    },
+    {
+      "id": 110,
+      "slug": "balanced-binary-tree",
+      "title": "Balanced Binary Tree",
+      "patternSlug": "tree-bfs-dfs"
+    },
+    {
+      "id": 114,
+      "slug": "flatten-binary-tree-to-linked-list",
+      "title": "Flatten Binary Tree to Linked List",
+      "patternSlug": "tree-bfs-dfs"
+    },
+    {
+      "id": 115,
+      "slug": "distinct-subsequences",
+      "title": "Distinct Subsequences",
+      "patternSlug": "dp-1d-2d"
+    },
+    {
+      "id": 118,
+      "slug": "pascals-triangle",
+      "title": "Pascal's Triangle",
+      "patternSlug": "dp-1d-2d"
+    },
+    {
+      "id": 124,
+      "slug": "binary-tree-maximum-path-sum",
+      "title": "Binary Tree Maximum Path Sum",
+      "patternSlug": "tree-bfs-dfs"
+    },
+    {
+      "id": 125,
+      "slug": "valid-palindrome",
+      "title": "Valid Palindrome",
+      "patternSlug": "two-pointers"
+    },
+    {
+      "id": 127,
+      "slug": "word-ladder",
+      "title": "Word Ladder",
+      "patternSlug": "graph-bfs-dfs"
+    },
+    {
+      "id": 128,
+      "slug": "longest-consecutive-sequence",
+      "title": "Longest Consecutive Sequence",
+      "patternSlug": "frequency-hashing"
+    },
+    {
+      "id": 130,
+      "slug": "surrounded-regions",
+      "title": "Surrounded Regions",
+      "patternSlug": "graph-bfs-dfs"
+    },
+    {
+      "id": 131,
+      "slug": "palindrome-partitioning",
+      "title": "Palindrome Partitioning",
+      "patternSlug": "backtracking"
+    },
+    {
+      "id": 133,
+      "slug": "clone-graph",
+      "title": "Clone Graph",
+      "patternSlug": "graph-bfs-dfs"
+    },
+    {
+      "id": 134,
+      "slug": "gas-station",
+      "title": "Gas Station",
+      "patternSlug": "greedy-vs-dp"
+    },
+    {
+      "id": 136,
+      "slug": "single-number",
+      "title": "Single Number",
+      "patternSlug": "bit-manipulation"
+    }
+  ]
+}

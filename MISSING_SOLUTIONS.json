@@ -1,0 +1,487 @@
+{
+  "generatedAt": "2026-12-12T04:56:47.623Z",
+  "note": "Seeds with multi-language placeholder comments (// Apply <pattern>) pending full tested C++/Java/C# implementations.",
+  "count": 128,
+  "problems": [
+    {
+      "id": 2,
+      "slug": "add-two-numbers",
+      "title": "Add Two Numbers",
+      "patternSlug": "fast-slow-pointers"
+    },
+    {
+      "id": 5,
+      "slug": "longest-palindromic-substring",
+      "title": "Longest Palindromic Substring",
+      "patternSlug": "two-pointers"
+    },
+    {
+      "id": 7,
+      "slug": "reverse-integer",
+      "title": "Reverse Integer",
+      "patternSlug": "bit-manipulation"
+    },
+    {
+      "id": 14,
+      "slug": "longest-common-prefix",
+      "title": "Longest Common Prefix",
+      "patternSlug": "kmp-string-matching"
+    },
+    {
+      "id": 17,
+      "slug": "letter-combinations-of-a-phone-number",
+      "title": "Letter Combinations of a Phone Number",
+      "patternSlug": "backtracking"
+    },
+    {
+      "id": 19,
+      "slug": "remove-nth-node-from-end-of-list",
+      "title": "Remove Nth Node From End of List",
+      "patternSlug": "fast-slow-pointers"
+    },
+    {
+      "id": 21,
+      "slug": "merge-two-sorted-lists",
+      "title": "Merge Two Sorted Lists",
+      "patternSlug": "fast-slow-pointers"
+    },
+    {
+      "id": 22,
+      "slug": "generate-parentheses",
+      "title": "Generate Parentheses",
+      "patternSlug": "backtracking"
+    },
+    {
+      "id": 23,
+      "slug": "merge-k-sorted-lists",
+      "title": "Merge k Sorted Lists",
+      "patternSlug": "top-k-heaps"
+    },
+    {
+      "id": 26,
+      "slug": "remove-duplicates-from-sorted-array",
+      "title": "Remove Duplicates from Sorted Array",
+      "patternSlug": "two-pointers"
+    },
+    {
+      "id": 36,
+      "slug": "valid-sudoku",
+      "title": "Valid Sudoku",
+      "patternSlug": "frequency-hashing"
+    },
+    {
+      "id": 39,
+      "slug": "combination-sum",
+      "title": "Combination Sum",
+      "patternSlug": "backtracking"
+    },
+    {
+      "id": 40,
+      "slug": "combination-sum-ii",
+      "title": "Combination Sum II",
+      "patternSlug": "backtracking"
+    },
+    {
+      "id": 41,
+      "slug": "first-missing-positive",
+      "title": "First Missing Positive",
+      "patternSlug": "cyclic-sort"
+    },
+    {
+      "id": 43,
+      "slug": "multiply-strings",
+      "title": "Multiply Strings",
+      "patternSlug": "two-pointers"
+    },
+    {
+      "id": 45,
+      "slug": "jump-game-ii",
+      "title": "Jump Game II",
+      "patternSlug": "greedy-vs-dp"
+    },
+    {
+      "id": 48,
+      "slug": "rotate-image",
+      "title": "Rotate Image 90°",
+      "patternSlug": "two-pointers"
+    },
+    {
+      "id": 49,
+      "slug": "group-anagrams",
+      "title": "Group Anagrams",
+      "patternSlug": "frequency-hashing"
+    },
+    {
+      "id": 50,
+      "slug": "powx-n",
+      "title": "Pow(x, n) (Binary Exponentiation)",
+      "patternSlug": "binary-search-answer"
+    },
+    {
+      "id": 51,
+      "slug": "n-queens",
+      "title": "N-Queens",
+      "patternSlug": "backtracking"
+    },
+    {
+      "id": 54,
+      "slug": "spiral-matrix",
+      "title": "Spiral Matrix",
+      "patternSlug": "two-pointers"
+    },
+    {
+      "id": 55,
+      "slug": "jump-game",
+      "title": "Jump Game",
+      "patternSlug": "greedy-vs-dp"
+    },
+    {
+      "id": 62,
+      "slug": "unique-paths",
+      "title": "Unique Paths",
+      "patternSlug": "dp-1d-2d"
+    },
+    {
+      "id": 66,
+      "slug": "plus-one",
+      "title": "Plus One",
+      "patternSlug": "two-pointers"
+    },
+    {
+      "id": 72,
+      "slug": "edit-distance",
+      "title": "Edit Distance",
+      "patternSlug": "dp-1d-2d"
+    },
+    {
+      "id": 73,
+      "slug": "set-matrix-zeroes",
+      "title": "Set Matrix Zeroes",
+      "patternSlug": "frequency-hashing"
+    },
+    {
+      "id": 74,
+      "slug": "search-a-2d-matrix",
+      "title": "Search a 2D Matrix",
+      "patternSlug": "binary-search-answer"
+    },
+    {
+      "id": 75,
+      "slug": "sort-colors",
+      "title": "Sort Colors (Dutch National Flag)",
+      "patternSlug": "two-pointers"
+    },
+    {
+      "id": 77,
+      "slug": "combinations",
+      "title": "Combinations",
+      "patternSlug": "backtracking"
+    },
+    {
+      "id": 79,
+      "slug": "word-search",
+      "title": "Word Search",
+      "patternSlug": "backtracking"
+    },
+    {
+      "id": 90,
+      "slug": "subsets-ii",
+      "title": "Subsets II (With Duplicates)",
+      "patternSlug": "backtracking"
+    },
+    {
+      "id": 91,
+      "slug": "decode-ways",
+      "title": "Decode Ways",
+      "patternSlug": "dp-1d-2d"
+    },
+    {
+      "id": 100,
+      "slug": "same-tree",
+      "title": "Same Tree",
+      "patternSlug": "tree-bfs-dfs"
+    },
+    {
+      "id": 104,
+      "slug": "maximum-depth-of-binary-tree",
+      "title": "Maximum Depth of Binary Tree",
+      "patternSlug": "tree-bfs-dfs"
+    },
+    {
+      "id": 105,
+      "slug": "construct-binary-tree-from-preorder-and-inorder-traversal",
+      "title": "Construct Binary Tree from Preorder and Inorder",
+      "patternSlug": "tree-bfs-dfs"
+    },
+    {
+      "id": 110,
+      "slug": "balanced-binary-tree",
+      "title": "Balanced Binary Tree",
+      "patternSlug": "tree-bfs-dfs"
+    },
+    {
+      "id": 114,
+      "slug": "flatten-binary-tree-to-linked-list",
+      "title": "Flatten Binary Tree to Linked List",
+      "patternSlug": "tree-bfs-dfs"
+    },
+    {
+      "id": 115,
+      "slug": "distinct-subsequences",
+      "title": "Distinct Subsequences",
+      "patternSlug": "dp-1d-2d"
+    },
+    {
+      "id": 118,
+      "slug": "pascals-triangle",
+      "title": "Pascal's Triangle",
+      "patternSlug": "dp-1d-2d"
+    },
+    {
+      "id": 124,
+      "slug": "binary-tree-maximum-path-sum",
+      "title": "Binary Tree Maximum Path Sum",
+      "patternSlug": "tree-bfs-dfs"
+    },
+    {
+      "id": 125,
+      "slug": "valid-palindrome",
+      "title": "Valid Palindrome",
+      "patternSlug": "two-pointers"
+    },
+    {
+      "id": 127,
+      "slug": "word-ladder",
+      "title": "Word Ladder",
+      "patternSlug": "graph-bfs-dfs"
+    },
+    {
+      "id": 128,
+      "slug": "longest-consecutive-sequence",
+      "title": "Longest Consecutive Sequence",
+      "patternSlug": "frequency-hashing"
+    },
+    {
+      "id": 130,
+      "slug": "surrounded-regions",
+      "title": "Surrounded Regions",
+      "patternSlug": "graph-bfs-dfs"
+    },
+    {
+      "id": 131,
+      "slug": "palindrome-partitioning",
+      "title": "Palindrome Partitioning",
+      "patternSlug": "backtracking"
+    },
+    {
+      "id": 133,
+      "slug": "clone-graph",
+      "title": "Clone Graph",
+      "patternSlug": "graph-bfs-dfs"
+    },
+    {
+      "id": 134,
+      "slug": "gas-station",
+      "title": "Gas Station",
+      "patternSlug": "greedy-vs-dp"
+    },
+    {
+      "id": 143,
+      "slug": "reorder-list",
+      "title": "Reorder List",
+      "patternSlug": "fast-slow-pointers"
+    },
+    {
+      "id": 150,
+      "slug": "evaluate-reverse-polish-notation",
+      "title": "Evaluate Reverse Polish Notation",
+      "patternSlug": "monotonic-stack"
+    },
+    {
+      "id": 152,
+      "slug": "maximum-product-subarray",
+      "title": "Maximum Product Subarray",
+      "patternSlug": "kadane"
+    },
+    {
+      "id": 153,
+      "slug": "find-minimum-in-rotated-sorted-array",
+      "title": "Find Minimum in Rotated Sorted Array",
+      "patternSlug": "binary-search-answer"
+    },
+    {
+      "id": 155,
+      "slug": "min-stack",
+      "title": "Min Stack",
+      "patternSlug": "monotonic-stack"
+    },
+    {
+      "id": 169,
+      "slug": "majority-element",
+      "title": "Majority Element (Boyer-Moore)",
+      "patternSlug": "frequency-hashing"
+    },
+    {
+      "id": 177,
+      "slug": "nth-highest-salary",
+      "title": "Nth Highest Salary (SQL)",
+      "patternSlug": "top-k-heaps"
+    },
+    {
+      "id": 178,
+      "slug": "rank-scores",
+      "title": "Rank Scores (SQL)",
+      "patternSlug": "top-k-heaps"
+    },
+    {
+      "id": 180,
+      "slug": "consecutive-numbers",
+      "title": "Consecutive Numbers (SQL)",
+      "patternSlug": "sliding-window"
+    },
+    {
+      "id": 185,
+      "slug": "department-top-three-salaries",
+      "title": "Department Top Three Salaries (SQL)",
+      "patternSlug": "top-k-heaps"
+    },
+    {
+      "id": 189,
+      "slug": "rotate-array",
+      "title": "Rotate Array",
+      "patternSlug": "two-pointers"
+    },
+    {
+      "id": 190,
+      "slug": "reverse-bits",
+      "title": "Reverse Bits",
+      "patternSlug": "bit-manipulation"
+    },
+    {
+      "id": 191,
+      "slug": "number-of-1-bits",
+      "title": "Number of 1 Bits",
+      "patternSlug": "bit-manipulation"
+    },
+    {
+      "id": 197,
+      "slug": "rising-temperature",
+      "title": "Rising Temperature (SQL)",
+      "patternSlug": "frequency-hashing"
+    },
+    {
+      "id": 199,
+      "slug": "binary-tree-right-side-view",
+      "title": "Binary Tree Right Side View",
+      "patternSlug": "tree-bfs-dfs"
+    },
+    {
+      "id": 202,
+      "slug": "happy-number",
+      "title": "Happy Number",
+      "patternSlug": "fast-slow-pointers"
+    },
+    {
+      "id": 210,
+      "slug": "course-schedule-ii",
+      "title": "Course Schedule II",
+      "patternSlug": "topological-sort"
+    },
+    {
+      "id": 211,
+      "slug": "design-add-and-search-words-data-structure",
+      "title": "Design Add and Search Words (Wildcard Trie)",
+      "patternSlug": "kmp-string-matching"
+    },
+    {
+      "id": 212,
+      "slug": "word-search-ii",
+      "title": "Word Search II",
+      "patternSlug": "kmp-string-matching"
+    },
+    {
+      "id": 213,
+      "slug": "house-robber-ii",
+      "title": "House Robber II (Circular)",
+      "patternSlug": "dp-1d-2d"
+    },
+    {
+      "id": 219,
+      "slug": "contains-duplicate-ii",
+      "title": "Contains Duplicate II",
+      "patternSlug": "sliding-window"
+    },
+    {
+      "id": 226,
+      "slug": "invert-binary-tree",
+      "title": "Invert Binary Tree",
+      "patternSlug": "tree-bfs-dfs"
+    },
+    {
+      "id": 230,
+      "slug": "kth-smallest-element-in-a-bst",
+      "title": "Kth Smallest Element in a BST",
+      "patternSlug": "tree-bfs-dfs"
+    },
+    {
+      "id": 235,
+      "slug": "lowest-common-ancestor-of-a-binary-search-tree",
+      "title": "Lowest Common Ancestor of a BST",
+      "patternSlug": "tree-bfs-dfs"
+    },
+    {
+      "id": 239,
+      "slug": "sliding-window-maximum",
+      "title": "Sliding Window Maximum",
+      "patternSlug": "monotonic-stack"
+    },
+    {
+      "id": 253,
+      "slug": "meeting-rooms-ii",
+      "title": "Meeting Rooms II (Min Rooms)",
+      "patternSlug": "merge-intervals"
+    },
+    {
+      "id": 261,
+      "slug": "graph-valid-tree",
+      "title": "Graph Valid Tree",
+      "patternSlug": "union-find"
+    },
+    {
+      "id": 269,
+      "slug": "alien-dictionary",
+      "title": "Alien Dictionary",
+      "patternSlug": "topological-sort"
+    },
+    {
+      "id": 283,
+      "slug": "move-zeroes",
+      "title": "Move Zeroes",
+      "patternSlug": "two-pointers"
+    },
+    {
+      "id": 287,
+      "slug": "find-the-duplicate-number",
+      "title": "Find the Duplicate Number",
+      "patternSlug": "fast-slow-pointers"
+    },
+    {
+      "id": 297,
+      "slug": "serialize-and-deserialize-binary-tree",
+      "title": "Serialize and Deserialize Binary Tree",
+      "patternSlug": "tree-bfs-dfs"
+    },
+    {
+      "id": 303,
+      "slug": "range-sum-query-immutable",
+      "title": "Range Sum Query - Immutable",
+      "patternSlug": "prefix-sum"
+    },
+    {
+      "id": 309,
+      "slug": "best-time-to-buy-and-sell-stock-with-cooldown",
+      "title": "Stock With Cooldown",
+      "patternSlug": "dp-1d-2d"
+    }
+  ]
+}

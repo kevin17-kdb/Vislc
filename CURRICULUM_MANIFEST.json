@@ -1,0 +1,259 @@
+{
+  "version": "1.0.0",
+  "project": "VisLc (AlgoVerse)",
+  "lastUpdated": "2026-12-11",
+  "phases": [
+    {
+      "id": "phase-1",
+      "title": "Foundation, Glass UI & Universal Visualization Engine",
+      "status": "implemented",
+      "modules": [
+        {
+          "slug": "sliding-window",
+          "title": "Sliding Window Laboratory",
+          "category": "DSA Patterns",
+          "difficulty": "Easy -> Medium",
+          "renderer": "ArrayPointerRenderer",
+          "status": "implemented",
+          "route": "/labs/sliding-window",
+          "features": ["Fixed & Variable Window", "Custom Array + k/Target", "Brute-Force vs Optimal O(n) Comparison", "Prediction Mode"]
+        },
+        {
+          "slug": "binary-search",
+          "title": "Binary Search Laboratory",
+          "category": "Searching & Patterns",
+          "difficulty": "Easy",
+          "renderer": "ArrayPointerRenderer",
+          "status": "implemented",
+          "route": "/labs/binary-search",
+          "features": ["Halving Search Space Dimming", "L / mid / R Pointers", "Brute-Force Linear vs O(log n) Comparison", "Custom Sorted Input + Target"]
+        },
+        {
+          "slug": "bfs-vs-dfs",
+          "title": "Graph Traversal: BFS vs DFS",
+          "category": "Graphs & Trees",
+          "difficulty": "Medium",
+          "renderer": "TreeGraphRenderer",
+          "status": "implemented",
+          "route": "/labs/bfs-vs-dfs",
+          "features": ["Editable Adjacency Graph & Presets", "Live Queue vs Stack Structure View", "Side-by-Side BFS vs DFS Comparison", "Shortest Path Highlight"]
+        },
+        {
+          "slug": "dp-2d-lcs",
+          "title": "2D Dynamic Programming (LCS & 0/1 Knapsack)",
+          "category": "Dynamic Programming",
+          "difficulty": "Medium",
+          "renderer": "MatrixGridRenderer",
+          "status": "implemented",
+          "route": "/labs/dp-2d-lcs",
+          "features": ["DP Table Dependency Arrows", "Cell Recurrence Breakdown", "Backtrack Optimal Subsequence/Items", "Custom Strings / Items"]
+        },
+        {
+          "slug": "renderer-sandbox",
+          "title": "Linked Structure & System Flow Sandbox",
+          "category": "Engine Showcase",
+          "difficulty": "Foundation",
+          "renderer": "LinkedStructureRenderer + SystemFlowRenderer",
+          "status": "implemented",
+          "route": "/labs/renderer-sandbox",
+          "features": ["Interactive Stack / Queue / Linked List Operations", "Live System Flow Packet Topology Preview"]
+        }
+      ]
+    },
+    {
+      "id": "phase-2",
+      "title": "DSA Fundamentals & All Patterns Academy",
+      "status": "implemented",
+      "modules": [
+        {
+          "slug": "dsa-structures",
+          "title": "DSA Fundamentals (Sorting, Heaps, BST, Hash Map, Trie, Union-Find, Segment Tree)",
+          "category": "DSA Core",
+          "renderer": "Multi-Renderer",
+          "status": "implemented",
+          "route": "/fundamentals",
+          "features": ["Interactive Insert/Delete/Search/Range Query", "Quick/Merge/Heap/Counting Sort Bars", "Custom Inputs"]
+        },
+        {
+          "slug": "patterns-academy",
+          "title": "All 21 Interview Patterns Academy & Decision Tree",
+          "category": "DSA Patterns",
+          "renderer": "Multi-Renderer",
+          "status": "implemented",
+          "route": "/patterns",
+          "features": ["21 Interactive Pattern Visualizers", "Theory, Signals, Invariants & Mistakes", "Clickable Pattern Decision Flowchart"]
+        },
+        {
+          "slug": "pattern-trainer",
+          "title": "Blind Pattern Recognition Trainer",
+          "category": "Interview Mastery",
+          "renderer": "Interactive Quiz + VizEngine",
+          "status": "implemented",
+          "route": "/patterns/trainer",
+          "features": ["Hidden-Pattern Problem Drills", "Signal Word Breakdown", "Accuracy & Streak Tracker"]
+        }
+      ]
+    },
+    {
+      "id": "phase-3",
+      "title": "LeetCode Explorer & Multi-Language Workspace",
+      "status": "implemented",
+      "modules": [
+        {
+          "slug": "leetcode-catalogue",
+          "title": "Searchable DSA & SQL Problem Explorer (55 Verified Problems)",
+          "category": "Problem Solving",
+          "renderer": "Multi-Renderer",
+          "status": "implemented",
+          "route": "/explorer",
+          "features": ["Difficulty/Pattern/Status Filters", "Vitest-Verified TypeScript Solutions", "In-Browser JS Test Sandbox", "Personal Notes & Bookmarks"]
+        },
+        {
+          "slug": "visual-debugger",
+          "title": "Buggy Logic Visual Debugger",
+          "category": "Debugging",
+          "renderer": "ArrayPointerRenderer",
+          "status": "implemented",
+          "route": "/explorer/debugger",
+          "features": ["Side-by-Side Buggy vs Fixed Traces", "Infinite Loop & Off-by-One Visualizers"]
+        }
+      ]
+    },
+    {
+      "id": "phase-4",
+      "title": "SQL & PostgreSQL Visual Laboratory (PGlite)",
+      "status": "implemented",
+      "modules": [
+        {
+          "slug": "sql-joins-windows",
+          "title": "Live PostgreSQL (PGlite) + Animated Joins, Clauses & Window Functions",
+          "category": "Databases",
+          "renderer": "MatrixGridRenderer",
+          "status": "implemented",
+          "route": "/sql",
+          "features": ["In-Browser PGlite Execution", "INNER/LEFT/RIGHT/FULL/CROSS/SELF Joins", "Clause Evaluation Order", "ROW_NUMBER/RANK/DENSE_RANK"]
+        },
+        {
+          "slug": "postgres-btree-mvcc",
+          "title": "B-Tree Indexing, EXPLAIN ANALYZE & MVCC Snapshots",
+          "category": "PostgreSQL Internals",
+          "renderer": "TreeGraphRenderer + MatrixGridRenderer",
+          "status": "implemented",
+          "route": "/sql",
+          "features": ["B-Tree Root-to-Leaf Page Scan", "EXPLAIN ANALYZE", "xmin/xmax Tuple Visibility"]
+        }
+      ]
+    },
+    {
+      "id": "phase-5",
+      "title": "Operating Systems, OOP & C#/.NET Lab",
+      "status": "implemented",
+      "modules": [
+        {
+          "slug": "os-scheduling-memory",
+          "title": "CPU Scheduling Gantt, Paging/TLB & Deadlocks",
+          "category": "Operating Systems",
+          "renderer": "ArrayPointer + MatrixGrid + TreeGraph",
+          "status": "implemented",
+          "route": "/os",
+          "features": ["FCFS/SJF/SRTF/RR/Priority/MLFQ", "FIFO/LRU/Optimal Paging + TLB", "Deadlock Cycle & Lock Ordering"]
+        },
+        {
+          "slug": "oop-csharp-clr",
+          "title": "Stack/Heap, VTables, C# LINQ, async/await & DI Lifetimes",
+          "category": "OOP & C#/.NET",
+          "renderer": "Multi-Renderer",
+          "status": "implemented",
+          "route": "/oop-csharp",
+          "features": ["Value vs Reference + Boxing", "VTable Dynamic Dispatch", "LINQ Lazy Short-Circuit", "async/await & ASP.NET Core DI"]
+        }
+      ]
+    },
+    {
+      "id": "phase-6",
+      "title": "REST APIs, Kafka, Kubernetes & Cloud Computing",
+      "status": "implemented",
+      "modules": [
+        {
+          "slug": "rest-auth-playground",
+          "title": "HTTP Lifecycle, Rate Limiting & JWT/OAuth2",
+          "category": "Backend Engineering",
+          "renderer": "SystemFlowRenderer",
+          "status": "implemented",
+          "route": "/backend",
+          "features": ["Token Bucket 429 Blocking", "JWT Verification 401", "Redis Cache Hit vs DB Query"]
+        },
+        {
+          "slug": "kafka-simulator",
+          "title": "Kafka Brokers, Partitions, Consumer Groups & Rebalance",
+          "category": "Distributed Systems",
+          "renderer": "SystemFlowRenderer",
+          "status": "implemented",
+          "route": "/backend",
+          "features": ["Key-Hash Partition Routing", "Consumer Pause & Lag", "Broker Failure & ISR Leader Election"]
+        },
+        {
+          "slug": "kubernetes-cluster",
+          "title": "Docker Layers, K8s Control Plane, HPA & Node Failover",
+          "category": "Cloud & DevOps",
+          "renderer": "SystemFlowRenderer + MatrixGridRenderer",
+          "status": "implemented",
+          "route": "/cloud-k8s",
+          "features": ["Dockerfile Layer Cache Busting", "K8s Pod Crash & Node Failure Rescheduling", "HPA Scaling"]
+        },
+        {
+          "slug": "cloud-hld-sandbox",
+          "title": "Cloud & System Design Architecture Simulator",
+          "category": "Cloud Computing",
+          "renderer": "SystemFlowRenderer",
+          "status": "implemented",
+          "route": "/cloud-k8s",
+          "features": ["CDN/Cache/Queue/Multi-AZ Toggles", "Traffic Spike Bottleneck & AZ Outage", "Illustrative Monthly Cost Model"]
+        }
+      ]
+    },
+    {
+      "id": "phase-7",
+      "title": "AI Academy (ML, DL & GenAI) & Spaced Repetition",
+      "status": "implemented",
+      "modules": [
+        {
+          "slug": "ml-playground",
+          "title": "Gradient Descent, K-Means & Confusion Matrix Playground",
+          "category": "Machine Learning",
+          "renderer": "ArrayPointer + TreeGraph + MatrixGrid",
+          "status": "implemented",
+          "route": "/ai",
+          "features": ["Learning Rate Overshoot vs Convergence", "Euclidean K-Means Centroids", "Precision/Recall Threshold Slider"]
+        },
+        {
+          "slug": "dl-backprop-lab",
+          "title": "Interactive 2-2-1 Neural Network Forward & Backprop Lab",
+          "category": "Deep Learning",
+          "renderer": "TreeGraphRenderer",
+          "status": "implemented",
+          "route": "/ai",
+          "features": ["Sigmoid/ReLU/Tanh Activations", "Real MSE Loss & Chain-Rule Weight Updates"]
+        },
+        {
+          "slug": "genai-attention-rag",
+          "title": "Transformer Self-Attention, Sampling & RAG Agent Loop",
+          "category": "Generative AI",
+          "renderer": "MatrixGrid + ArrayPointer + SystemFlow",
+          "status": "implemented",
+          "route": "/ai",
+          "features": ["Q·Kᵀ/√d_k Softmax Matrix", "Temperature/Top-K/Top-P Sliders", "Overlapping Chunk RAG Retrieval"]
+        },
+        {
+          "slug": "revision-centre",
+          "title": "SM-2 Spaced Repetition & Study Queue",
+          "category": "Mastery & Retention",
+          "renderer": "Interactive Recall Deck",
+          "status": "implemented",
+          "route": "/revision",
+          "features": ["SuperMemo-2 Interval Scheduling", "Blind Pattern Recall", "15–120 Min Study Goals"]
+        }
+      ]
+    }
+  ]
+}

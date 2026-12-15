@@ -1,0 +1,29 @@
+{
+  "auditDate": "2026-12-12",
+  "referenceLessonsTarget": 12,
+  "referenceLessonsStatus": {
+    "two-sum": "upgraded-reference",
+    "sliding-window-max": "dedicated",
+    "binary-search": "dedicated",
+    "reverse-linked-list": "migrating",
+    "merge-sort": "dedicated",
+    "bfs-and-dfs": "dedicated",
+    "dp-coin-change": "dedicated",
+    "sql-join": "dedicated-pglite",
+    "oop-classes-and-objects": "upgraded-interactive",
+    "cpu-scheduling": "dedicated",
+    "kafka-producer-consumer": "dedicated",
+    "neural-network-forward": "dedicated"
+  },
+  "modules": {
+    "homepage": "redesigned-interactive-first",
+    "navigation": "6-primary-destinations",
+    "learningWorkspace": "visual-first-code-optional",
+    "oopLab": "interactive-car-objects-memory-encapsulation-polymorphism",
+    "sqlLab": "pglite-plus-join-window-mvcc",
+    "osLab": "gantt-paging-deadlock",
+    "backendKafkaLab": "request-pipeline-kafka-rebalance",
+    "cloudK8sLab": "reconciler-docker-cloud",
+    "aiAcademy": "regression-kmeans-nn-attention-rag"
+  }
+}

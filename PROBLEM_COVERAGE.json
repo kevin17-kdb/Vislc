@@ -1,0 +1,273 @@
+{
+  "auditDate": "2026-12-12",
+  "honestBaseline": {
+    "problemsIndexed": 183,
+    "problemsWithOriginalExplanations": 183,
+    "problemsWithWorkingTsSolutions": 55,
+    "problemsWithVitestVerifiedSolutions": 75,
+    "problemsWithDedicatedCustomVisualizations": 51,
+    "problemsUsingPatternMappedFallback": 132,
+    "problemsWithPlaceholderMultiLangStubs": 128,
+    "completeReferenceLessons": 51,
+    "patternsImplemented": 21,
+    "patternsWithDedicatedVisualizations": 21,
+    "topicsWithWorkingSimulations": 16
+  },
+  "dedicatedVisualizersList": [
+    {
+      "id": 1,
+      "slug": "two-sum",
+      "title": "Two Sum"
+    },
+    {
+      "id": 2,
+      "slug": "add-two-numbers",
+      "title": "Add Two Numbers"
+    },
+    {
+      "id": 3,
+      "slug": "longest-substring-without-repeating-characters",
+      "title": "Longest Substring Without Repeating Characters"
+    },
+    {
+      "id": 5,
+      "slug": "longest-palindromic-substring",
+      "title": "Longest Palindromic Substring"
+    },
+    {
+      "id": 7,
+      "slug": "reverse-integer",
+      "title": "Reverse Integer"
+    },
+    {
+      "id": 11,
+      "slug": "container-with-most-water",
+      "title": "Container With Most Water"
+    },
+    {
+      "id": 14,
+      "slug": "longest-common-prefix",
+      "title": "Longest Common Prefix"
+    },
+    {
+      "id": 15,
+      "slug": "3sum",
+      "title": "3Sum"
+    },
+    {
+      "id": 17,
+      "slug": "letter-combinations-of-a-phone-number",
+      "title": "Letter Combinations of a Phone Number"
+    },
+    {
+      "id": 19,
+      "slug": "remove-nth-node-from-end-of-list",
+      "title": "Remove Nth Node From End of List"
+    },
+    {
+      "id": 20,
+      "slug": "valid-parentheses",
+      "title": "Valid Parentheses"
+    },
+    {
+      "id": 21,
+      "slug": "merge-two-sorted-lists",
+      "title": "Merge Two Sorted Lists"
+    },
+    {
+      "id": 22,
+      "slug": "generate-parentheses",
+      "title": "Generate Parentheses"
+    },
+    {
+      "id": 26,
+      "slug": "remove-duplicates-from-sorted-array",
+      "title": "Remove Duplicates from Sorted Array"
+    },
+    {
+      "id": 33,
+      "slug": "search-in-rotated-sorted-array",
+      "title": "Search in Rotated Sorted Array"
+    },
+    {
+      "id": 34,
+      "slug": "find-first-and-last-position",
+      "title": "Find First and Last Position of Element"
+    },
+    {
+      "id": 36,
+      "slug": "valid-sudoku",
+      "title": "Valid Sudoku"
+    },
+    {
+      "id": 39,
+      "slug": "combination-sum",
+      "title": "Combination Sum"
+    },
+    {
+      "id": 42,
+      "slug": "trapping-rain-water",
+      "title": "Trapping Rain Water"
+    },
+    {
+      "id": 46,
+      "slug": "permutations",
+      "title": "Permutations"
+    },
+    {
+      "id": 48,
+      "slug": "rotate-image",
+      "title": "Rotate Image 90°"
+    },
+    {
+      "id": 53,
+      "slug": "maximum-subarray",
+      "title": "Maximum Subarray"
+    },
+    {
+      "id": 54,
+      "slug": "spiral-matrix",
+      "title": "Spiral Matrix"
+    },
+    {
+      "id": 55,
+      "slug": "jump-game",
+      "title": "Jump Game"
+    },
+    {
+      "id": 56,
+      "slug": "merge-intervals",
+      "title": "Merge Intervals"
+    },
+    {
+      "id": 70,
+      "slug": "climbing-stairs",
+      "title": "Climbing Stairs"
+    },
+    {
+      "id": 76,
+      "slug": "minimum-window-substring",
+      "title": "Minimum Window Substring"
+    },
+    {
+      "id": 84,
+      "slug": "largest-rectangle-in-histogram",
+      "title": "Largest Rectangle in Histogram"
+    },
+    {
+      "id": 121,
+      "slug": "best-time-to-buy-and-sell-stock",
+      "title": "Best Time to Buy and Sell Stock"
+    },
+    {
+      "id": 141,
+      "slug": "linked-list-cycle",
+      "title": "Linked List Cycle"
+    },
+    {
+      "id": 146,
+      "slug": "lru-cache",
+      "title": "LRU Cache"
+    },
+    {
+      "id": 155,
+      "slug": "min-stack",
+      "title": "Min Stack"
+    },
+    {
+      "id": 175,
+      "slug": "combine-two-tables",
+      "title": "Combine Two Tables (SQL)"
+    },
+    {
+      "id": 176,
+      "slug": "second-highest-salary",
+      "title": "Second Highest Salary (SQL)"
+    },
+    {
+      "id": 178,
+      "slug": "rank-scores",
+      "title": "Rank Scores (SQL)"
+    },
+    {
+      "id": 184,
+      "slug": "department-highest-salary",
+      "title": "Department Highest Salary (SQL)"
+    },
+    {
+      "id": 197,
+      "slug": "rising-temperature",
+      "title": "Rising Temperature (SQL)"
+    },
+    {
+      "id": 198,
+      "slug": "house-robber",
+      "title": "House Robber"
+    },
+    {
+      "id": 200,
+      "slug": "number-of-islands",
+      "title": "Number of Islands"
+    },
+    {
+      "id": 206,
+      "slug": "reverse-linked-list",
+      "title": "Reverse Linked List"
+    },
+    {
+      "id": 208,
+      "slug": "implement-trie-prefix-tree",
+      "title": "Implement Trie (Prefix Tree)"
+    },
+    {
+      "id": 209,
+      "slug": "minimum-size-subarray-sum",
+      "title": "Minimum Size Subarray Sum"
+    },
+    {
+      "id": 226,
+      "slug": "invert-binary-tree",
+      "title": "Invert Binary Tree"
+    },
+    {
+      "id": 239,
+      "slug": "sliding-window-maximum",
+      "title": "Sliding Window Maximum"
+    },
+    {
+      "id": 300,
+      "slug": "longest-increasing-subsequence",
+      "title": "Longest Increasing Subsequence"
+    },
+    {
+      "id": 322,
+      "slug": "coin-change",
+      "title": "Coin Change"
+    },
+    {
+      "id": 347,
+      "slug": "top-k-frequent-elements",
+      "title": "Top K Frequent Elements"
+    },
+    {
+      "id": 704,
+      "slug": "binary-search",
+      "title": "Binary Search"
+    },
+    {
+      "id": 739,
+      "slug": "daily-temperatures",
+      "title": "Daily Temperatures"
+    },
+    {
+      "id": 994,
+      "slug": "rotting-oranges",
+      "title": "Rotting Oranges"
+    },
+    {
+      "id": 1143,
+      "slug": "longest-common-subsequence",
+      "title": "Longest Common Subsequence"
+    }
+  ]
+}
