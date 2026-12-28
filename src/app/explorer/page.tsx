@@ -17,7 +17,7 @@ import {
   Upload,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { DEDICATED_VIZ_SLUGS } from "@/lib/leetcode/dedicated";
+import { RECORDED, DEDICATED_VIZ_SLUGS } from "@/lib/leetcode/dedicated";
 import { library } from "@/lib/leetcode/library";
 import { useSearchParams } from "next/navigation";
 import {
@@ -31,7 +31,7 @@ import {
 } from "@/store/explorerStore";
 import type { ProblemCategory, ProblemDifficulty } from "@/lib/leetcode/types";
 
-type CollectionFilter = "all" | "dedicated" | "beginner" | "sql" | "dp-graphs";
+type CollectionFilter = "recorded" | "all" | "dedicated" | "beginner" | "sql" | "dp-graphs";
 
 const PAGE_SIZE = 50;
 
@@ -103,6 +103,7 @@ function List({ initial }: { initial: string }) {
     const q = query.trim().toLowerCase();
     return allProblems.filter((p) => {
       const st = statusBySlug[p.slug] ?? "todo";
+      if (collection === "recorded" && !RECORDED.has(p.id)) return false;
       if (collection === "dedicated" && !DEDICATED_VIZ_SLUGS.has(p.slug))
         return false;
       if (collection === "beginner" && p.difficulty !== "Easy") return false;
@@ -393,6 +394,7 @@ function List({ initial }: { initial: string }) {
         {(
           [
             ["all", "All Indexed Problems"],
+            ["recorded", "Checked replays (" + RECORDED.size + ")"],
             [
               "dedicated",
               `Dedicated Visualizers (${DEDICATED_VIZ_SLUGS.size})`,
@@ -636,7 +638,7 @@ function List({ initial }: { initial: string }) {
                         </Link>
                         {DEDICATED_VIZ_SLUGS.has(p.slug) && (
                           <span className="text-[10px] font-mono text-[var(--accent-cyan)]">
-                            Solution trace
+                            {RECORDED.has(p.id) ? "Checked replay" : "Solution trace"}
                           </span>
                         )}
                       </div>

@@ -1,7 +1,9 @@
 import { library } from "./library";
 import { presets } from "./steps";
+import recordings from "./recordings.json";
+export const RECORDED = new Set<number>(recordings);
 export const DEDICATED_VIZ_SLUGS = new Set([
-  ...library.filter((p) => presets[p.id]).map((p) => p.slug),
+  ...library.filter((p) => RECORDED.has(p.id) || presets[p.id]).map((p) => p.slug),
   "two-sum",
   "add-two-numbers",
   "longest-substring-without-repeating-characters",
