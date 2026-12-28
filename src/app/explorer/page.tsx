@@ -17,6 +17,7 @@ import {
   Upload,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import examples from "@/lib/leetcode/examples.json";
 import { RECORDED, DEDICATED_VIZ_SLUGS } from "@/lib/leetcode/dedicated";
 import { library } from "@/lib/leetcode/library";
 import { useSearchParams } from "next/navigation";
@@ -31,8 +32,9 @@ import {
 } from "@/store/explorerStore";
 import type { ProblemCategory, ProblemDifficulty } from "@/lib/leetcode/types";
 
-type CollectionFilter = "recorded" | "all" | "dedicated" | "beginner" | "sql" | "dp-graphs";
+type CollectionFilter = "examples" | "recorded" | "all" | "dedicated" | "beginner" | "sql" | "dp-graphs";
 
+const exampleIds = new Set<number>(examples);
 const PAGE_SIZE = 50;
 
 export default function ExplorerPage() {
@@ -103,6 +105,7 @@ function List({ initial }: { initial: string }) {
     const q = query.trim().toLowerCase();
     return allProblems.filter((p) => {
       const st = statusBySlug[p.slug] ?? "todo";
+      if (collection === "examples" && !exampleIds.has(p.id)) return false;
       if (collection === "recorded" && !RECORDED.has(p.id)) return false;
       if (collection === "dedicated" && !DEDICATED_VIZ_SLUGS.has(p.slug))
         return false;
@@ -203,15 +206,13 @@ function List({ initial }: { initial: string }) {
       <section className="pb-4 border-b border-[var(--glass-border)] flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div className="space-y-1.5 max-w-2xl">
           <div className="text-xs font-medium text-[var(--accent-cyan)]">
-            {allProblems.length} Problems Indexed · {DEDICATED_VIZ_SLUGS.size}{" "}
-            Dedicated Problem Visualizers
+            {allProblems.length} indexed · {RECORDED.size} checked replays · {exampleIds.size} visual examples
           </div>
           <h1 className="text-3xl font-semibold tracking-tight text-[var(--text-primary)]">
             Problem library
           </h1>
           <p className="text-[15px] text-[var(--text-secondary)]">
-            Choose a solution trace to follow an algorithm, or explore a shared
-            pattern demo.
+            Checked replays follow recorded operations. Visual examples walk through an input and its expected result.
           </p>
         </div>
 
@@ -394,6 +395,7 @@ function List({ initial }: { initial: string }) {
         {(
           [
             ["all", "All Indexed Problems"],
+            ["examples", "Visual examples (" + exampleIds.size + ")"],
             ["recorded", "Checked replays (" + RECORDED.size + ")"],
             [
               "dedicated",
@@ -636,6 +638,7 @@ function List({ initial }: { initial: string }) {
                         >
                           {p.title}
                         </Link>
+                        {exampleIds.has(p.id) && <span className="text-xs text-[var(--accent-violet)]">Visual example</span>}
                         {DEDICATED_VIZ_SLUGS.has(p.slug) && (
                           <span className="text-[10px] font-mono text-[var(--accent-cyan)]">
                             {RECORDED.has(p.id) ? "Checked replay" : "Solution trace"}

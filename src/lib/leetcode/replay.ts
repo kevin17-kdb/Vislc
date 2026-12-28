@@ -6,7 +6,7 @@ export type Recording = {
   answer: unknown;
   sampled?: boolean;
   sql?: boolean;
-  source: "dataset" | "doocs";
+  source: "dataset" | "doocs" | "studio";
 };
 
 export function frames(record: Recording) {

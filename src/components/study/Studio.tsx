@@ -8,7 +8,7 @@ import { PATTERN_CATALOG } from "@/lib/patterns/catalog";
 import dynamic from "next/dynamic";
 import { Primer } from "./Primer";
 import { Execution, recordedIds } from "./Execution";
-import { Walkthrough } from "./Walkthrough";
+
 
 const PatternLab = dynamic(() =>
   import("@/components/patterns/PatternLabView").then((m) => m.PatternLabView),
@@ -129,7 +129,7 @@ export function Home() {
       <div className="vl-row vl-intro">
         <div>
           <small>VISLC / PRACTICE</small>
-          <h1>Visual studio</h1>
+          <h1>Algorithm studio</h1>
           <p>{recordedIds.size.toLocaleString("en-US")} checked replays · Follow the code one step at a time.</p>
         </div>
         <form action="/explorer">
@@ -241,7 +241,7 @@ export function Study({
         </>
       )}
       {!extra && <Execution key={p.id} id={p.id}/>}
-      {!extra && !p.paid && !recordedIds.has(p.id) && <Walkthrough key={p.id} entry={p} />}
+
       {!lesson && !recordedIds.has(p.id) && (
         <section className="vl-list vl-guide">
           {pattern ? (

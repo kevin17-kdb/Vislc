@@ -801,3 +801,10 @@ body {
   .rx-head,.rx-controls,.rx footer,.rx-view,.rx-path,.rx-note {padding:12px;gap:6px}
   .rx-controls input {order:2;flex-basis:100%}
 }
+.rx-tabs {padding:0 18px 14px}
+.rx-guide ol {list-style:decimal;padding-left:20px;overflow-wrap:anywhere}
+.rx-guide li {padding:5px;color:var(--text-secondary)}
+.rx-guide li[aria-current=step] {color:var(--accent-cyan);background:var(--rx-active);border-radius:6px}
+.rx-controls .rx-reveal {padding:5px 10px;font-size:13px}
+.rx-guide p {line-height:1.7;color:var(--text-secondary)}
+.rx-path.rx-guide {overflow-wrap:anywhere}

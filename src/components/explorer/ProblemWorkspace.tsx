@@ -17,9 +17,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { LeetCodeProblem } from "@/lib/leetcode/types";
-import {Execution, recordedIds} from "@/components/study/Execution";
-import {Walkthrough} from "@/components/study/Walkthrough";
-import {presets} from "@/lib/leetcode/steps";
+import {Execution} from "@/components/study/Execution";
 import { library } from "@/lib/leetcode/library";
 import { buildProblemTrace } from "@/lib/leetcode/problemTraceDispatch";
 import {
@@ -235,9 +233,6 @@ export function ProblemWorkspace({ problem }: { problem: LeetCodeProblem }) {
 
   return (
     <div className="space-y-6 pb-10">
-      {!recordedIds.has(problem.id) && !dispatched.isDedicatedTrace && currentCatalogIdx >= 0 && !library[currentCatalogIdx].paid && !presets[problem.id] && (
-        <div className="vl"><Walkthrough key={problem.slug} entry={library[currentCatalogIdx]}/></div>
-      )}
       {/* Compact Metadata & Status Bar + Prev/Next Sequential Navigation */}
       <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
         <div className="flex flex-wrap items-center gap-3">
@@ -347,7 +342,7 @@ export function ProblemWorkspace({ problem }: { problem: LeetCodeProblem }) {
         </div>
       </div>
 
-      {currentCatalogIdx >= 0 && recordedIds.has(problem.id) && (
+      {currentCatalogIdx >= 0 && (
         <div className="space-y-3">
           <h1 className="text-2xl font-semibold">{problem.title}</h1>
           <p className="text-sm text-[var(--text-secondary)]">{problem.summary}</p>

@@ -1,0 +1,1 @@
+{"2118":[{"details":[],"input":{"Terms table":[["power","factor"],["2","1"],["1","-4"],["0","2"]]},"output":{"Table":[["equation"],["+1X^2-4X+2=0"]]}},{"details":[],"input":{"Terms table":[["power","factor"],["4","-4"],["2","1"],["1","-1"]]},"output":{"Table":[["equation"],["-4X^4+1X^2-1X=0"]]}}]}

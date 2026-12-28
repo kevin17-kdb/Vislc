@@ -1,70 +1,15 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { describe, display, frames, same, type Recording, type State } from "@/lib/leetcode/replay";
+import { describe, display, frames, type Recording } from "@/lib/leetcode/replay";
 import recordings from "@/lib/leetcode/recordings.json";
 
+import {Values} from "./StateValues";
+import guided from "@/lib/leetcode/examples.json";
+import { ExampleGuide, type Example } from "./ExampleGuide";
+
+const exampleIds = new Set<number>(guided);
 export const recordedIds = new Set<number>(recordings);
-
-function Matrix({ rows, previous }: { rows: unknown[][]; previous: unknown }) {
-  return <div className="rx-scroll"><table><tbody>
-    {rows.map((row,r)=><tr key={r}>
-      {row.map((cell,c)=><td key={c} data-hot={!same(cell,Array.isArray(previous)?previous[r]?.[c]:undefined)}>{display(cell)}</td>)}
-    </tr>)}
-  </tbody></table></div>;
-}
-
-function Tree({ list }: {list: unknown[]}) {
-  const levels: number[][] = [[0]];
-  const edges: [number,number][] = [];
-  let cursor = 1;
-  while (cursor < list.length && levels.at(-1)?.length) {
-    const children:number[] = [];
-    for (const parent of levels.at(-1) ?? []) {
-      for(let j=0;j<2 && cursor<list.length;j++,cursor++) {
-        if(list[cursor]!==null){ children.push(cursor);edges.push([parent,cursor]); }
-      }
-    }
-    levels.push(children);
-  }
-  const width = Math.max(240,...levels.map(row=>row.length*60));
-  const xy:Record<number,{x:number;y:number}> = {};
-  levels.forEach((row,i)=>row.forEach((id,k)=>{xy[id]={x:width*(k+.5)/row.length,y:22+i*54}}));
-  return <div className="rx-scroll"><svg width={width} height={levels.length*54} role="img" aria-label={"Level order "+display(list)}>
-    {edges.map(([a,b])=><line key={b} x1={xy[a].x} x2={xy[b].x} y1={xy[a].y} y2={xy[b].y} stroke="var(--text-muted)"/>)}
-    {Object.entries(xy).map(([id,{x,y}])=><g key={id}>
-      <circle cx={x} cy={y} r="18" fill="var(--bg-elevated)" stroke="var(--accent-cyan)"/>
-      <text x={x} y={y+4} textAnchor="middle" fill="currentColor" fontSize="11">{display(list[+id])}</text>
-    </g>)}
-  </svg></div>;
-}
-
-function Values({name, value, previous, state, code}:{
-  name:string; value:unknown; previous:unknown; state:State; code:string
-}) {
-  const data = value as State | null;
-  if (Array.isArray(data?.TreeNode)) return <Tree list={data.TreeNode}/>;
-  const linked = Array.isArray(data?.ListNode);
-  const sequence = linked ? data?.ListNode : typeof value==="string" && value.length>1 && value.length<=24 && !value.includes(" ") ? Array.from(value) : value;
-  if (Array.isArray(sequence)) {
-    if (!sequence.length) return <code>[]</code>;
-    if(sequence.every(x=>Array.isArray(x))) return <Matrix rows={sequence as unknown[][]} previous={previous}/>;
-    const prior = linked ? (previous as State)?.ListNode : typeof previous==="string"?Array.from(previous):previous;
-    const indices = Object.entries(state).filter(([k,n])=>typeof n==="number" && Number.isInteger(n) &&
-      (code.includes(name+"["+k+"]") || (Object.values(state).filter(Array.isArray).length<=1 && /^(i|j|l|r|lo|hi|left|right|mid|idx|start|end)$/.test(k))));
-    return <div className="rx-cells">{sequence.map((v,i)=>
-      <span key={i} data-hot={!same(v,Array.isArray(prior)?prior[i]:undefined)}>
-        <small>{i}</small><b>{display(v)}</b>
-        <em>{linked?(i===sequence.length-1?"∅":"→"):indices.filter(([,n])=>n===i).map(([k])=>k).join(" ")}</em>
-      </span>)}</div>;
-  }
-  if (value!==null && typeof value==="object") {
-    const pairs = Object.entries(value);
-    return pairs.length?<div className="rx-pairs">{pairs.map(([k,v])=>
-      <code key={k} data-hot={!same((previous as State)?.[k],v)}>{k} → {display(v)}</code>)}</div>:<code>{"{}"}</code>;
-  }
-  return <code>{display(value)}</code>;
-}
 
 export function Timeline({record}:{record:Recording}) {
   const run=useMemo(()=>frames(record),[record]);
@@ -116,29 +61,31 @@ export function Timeline({record}:{record:Recording}) {
       <input aria-label="Execution position" type="range" min={0} max={last} value={at} onChange={e=>go(+e.target.value)}/>
       <select aria-label="Replay speed" value={speed} onChange={e=>rate(+e.target.value)}>{[.5,1,1.5,2,4].map(n=><option key={n} value={n}>{n}×</option>)}</select>
     </div>
-    <footer>One checked example · Highlights show changes. Index labels show matching positions. Long values may be shortened.{" "}
-      <a href={record.source==="dataset"?"https://github.com/newfacade/LeetCodeDataset":"https://github.com/doocs/leetcode"}>{record.source==="dataset"?"LeetCodeDataset":"Doocs"}</a>
+    <footer>{record.sql?"Query plan and result rows. Row order may differ. ":""}One checked example · Highlights show changes. Index labels show matching positions. Long values may be shortened.{" "}
+      {record.source==="studio" ? "Vislc · illustrative algorithm on a fixed input" : <a href={record.source==="dataset"?"https://github.com/newfacade/LeetCodeDataset":"https://github.com/doocs/leetcode"}>{record.source==="dataset"?"LeetCodeDataset":"Doocs"}</a>}
       {" · "}<a href="/traces/NOTICE.txt">Sources and licenses</a>
     </footer>
   </section>;
 }
 
 export function Execution({id}:{id:number}) {
-  const [record,set]=useState<Recording|null>(null);
+  const [record,set]=useState<Recording|Example[]|null>(null);
+  const guide=exampleIds.has(id);
   const [failed,fail]=useState(false);
   const [retry,refresh]=useState(0);
   useEffect(()=>{
-    if(!recordedIds.has(id))return;
+    if(!recordedIds.has(id)&&!guide)return;
     const c=new AbortController();
-    fetch("/traces/"+Math.floor(id/50)+".json",{signal:c.signal}).then(async res=>{
+    fetch("/traces/"+(guide?"examples-":"")+Math.floor(id/50)+".json",{signal:c.signal}).then(async res=>{
       if(!res.ok)throw Error();
       const data=(await res.json())[id];
-      if(!data?.steps?.length)throw Error();
+      if(guide ? !Array.isArray(data)||!data.length : !data?.steps?.length)throw Error();
       if(!c.signal.aborted)set(data);
     }).catch(()=>{if(!c.signal.aborted)fail(true)});
     return ()=>c.abort();
-  },[id,retry]);
-  if(!recordedIds.has(id))return null;
+  },[id,guide,retry]);
+  if(!recordedIds.has(id)&&!guide)return null;
+  if(Array.isArray(record))return <ExampleGuide id={id} examples={record}/>;
   if(failed)return <button onClick={()=>{fail(false);refresh(retry+1)}}>Replay unavailable · Retry</button>;
-  return record?<Timeline record={record}/>:<p>Loading execution replay…</p>;
+  return record?<Timeline record={record}/>:<p>Loading visualization…</p>;
 }
