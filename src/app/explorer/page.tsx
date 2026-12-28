@@ -206,13 +206,13 @@ function List({ initial }: { initial: string }) {
       <section className="pb-4 border-b border-[var(--glass-border)] flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div className="space-y-1.5 max-w-2xl">
           <div className="text-xs font-medium text-[var(--accent-cyan)]">
-            {allProblems.length} indexed · {RECORDED.size} checked replays · {exampleIds.size} visual examples
+            {allProblems.length} indexed · {RECORDED.size} checked replays · {exampleIds.size} with prediction exercises
           </div>
           <h1 className="text-3xl font-semibold tracking-tight text-[var(--text-primary)]">
             Problem library
           </h1>
           <p className="text-[15px] text-[var(--text-secondary)]">
-            Checked replays follow recorded operations. Visual examples walk through an input and its expected result.
+            Watch a fixed example step by step. Problems with visual examples also let you predict an output before revealing it.
           </p>
         </div>
 

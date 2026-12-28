@@ -28,7 +28,7 @@ export function Timeline({record}:{record:Recording}) {
     onKeyDown={e=>{if(e.target!==e.currentTarget)return;
       if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();go(at+(e.key==="ArrowLeft"?-1:1))}}}>
     <div className="rx-head">
-      <strong>{record.sql?"SQL query replay":"Python execution replay"}</strong>
+      <strong>{record.source==="studio" ? (record.sql?"SQL teaching example":"Illustrative Python model") : record.sql?"SQL query replay":"Python execution replay"}</strong>
       <span>{record.sampled||run.some(s=>s.skipped)?"Sampled steps · ":""}{at+1} / {run.length}</span>
     </div>
     <div className="rx-grid">
@@ -69,12 +69,30 @@ export function Timeline({record}:{record:Recording}) {
 }
 
 export function Execution({id}:{id:number}) {
+  return <StudyModes key={id} id={id}/>;
+}
+
+function StudyModes({id}:{id:number}) {
+  const [guide,showGuide]=useState(!recordedIds.has(id));
+  return <>
+    {exampleIds.has(id)&&recordedIds.has(id)&&
+      <div role="group" aria-label="Study mode" className="mb-3 flex flex-wrap gap-2">
+        {["Watch replay","Predict the output"].map((label,index)=>
+          <button key={label} type="button" aria-pressed={guide===Boolean(index)}
+            className="rounded-lg border border-current px-4 py-2 text-sm aria-pressed:bg-[var(--accent-violet)] aria-pressed:text-white"
+            onClick={()=>showGuide(Boolean(index))}>{label}</button>)}
+      </div>}
+    <RecordingView key={String(guide)} id={id} guide={guide}/>
+  </>;
+}
+
+function RecordingView({id,guide}:{id:number;guide:boolean}) {
   const [record,set]=useState<Recording|Example[]|null>(null);
-  const guide=exampleIds.has(id);
+
   const [failed,fail]=useState(false);
   const [retry,refresh]=useState(0);
   useEffect(()=>{
-    if(!recordedIds.has(id)&&!guide)return;
+    if(!recordedIds.has(id)&&!exampleIds.has(id))return;
     const c=new AbortController();
     fetch("/traces/"+(guide?"examples-":"")+Math.floor(id/50)+".json",{signal:c.signal}).then(async res=>{
       if(!res.ok)throw Error();
@@ -84,7 +102,7 @@ export function Execution({id}:{id:number}) {
     }).catch(()=>{if(!c.signal.aborted)fail(true)});
     return ()=>c.abort();
   },[id,guide,retry]);
-  if(!recordedIds.has(id)&&!guide)return null;
+  if(!recordedIds.has(id)&&!exampleIds.has(id))return null;
   if(Array.isArray(record))return <ExampleGuide id={id} examples={record}/>;
   if(failed)return <button onClick={()=>{fail(false);refresh(retry+1)}}>Replay unavailable · Retry</button>;
   return record?<Timeline record={record}/>:<p>Loading visualization…</p>;

@@ -36,7 +36,7 @@ for (const chunk of new Set(guides.map(id=>Math.floor(id/50)))) {
   for(const [key,cases] of Object.entries(entries)){
     const id=Number(key);
     assert.equal(Math.floor(id/50),chunk);
-    assert(!seen.has(id)&&!guided.has(id),key);
+    assert(seen.has(id)&&!guided.has(id),key);
     assert(cases.length>0,key);
     for (const example of cases) {
       assert(Object.keys(example.input).length>0,key);
@@ -46,5 +46,5 @@ for (const chunk of new Set(guides.map(id=>Math.floor(id/50)))) {
   }
 }
 assert.deepEqual([...guided].sort((a,b)=>a-b),guides);
-assert.deepEqual([...seen,...guided].sort((a,b)=>a-b),catalog.map(p=>p[0]));
+assert.deepEqual([...seen].sort((a,b)=>a-b),catalog.map(p=>p[0]));
 console.log({guided:guided.size,catalog:catalog.length});
