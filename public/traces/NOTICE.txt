@@ -30,3 +30,6 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 Source "studio": original illustrative Python models and input-specific teaching examples. Worked examples in examples-*.json use LeetCode example data as published by Doocs (link and license above), reshaped into inputs, output and explanation cards. Added notes in hints.ts are original teaching material.
+
+Additional Doocs examples adapted from https://github.com/doocs/leetcode/tree/0514d2fde7c40a85e8023ec333046a32bdb9c8b5/solution (CC BY-SA 4.0).
+Source "observed": sample execution data observed using Python solutions from https://github.com/kamyu104/LeetCode-Solutions (kamyu104). Operations are described with original labels. Source code is not included.

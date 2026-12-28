@@ -13,3 +13,9 @@ Every bundled ID has one primary visualization. The explorer filters **Checked r
 - Each execution step holds a line number, scope, depth, changed values, removed names and an optional skipped-step count. The player reconstructs snapshots locally. Long values can be shortened, and longer runs can sample intermediate states. Index labels are visual aids. Shortened sequences and node lists are display representations.
 
 Run `node --experimental-strip-types scripts/check-replays.mjs` to validate the partitions, data shapes, replay reconstruction and captions. This checks the committed artifacts without executing third-party code. The older content pipeline reports on the curated catalog only. Refreshing metadata alone does not create a visualization for a newly added problem.
+
+## Interactive lessons
+
+Use the Learn page to change inputs, play an experiment or inspect a single step. The SQL preview models a small join and aggregation. The SQL workspace charts numeric columns of actual query results. Run `node --experimental-strip-types scripts/check-lessons.mjs` to check the lesson scenarios.
+
+Some replays use operation descriptions in place of source lines. Their line numbers identify the recorded operations. The trace credits distinguish these from the original teaching models and adapted examples.

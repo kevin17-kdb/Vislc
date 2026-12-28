@@ -62,7 +62,7 @@ export function Timeline({record}:{record:Recording}) {
       <select aria-label="Replay speed" value={speed} onChange={e=>rate(+e.target.value)}>{[.5,1,1.5,2,4].map(n=><option key={n} value={n}>{n}×</option>)}</select>
     </div>
     <footer>{record.sql?"Query plan and result rows. Row order may differ. ":""}One checked example · Highlights show changes. Index labels show matching positions. Long values may be shortened.{" "}
-      {record.source==="studio" ? "Vislc · illustrative algorithm on a fixed input" : <a href={record.source==="dataset"?"https://github.com/newfacade/LeetCodeDataset":"https://github.com/doocs/leetcode"}>{record.source==="dataset"?"LeetCodeDataset":"Doocs"}</a>}
+      {record.source==="observed" ? <a href="https://github.com/kamyu104/LeetCode-Solutions">Observed states · summarized operations</a> : record.source==="studio" ? "Vislc · illustrative algorithm on a fixed input" : <a href={record.source==="dataset"?"https://github.com/newfacade/LeetCodeDataset":"https://github.com/doocs/leetcode"}>{record.source==="dataset"?"LeetCodeDataset":"Doocs"}</a>}
       {" · "}<a href="/traces/NOTICE.txt">Sources and licenses</a>
     </footer>
   </section>;
