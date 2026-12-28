@@ -1,4 +1,4 @@
-Reference solutions for LeetCode problems. Extracted first available code blocks by language, trimmed trailing whitespace and grouped by problem ID. Source links appear with each solution.
+Reference solutions for LeetCode problems. Selected code variants by language, adapted names and formatting, added approach labels and grouped by problem ID. Source links appear with each solution.
 
 Doocs contributors, CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
 https://github.com/doocs/leetcode/tree/0514d2fde7c40a85e8023ec333046a32bdb9c8b5/solution

@@ -1,0 +1,114 @@
+{
+  "3": {
+    "cpp": "class Solution {\npublic:\n    int lengthOfLongestSubstring(string s) {\n        unordered_set<char> h;\n        int l = 0, ans = 0;\n        for (int r = 0; r < s.size(); r++) {\n            while (h.count(s[r])) {\n                h.erase(s[l]);\n                l++;\n            }\n            h.insert(s[r]);\n            ans = max(ans, r - l + 1);\n        }\n        return ans;\n    }\n};",
+    "idea": "Remove characters from the left until the incoming character is unique.",
+    "space": "O(1)"
+  },
+  "76": {
+    "cpp": "class Solution {\npublic:\n    string minWindow(string s, string t) {\n        unordered_map<char, int> h;\n        for (char c : t) h[c]++;\n\n        int l = 0, start = 0, ans = INT_MAX, count = t.size();\n        for (int r = 0; r < s.size(); r++) {\n            if (h[s[r]] > 0) count--;\n            h[s[r]]--;\n\n            while (count == 0) {\n                if (r - l + 1 < ans) {\n                    ans = r - l + 1;\n                    start = l;\n                }\n                h[s[l]]++;\n                if (h[s[l]] > 0) count++;\n                l++;\n            }\n        }\n        return ans == INT_MAX ? \"\" : s.substr(start, ans);\n    }\n};",
+    "idea": "Count missing characters, including duplicates. Shrink while every requirement is met.",
+    "space": "O(1)"
+  },
+  "159": {
+    "cpp": "class Solution {\npublic:\n    int lengthOfLongestSubstringTwoDistinct(string s) {\n        unordered_map<char, int> h;\n        int l = 0, ans = 0;\n\n        for (int r = 0; r < s.size(); r++) {\n            h[s[r]]++;\n\n            while (h.size() > 2) {\n                h[s[l]]--;\n                if (h[s[l]] == 0)\n                    h.erase(s[l]);\n                l++;\n            }\n\n            ans = max(ans, r - l + 1);\n        }\n        return ans;\n    }\n};",
+    "idea": "Keep at most 2 distinct values. Remove a key only when its count reaches zero.",
+    "space": "O(1)"
+  },
+  "209": {
+    "cpp": "class Solution {\npublic:\n    int minSubArrayLen(int target, vector<int>& nums) {\n        int l = 0, sum = 0, ans = INT_MAX;\n        for (int r = 0; r < nums.size(); r++) {\n            sum += nums[r];\n            while (sum >= target) {\n                ans = min(ans, r - l + 1);\n                sum -= nums[l];\n                l++;\n            }\n        }\n        return ans == INT_MAX ? 0 : ans;\n    }\n};",
+    "idea": "Positive values let us shrink while the sum still reaches the target.",
+    "space": "O(1)"
+  },
+  "219": {
+    "cpp": "class Solution {\npublic:\n    bool containsNearbyDuplicate(vector<int>& nums, int k) {\n        unordered_set<int> h;\n        for (int r = 0; r < nums.size(); r++) {\n            if (r > k) h.erase(nums[r - k - 1]);\n            if (h.count(nums[r])) return true;\n            h.insert(nums[r]);\n        }\n        return false;\n    }\n};",
+    "idea": "Keep only the previous k values before checking the next number.",
+    "space": "O(min(n, k + 1))"
+  },
+  "340": {
+    "cpp": "class Solution {\npublic:\n    int lengthOfLongestSubstringKDistinct(string s, int k) {\n        unordered_map<char, int> h;\n        int l = 0, ans = 0;\n\n        for (int r = 0; r < s.size(); r++) {\n            h[s[r]]++;\n\n            while (h.size() > k) {\n                h[s[l]]--;\n                if (h[s[l]] == 0)\n                    h.erase(s[l]);\n                l++;\n            }\n\n            ans = max(ans, r - l + 1);\n        }\n        return ans;\n    }\n};",
+    "idea": "Keep at most k distinct values. Remove a key only when its count reaches zero.",
+    "space": "O(k + 1)"
+  },
+  "424": {
+    "cpp": "class Solution {\npublic:\n    int characterReplacement(string s, int k) {\n        int h[26] = {};\n        int l = 0, best = 0, ans = 0;\n        for (int r = 0; r < s.size(); r++) {\n            h[s[r] - 'A']++;\n            best = max(best, h[s[r] - 'A']);\n            while (r - l + 1 - best > k) {\n                h[s[l] - 'A']--;\n                l++;\n            }\n            ans = max(ans, r - l + 1);\n        }\n        return ans;\n    }\n};",
+    "idea": "Track the highest frequency seen. A stale maximum can keep the window size but cannot set a false record.",
+    "space": "O(1)"
+  },
+  "438": {
+    "cpp": "class Solution {\npublic:\n    vector<int> findAnagrams(string s, string p) {\n        vector<int> ans;\n\n        int l = 0, k = p.size();\n        vector<int> need(26), h(26);\n        for (char c : p) need[c - 'a']++;\n\n        for (int r = 0; r < s.size(); r++) {\n            h[s[r] - 'a']++;\n            if (r - l + 1 > k) {\n                h[s[l] - 'a']--;\n                l++;\n            }\n            if (h == need) ans.push_back(l);\n        }\n        return ans;\n    }\n};",
+    "idea": "Compare letter counts in a fixed window. Each comparison checks just 26 letters.",
+    "space": "O(1)"
+  },
+  "485": {
+    "cpp": "class Solution {\npublic:\n    int findMaxConsecutiveOnes(vector<int>& nums) {\n        int run = 0, ans = 0;\n        for (int x : nums) {\n            if (x == 1) run++;\n            else run = 0;\n            ans = max(ans, run);\n        }\n        return ans;\n    }\n};",
+    "idea": "Reset the current run every time you see zero.",
+    "space": "O(1)"
+  },
+  "567": {
+    "cpp": "class Solution {\npublic:\n    bool checkInclusion(string s1, string s2) {\n        int l = 0, k = s1.size();\n        vector<int> need(26), h(26);\n        for (char c : s1) need[c - 'a']++;\n\n        for (int r = 0; r < s2.size(); r++) {\n            h[s2[r] - 'a']++;\n            if (r - l + 1 > k) {\n                h[s2[l] - 'a']--;\n                l++;\n            }\n            if (h == need) return true;\n        }\n        return false;\n    }\n};",
+    "idea": "Compare letter counts in a fixed window. Each comparison checks just 26 letters.",
+    "space": "O(1)"
+  },
+  "643": {
+    "cpp": "class Solution {\npublic:\n    double findMaxAverage(vector<int>& nums, int k) {\n        int sum = 0, ans = INT_MIN;\n        for (int r = 0; r < nums.size(); r++) {\n            sum += nums[r];\n            if (r >= k) sum -= nums[r - k];\n            if (r + 1 >= k) {\n                ans = max(ans, sum);\n            }\n        }\n        return double(ans) / k;\n    }\n};",
+    "idea": "Compare sums first. Divide just once at the end.",
+    "space": "O(1)"
+  },
+  "904": {
+    "cpp": "class Solution {\npublic:\n    int totalFruit(vector<int>& fruits) {\n        unordered_map<int, int> h;\n        int l = 0, ans = 0;\n\n        for (int r = 0; r < fruits.size(); r++) {\n            h[fruits[r]]++;\n\n            while (h.size() > 2) {\n                h[fruits[l]]--;\n                if (h[fruits[l]] == 0)\n                    h.erase(fruits[l]);\n                l++;\n            }\n\n            ans = max(ans, r - l + 1);\n        }\n        return ans;\n    }\n};",
+    "idea": "Keep at most 2 distinct values. Remove a key only when its count reaches zero.",
+    "java": "class Solution {\n    public int totalFruit(int[] fruits) {\n        Map<Integer, Integer> h = new HashMap<>();\n        int l = 0, ans = 0;\n        for (int r = 0; r < fruits.length; r++) {\n            h.put(fruits[r], h.getOrDefault(fruits[r], 0) + 1);\n            while (h.size() > 2) {\n                h.put(fruits[l], h.get(fruits[l]) - 1);\n                if (h.get(fruits[l]) == 0) h.remove(fruits[l]);\n                l++;\n            }\n            ans = Math.max(ans, r - l + 1);\n        }\n        return ans;\n    }\n}",
+    "python": "class Solution:\n    def totalFruit(self, fruits: list[int]) -> int:\n        h = {}\n        l = ans = 0\n        for r, fruit in enumerate(fruits):\n            h[fruit] = h.get(fruit, 0) + 1\n            while len(h) > 2:\n                h[fruits[l]] -= 1\n                if h[fruits[l]] == 0:\n                    del h[fruits[l]]\n                l += 1\n            ans = max(ans, r - l + 1)\n        return ans",
+    "space": "O(1)"
+  },
+  "1004": {
+    "cpp": "class Solution {\npublic:\n    int longestOnes(vector<int>& nums, int k) {\n        int l = 0, zeros = 0, ans = 0;\n        for (int r = 0; r < nums.size(); r++) {\n            if (nums[r] == 0) zeros++;\n            while (zeros > k) {\n                if (nums[l] == 0) zeros--;\n                l++;\n            }\n            ans = max(ans, r - l + 1);\n        }\n        return ans;\n    }\n};",
+    "idea": "Shrink when the window exceeds the zero budget.",
+    "space": "O(1)"
+  },
+  "1052": {
+    "cpp": "class Solution {\npublic:\n    int maxSatisfied(vector<int>& customers, vector<int>& grumpy, int minutes) {\n        int k = minutes, base = 0, ans = 0, sum = 0;\n        for (int r = 0; r < customers.size(); r++) {\n            if (!grumpy[r]) base += customers[r];\n            sum += customers[r] * grumpy[r];\n            if (r >= k) sum -= customers[r - k] * grumpy[r - k];\n            if (r + 1 >= k) {\n                ans = max(ans, sum);\n            }\n        }\n        return base + ans;\n    }\n};",
+    "idea": "Count satisfied customers once and maximize the additional customers recovered.",
+    "space": "O(1)"
+  },
+  "1208": {
+    "cpp": "class Solution {\npublic:\n    int equalSubstring(string s, string t, int maxCost) {\n        int l = 0, cost = 0, ans = 0;\n        for (int r = 0; r < s.size(); r++) {\n            cost += abs(s[r] - t[r]);\n            while (cost > maxCost) {\n                cost -= abs(s[l] - t[l]);\n                l++;\n            }\n            ans = max(ans, r - l + 1);\n        }\n        return ans;\n    }\n};",
+    "idea": "Track the total conversion cost and shrink until it fits the budget.",
+    "space": "O(1)"
+  },
+  "1343": {
+    "cpp": "class Solution {\npublic:\n    int numOfSubarrays(vector<int>& arr, int k, int threshold) {\n        int sum = 0, ans = 0;\n        for (int r = 0; r < arr.size(); r++) {\n            sum += arr[r];\n            if (r >= k) sum -= arr[r - k];\n            if (r + 1 >= k) {\n                if (sum >= threshold * k) ans++;\n            }\n        }\n        return ans;\n    }\n};",
+    "idea": "Compare sums with k times the threshold to avoid rounding.",
+    "space": "O(1)"
+  },
+  "1456": {
+    "cpp": "class Solution {\npublic:\n    int maxVowels(string s, int k) {\n        string vowels = \"aeiou\";\n        int sum = 0, ans = 0;\n        for (int r = 0; r < s.size(); r++) {\n            sum += (vowels.find(s[r]) != string::npos);\n            if (r >= k) sum -= (vowels.find(s[r - k]) != string::npos);\n            if (r + 1 >= k) {\n                ans = max(ans, sum);\n            }\n        }\n        return ans;\n    }\n};",
+    "idea": "Add the incoming vowel and remove the outgoing vowel.",
+    "space": "O(1)"
+  },
+  "1493": {
+    "cpp": "class Solution {\npublic:\n    int longestSubarray(vector<int>& nums) {\n        int l = 0, zeros = 0, ans = 0;\n        for (int r = 0; r < nums.size(); r++) {\n            if (nums[r] == 0) zeros++;\n            while (zeros > 1) {\n                if (nums[l] == 0) zeros--;\n                l++;\n            }\n            ans = max(ans, r - l);\n        }\n        return ans;\n    }\n};",
+    "idea": "Shrink when the window exceeds the zero budget. Subtract one for the required deletion.",
+    "space": "O(1)"
+  },
+  "1695": {
+    "cpp": "class Solution {\npublic:\n    int maximumUniqueSubarray(vector<int>& nums) {\n        unordered_set<int> h;\n        int l = 0, sum = 0, ans = 0;\n        for (int r = 0; r < nums.size(); r++) {\n            while (h.count(nums[r])) {\n                sum -= nums[l];\n                h.erase(nums[l]);\n                l++;\n            }\n            h.insert(nums[r]);\n            sum += nums[r];\n            ans = max(ans, sum);\n        }\n        return ans;\n    }\n};",
+    "idea": "All values are positive. Keep the longest unique suffix and its sum.",
+    "space": "O(n)"
+  },
+  "1876": {
+    "cpp": "class Solution {\npublic:\n    int countGoodSubstrings(string s) {\n        int ans = 0;\n        for (int r = 2; r < s.size(); r++) {\n            char a = s[r - 2], b = s[r - 1], c = s[r];\n            if (a != b && b != c && a != c) ans++;\n        }\n        return ans;\n    }\n};",
+    "idea": "Check all three pairs in each length-three substring.",
+    "space": "O(1)"
+  },
+  "2379": {
+    "cpp": "class Solution {\npublic:\n    int minimumRecolors(string blocks, int k) {\n        int sum = 0, ans = k;\n        for (int r = 0; r < blocks.size(); r++) {\n            sum += (blocks[r] == 'W');\n            if (r >= k) sum -= (blocks[r - k] == 'W');\n            if (r + 1 >= k) {\n                ans = min(ans, sum);\n            }\n        }\n        return ans;\n    }\n};",
+    "idea": "Minimize white blocks in each length-k window.",
+    "space": "O(1)"
+  },
+  "2461": {
+    "cpp": "class Solution {\npublic:\n    long long maximumSubarraySum(vector<int>& nums, int k) {\n        unordered_map<int, int> h;\n        long long sum = 0, ans = 0;\n        int l = 0;\n        for (int r = 0; r < nums.size(); r++) {\n            sum += nums[r];\n            h[nums[r]]++;\n            if (r - l + 1 > k) {\n                sum -= nums[l];\n                h[nums[l]]--;\n                if (h[nums[l]] == 0) h.erase(nums[l]);\n                l++;\n            }\n            if (h.size() == k) ans = max(ans, sum);\n        }\n        return ans;\n    }\n};",
+    "idea": "Maintain a length-k sum. All entries are distinct exactly when the map has k keys.",
+    "space": "O(k)"
+  }
+}

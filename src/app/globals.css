@@ -990,5 +990,33 @@ body {
   .study-split .rx-note {min-height:0;padding:12px}
   .study-split .rx-cells span > i {height:38px}
 }
-.reference pre[data-wrap=true] span[data-number] {display:inline-block;width:100%;padding-left:5ch;text-indent:-5ch;vertical-align:top}
-.reference pre[data-wrap=true] span[data-number]::before {text-indent:0;margin-right:2ch}
+
+.solution-idea {padding:14px 16px;border-bottom:1px solid var(--glass-border);font-size:13px;line-height:1.6}
+.solution-idea strong {color:var(--accent-emerald)}
+.solution-idea p {margin-top:5px;color:var(--text-secondary)}
+.reference pre[data-wrap=true] {padding-left:5ch;text-indent:0}
+.reference pre[data-wrap=true] span[data-number]::before {margin-left:-4ch;margin-right:1ch;width:3ch}
+.bench-tabs {flex-wrap:wrap}
+.lesson-diagram + .lesson-chart {display:none}
+.lesson-diagram {display:grid;gap:14px;min-width:0;font-size:13px}
+.lesson-diagram pre {white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.65 var(--font-mono);color:var(--text-secondary)}
+.lesson-route,.zone-grid {display:grid;grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr);align-items:center;gap:12px}
+.lesson-route>div,.worker,.layer-stack>div,.zone-grid>div,.load-balancer {
+  background:var(--bg-elevated);border:1px solid var(--edge);border-radius:12px;
+  padding:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  transition:background .25s,border-color .25s;
+}
+.lesson-route>div,.zone-grid>div {flex-direction:column;text-align:center;overflow-wrap:anywhere}
+.lesson-route>svg,.load-balancer svg,.worker svg {color:var(--accent-cyan)}
+.worker strong,.zone-grid>div>div {display:flex;gap:8px;align-items:center}
+.worker span {padding:5px 8px;border-radius:6px;font-size:12px}
+.lesson-diagram :is([data-status=Ready],[data-status=Cached]) {color:var(--accent-emerald);background:color-mix(in srgb,var(--accent-emerald) 10%,var(--bg-elevated))}
+.lesson-diagram :is([data-status=Lost],[data-status=Rebuild],[data-status=Starting]) {color:var(--accent-amber);background:color-mix(in srgb,var(--accent-amber) 9%,var(--bg-elevated))}
+.layer-stack {display:flex;flex-direction:column-reverse;gap:6px}
+.layer-stack b {margin-left:auto}
+.layer-stack [aria-current=step] {border-color:var(--accent-cyan);box-shadow:inset 4px 0 var(--accent-cyan)}
+.load-balancer {justify-content:center;justify-self:center}
+.zone-grid {grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.zone-grid meter {max-width:100%}
+.lesson-diagram p {text-align:center}
+@media(max-width:600px){.bench-tabs button {padding:7px 9px}.lesson-route>div,.zone-grid>div {padding:8px}}

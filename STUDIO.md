@@ -16,7 +16,7 @@ Run `node --experimental-strip-types scripts/check-replays.mjs` to validate cove
 
 ## Interactive lessons
 
-Use the Learn page to change inputs, play an experiment or inspect a single step. The SQL preview models a small join and aggregation. The SQL workspace charts numeric columns of actual query results. Run `node --experimental-strip-types scripts/check-lessons.mjs` to check the lesson scenarios.
+Use the Learn page to change inputs, play an experiment or inspect a single step. The SQL preview matches employee and department keys before filtering and grouping salaries. C# models aliasing and copying. Kubernetes models replica recovery, Docker shows cache invalidation in a single build stage, and Cloud computing routes an adjustable load through an outage. The capacities and build durations are illustrative. The SQL workspace charts numeric columns of actual query results. Run `node --experimental-strip-types scripts/check-lessons.mjs` to check the lesson scenarios.
 
 Some replays use operation descriptions in place of source lines. Their line numbers identify the recorded operations. The trace credits distinguish these from the original teaching models and adapted examples.
 
@@ -27,3 +27,12 @@ Choose a language next to the walkthrough. C++ is the default when available. Ex
 Run `node scripts/check-solutions.mjs` for coverage and source checks. The bundled files and extraSolutions.ts contain 4,028 entries with code, including 3,610 with Python, C++ and Java. Missing references link to community solutions. This check does not compile or judge the submissions.
 
 To rebuild the batches, check out both source revisions in `public/solutions/NOTICE.txt`, then run `python scripts/pack-solutions.py /path/to/doocs/leetcode /path/to/walkccc/LeetCode`. Keep the revision links in Solutions.tsx in sync when updating the sources.
+
+
+### Choosing and reviewing implementations
+
+After packing the pinned sources, run `python scripts/select-approaches.py /path/to/doocs/leetcode` and then `python scripts/simplify-solutions.py`. The second script lists its Python packages and needs clang-format and ruff on PATH. This is a build-time content update. The site reads local batches without a compiler or external fetch.
+
+The first script selects specific alternatives by section number in the pinned source. Recheck those numbers before changing the source revision. The second script improves naming and layout. Source labels refer to the reference code, independently of the recorded example. The app gives priority to the hand-written variants in coreSolutions.ts and windowSolutions.json. Short explanations for compact answers live in readingNotes.ts. The catalog includes language-specific exercises and 128 entries with a recording but no bundled code.
+
+Run `python scripts/check-windows.py` with g++ installed to compile the C++ window examples and check #904 against exhaustive small inputs. This script compiles only the project’s curated lessons. Run `node scripts/check-lessons.mjs` to verify lesson states, including the load and build-cache scenarios. Neither test establishes optimality across the catalog.

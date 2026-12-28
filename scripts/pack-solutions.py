@@ -48,7 +48,7 @@ for n, slug, title, *_ in catalog:
 
 for key, batch in batches.items():
     (out / f"{key}.json").write_text(json.dumps(batch, ensure_ascii=False, sort_keys=True, indent=1)+"\n")
-(out / "NOTICE.txt").write_text(f"""Reference solutions for LeetCode problems. Extracted first available code blocks by language, trimmed trailing whitespace and grouped by problem ID. Source links appear with each solution.
+(out / "NOTICE.txt").write_text(f"""Reference solutions for LeetCode problems. Selected code variants by language, adapted names and formatting, added approach labels and grouped by problem ID. Source links appear with each solution.
 
 Doocs contributors, CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
 https://github.com/doocs/leetcode/tree/{git(doocs,'rev-parse','HEAD').strip()}/solution

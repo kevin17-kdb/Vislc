@@ -19,11 +19,17 @@ for (const lesson of experiments) {
     if(lesson.topic==="AI")assert(Math.abs(values.reduce((a,b)=>a+b)-100)<0.001);
     if(lesson.topic==="Sorting")assert.deepEqual(values,[6,2,8,4,i].sort((a,b)=>a-b));
     if(lesson.topic==="Graphs")assert.equal(values.length,5);
+    if(lesson.topic==="Cloud computing") {
+      for (const scene of scenes) assert.equal(scene.bars.reduce((sum,b)=>sum+b[1],0),i);
+      assert.equal(scenes[1].bars[2][1],Math.max(0,i-16));
+      assert.equal(values[2],0);
+    }
+    if(lesson.topic==="Docker")assert.deepEqual(values,[8,1,24,2].map((n,j)=>j+1<i?0:n));
     if(lesson.topic==="Kafka")assert.equal(values.reduce((a,b)=>a+b),92);
-    if(lesson.topic==="Cloud")assert.deepEqual(values,[i,i,0]);
+    if(lesson.topic==="Kubernetes")assert.deepEqual(values,[i,i,0]);
     if(lesson.topic==="Search")assert.equal(final.label==="No match",![1,4,6,7,10,12,14].includes(i));
     if(lesson.topic==="SQL")assert.equal(values.reduce((a,b)=>a+b),[95,80,95,65,110].filter(n=>n>=i).reduce((a,b)=>a+b));
-    if(lesson.topic==="OOP")assert.deepEqual(values,[i,i,0]);
+    if(lesson.topic==="C#")assert.deepEqual(values,[i,i,0]);
     if(lesson.topic==="Windows"){
       const a=[4,2,6,1,8,3,5];
       const expected=Math.max(...a.slice(i-1).map((_,j)=>a.slice(j,j+i).reduce((a,b)=>a+b)));

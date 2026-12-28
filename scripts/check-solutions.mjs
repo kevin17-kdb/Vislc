@@ -22,3 +22,17 @@ for (const [id] of catalog) {
 }
 assert(complete >= 3610 && available >= 4028);
 console.log({complete, available, total: catalog.length});
+
+const {coreSolutions} = await import("../src/lib/leetcode/coreSolutions.ts");
+const {readingNotes} = await import("../src/lib/leetcode/readingNotes.ts");
+const windows=read("src/lib/leetcode/windowSolutions.json");
+assert.equal(Object.keys(windows).length,22);
+assert.equal(Object.keys(readingNotes).length,112);
+for (const [id,lesson] of Object.entries({...coreSolutions,...windows})) {
+  assert(lesson.idea && lesson.cpp.includes("class Solution") && lesson.space, id);
+  if (id in coreSolutions || id==="904") {
+    assert(lesson.python.includes("class Solution") && lesson.java.includes("class Solution"),id);
+  }
+}
+assert(windows[904].cpp.includes("h[fruits[l]]--;"));
+assert(coreSolutions[300].cpp.includes("lower_bound"));

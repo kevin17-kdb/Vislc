@@ -13,8 +13,8 @@ import { VizWorkspace } from "@/components/viz/VizWorkspace";
 
 type CloudK8sTab = "k8s" | "docker" | "cloud";
 
-export function K8sCloudLabView() {
-  const [tab, setTab] = useState<CloudK8sTab>("k8s");
+export function K8sCloudLabView({initial="k8s"}:{initial?:CloudK8sTab}) {
+  const [tab, setTab] = useState<CloudK8sTab>(initial);
 
   // Kubernetes state
   const [desiredReplicas, setDesiredReplicas] = useState(4);
