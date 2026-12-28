@@ -36,3 +36,11 @@ After packing the pinned sources, run `python scripts/select-approaches.py /path
 The first script selects specific alternatives by section number in the pinned source. Recheck those numbers before changing the source revision. The second script improves naming and layout. Source labels refer to the reference code, independently of the recorded example. The app gives priority to the hand-written variants in coreSolutions.ts and windowSolutions.json. Short explanations for compact answers live in readingNotes.ts. The catalog includes language-specific exercises and 128 entries with a recording but no bundled code.
 
 Run `python scripts/check-windows.py` with g++ installed to compile the C++ window examples and check #904 against exhaustive small inputs. This script compiles only the project’s curated lessons. Run `node scripts/check-lessons.mjs` to verify lesson states, including the load and build-cache scenarios. Neither test establishes optimality across the catalog.
+
+## Course reader
+
+Open /learn and select a course, or search chapter titles. The course cards resume at the first uncompleted chapter. Each chapter has a shareable /learn/{course}/{chapter} URL. Completion and theme preferences use browser storage and do not sync to other devices. The palette in the header includes Wildflower Meadow, Tidal Lagoon, Desert Clay and Alpine Dusk.
+
+Course definitions live in src/lib/learn/courses. A lesson includes a concept, example, walkthrough, exercise, answer and optional interactive example. Match the visual name to an experiment or a custom view in Interactive.tsx. Each course has three equal sections. Keep existing course slugs and chapter order stable when editing so saved completion numbers stay meaningful. Each final chapter includes a project brief, a checklist and a worked solution from projects.ts.
+
+Run npm test for content and route-data checks, node scripts/check-lessons.mjs for the simulator scenarios and npm run build to generate the reader pages. The JavaScript project is self-contained HTML. Examples using DOM nodes or remote endpoints describe the environment they expect.

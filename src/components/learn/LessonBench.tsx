@@ -28,7 +28,7 @@ export function LessonBench() {
   );
 }
 
-function Experiment({ index }: { index: number }) {
+export function Experiment({ index }: { index: number }) {
   const lesson = experiments[index];
   const [parameter, change] = useState(lesson.initial);
   const [step, seek] = useState(0);

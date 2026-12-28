@@ -3,6 +3,10 @@ import { clamp } from "@/lib/utils";
 import type { LearningMode, WorkspaceMode } from "@/lib/viz/types";
 
 export type AppTheme =
+  | "meadow"
+  | "lagoon"
+  | "dune"
+  | "alpine"
   | "dark-glass"
   | "light-glass"
   | "midnight-glass"

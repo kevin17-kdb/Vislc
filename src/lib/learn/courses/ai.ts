@@ -1,0 +1,133 @@
+import type { Course } from "./types";
+export const ai: Course[] = [
+  {
+    slug: "ml",
+    title: "Machine learning",
+    group: "AI",
+    lab: "/ai",
+    summary:
+      "Train a predictor, measure errors, choose thresholds and diagnose failures on unseen data.",
+    project: "Predict late deliveries",
+    brief:
+      "Define a label and prediction time. Build a baseline using only data available when the order is placed. Evaluate on a later time period and choose a threshold for a limited support team.",
+    rubric:
+      "Show how the split prevents leakage. Report a confusion matrix, precision, recall and flags per day. Compare against a constant prediction and inspect the largest error slices.",
+    lessons: [
+      [
+        "Features, labels and baselines",
+        "A supervised example contains features available at prediction time and a target observed later. Regression predicts a number. Classification predicts a category or a score for a category. A baseline tells you how much improvement a more complex model delivers.",
+        "distance km   1   2   3\nminutes      10  14  18\nconstant prediction = 14",
+        "The mean minimizes squared error among constant predictors. The absolute errors are 4, 0 and 4. A model using distance may improve the prediction, but three training examples cannot establish generalization.",
+        "What would leak the answer in a delivery prediction?",
+        "A feature such as the actual arrival timestamp or a status recorded after delivery. Reconstruct each feature as it existed at the decision time.",
+      ],
+      [
+        "Linear regression and loss",
+        "A linear predictor uses ŷ = wx + b. Its slope w is the predicted change per input unit and b is the intercept. A residual is the difference between a prediction and its target. Squared loss penalizes large misses disproportionately.",
+        "x = [1,2,3], y = [10,14,18]\nw = 3, b = 7 → predictions [10,13,16]\nMSE = (0² + 1² + 2²) / 3 = 5/3",
+        "The model underestimates longer trips. Increasing the slope to four and reducing the intercept to six fits these three points exactly. Extrapolation beyond the training range still depends on whether the relationship stays linear.",
+        "How would a single extreme delay affect MSE and MAE?",
+        "A residual of 20 contributes 400 to the squared-error sum and 20 to the absolute-error sum. Choose a loss that reflects the cost of large mistakes.",
+      ],
+      [
+        "Gradient descent",
+        "A gradient gives the local direction of steepest increase. To reduce a differentiable loss, move against its gradient. The learning rate determines the size of the move. For the single weight model ŷ = wx and half squared error, the derivative is (wx − y)x.",
+        "x = 2, y = 6, w = 1\ngradient = (2 − 6) × 2 = −8\nw ← 1 − 0.1 × (−8) = 1.8",
+        "The prediction rises from 2 to 3.6. Half squared error falls from 8 to 2.88. Mini-batch gradients use a subset of examples and therefore fluctuate around the full-data direction.",
+        "What happens with a learning rate of one here?",
+        "The weight jumps to 9. The new prediction is 18 and half squared error becomes 72. A larger step can overshoot the minimum.",
+        "gradient",
+      ],
+      [
+        "Classification and decision thresholds",
+        "A binary classifier can convert a score to a probability-like value with the sigmoid function. A decision threshold turns that value into an action. Precision asks what fraction of flagged cases were positive. Recall asks what fraction of actual positives were found.",
+        "true positives 18, false positives 6\nfalse negatives 12, true negatives 64\nprecision = 18/24 = 75%\nrecall = 18/30 = 60%",
+        "Lowering a fixed score threshold includes more examples. Recall cannot fall on the same labeled set, but precision can change in either direction. A score of 0.8 is interpretable as an 80% chance only when predictions are suitably calibrated.",
+        "Why can 99% accuracy be useless?",
+        "If one percent of cases are positive, always predicting negative reaches 99% accuracy with zero recall for the positive class.",
+      ],
+      [
+        "Validation, leakage and regularization",
+        "Fit model parameters on training examples. Use validation examples to choose hyperparameters. Reserve the test set for an evaluation after those decisions. Fit preprocessing only on training data. A regularizer adds a cost for certain model properties, such as large weights.",
+        "model A    train loss 0.02    validation 0.40\nmodel B    train loss 0.12    validation 0.16",
+        "Assuming the same metric and split, B is a better candidate for unseen data. A large gap can suggest overfitting or distribution mismatch. Examine learning curves and check whether repeated users cross the split.",
+        "Why can a random split mislead on time series?",
+        "It may train on future behavior and validate on past records. Use chronological windows and compute rolling features from past observations only.",
+      ],
+      [
+        "Distribution shift and monitoring",
+        "After deployment, feature distributions and the relationship between inputs and labels can change. Monitor missing values, inputs, prediction rates and delayed outcome metrics. Break results down by meaningful groups because averages can conceal opposing changes.",
+        "region A   90% → 95%\nregion B   90% → 70%\ntraffic     A 80%, B 20%",
+        "With a fixed mix the weighted accuracy remains 90%. Region B has nevertheless lost 20 percentage points. A drift alert is a reason to investigate data quality, changing traffic and model behavior before retraining.",
+        "How would you compare a replacement safely?",
+        "Run it on the same incoming cases without changing user-facing decisions. Compare paired outcomes, latency and group-level metrics once labels arrive. Define rollback conditions before rollout.",
+      ],
+    ],
+  },
+  {
+    slug: "deep-learning",
+    title: "Deep learning & generative AI",
+    group: "AI",
+    lab: "/ai",
+    summary:
+      "Trace a neural network, attention, sampling and retrieval from inputs through evaluation.",
+    project: "Build a grounded study assistant",
+    brief:
+      "Split course notes into sections with stable identifiers. Retrieve relevant sections for 20 questions, including five whose answers are absent. Require an evidence reference or a clear abstention.",
+    rubric:
+      "Measure whether the supporting section appears in the top three results, then grade answer correctness separately. Record false answers on unanswerable questions. Compare two chunking strategies using the same test questions.",
+    lessons: [
+      [
+        "Neurons and nonlinear layers",
+        "A dense neuron combines weighted inputs and a bias, then applies an activation. A layer computes several such outputs together. Rectified linear activation, ReLU, returns the larger of zero and its input. Nonlinearities let a stack of layers represent more than one affine transformation.",
+        "x = [2, −1], w = [0.5, 2], b = 0.5\nz = 1 − 2 + 0.5 = −0.5\nReLU(z) = 0",
+        "The negative weighted sum is suppressed. Raising the bias to two changes z to one and activates this unit. A dense layer with three inputs and four outputs has twelve weights and four biases.",
+        "How many parameters connect four inputs to ten outputs?",
+        "Forty weights plus ten biases gives fifty. The activation adds no trainable parameters for ordinary ReLU.",
+      ],
+      [
+        "Backpropagation through a chain",
+        "A forward pass stores the intermediate values used to compute loss. Backpropagation applies the chain rule from loss toward earlier parameters. Where a parameter influences several paths, their derivative contributions add. The optimizer then updates parameters using those gradients.",
+        "x = 2, w = 3, z = wx, ŷ = ReLU(z)\ntarget = 4, loss = (ŷ − 4)² / 2\ndL/dw = (6 − 4) × 1 × 2 = 4",
+        "The local derivative of the positive ReLU is one. At a learning rate of 0.1, the weight becomes 2.6. The prediction becomes 5.2 and the loss falls from 2 to 0.72.",
+        "What if z is strictly negative?",
+        "The ReLU derivative is zero on that input. No gradient flows through this path for that example. Other examples can still activate the same unit.",
+        "gradient",
+      ],
+      [
+        "Tokens and embeddings",
+        "A tokenizer maps text to discrete IDs, often using subword pieces. An embedding table maps each ID to a learned vector. The numeric distance between token IDs has no semantic meaning. A sequence model also needs positional information to distinguish different orders.",
+        "vocabulary size 10,000\nembedding width 128\nsequence length 20\noutput shape 20 × 128",
+        "The table contains 1,280,000 scalar values. Looking up twenty tokens selects twenty rows, including duplicates. The contextual layers later let the same token acquire different representations in different sentences.",
+        "What happens when sequence length doubles?",
+        "The embedding output doubles in size while the vocabulary table stays fixed. A dense attention score matrix for the sequence grows fourfold.",
+      ],
+      [
+        "Attention and causal masking",
+        "Each position produces a query, key and value. A query scores the keys by scaled dot product. Softmax normalizes the allowed scores into weights. A weighted sum of values forms the output. A causal mask prevents a position from consulting later tokens.",
+        "allowed logits [0, ln 3]\nexponentials [1, 3] → weights [0.25, 0.75]\nvalues [2, 6] → output 5",
+        "Keys influence where to look and values carry what gets combined. With only the first position allowed, its weight becomes one. Multiple heads learn different projections and combine their outputs.",
+        "Why divide dot products by the square root of key width?",
+        "Under common initialization assumptions the variance of a dot product grows with width. Scaling helps avoid excessively sharp softmax distributions early in training.",
+        "attention",
+      ],
+      [
+        "Next-token sampling",
+        "A language model produces logits for possible next tokens. Divide logits by a positive temperature before softmax. A lower temperature sharpens the distribution. Top-k retains a fixed number of candidates, while nucleus sampling keeps a prefix whose cumulative probability reaches a chosen threshold.",
+        "probabilities 0.55, 0.25, 0.15, 0.05\ntop-p = 0.8 → retain first two\nrenormalized probabilities 0.6875, 0.3125",
+        "The retained probabilities sum to 0.8, so divide each by that total. Sampling then draws one token and repeats with the updated context. Lower randomness does not guarantee factual accuracy.",
+        "Can temperature change the highest-ranked token by itself?",
+        "Dividing by a positive constant preserves ordering. It changes relative probabilities and therefore sampling frequency. Ties still need a tie-breaking rule.",
+        "AI",
+      ],
+      [
+        "Retrieval, grounding and evaluation",
+        "A retrieval-augmented system finds documents, selects passages and gives them to a generator with the question. Small chunks can isolate details but lose context. Large chunks retain context but compete for the input budget. Keep stable document and section identifiers so evidence can be inspected.",
+        "20 answerable questions\n16 with evidence in top 3 → hit rate 80%\n12 correct among those 16 → 75% conditional accuracy",
+        "The four retrieval misses and four generation failures require different fixes. A reranker can improve passage ordering. A citation check asks whether a cited passage actually supports the answer. Include questions with no answer in the corpus.",
+        "How would you diagnose a question spanning two sections?",
+        "Label both required passages. Measure whether both were retrieved, then repeat with both passages supplied directly. This separates missing context from an inability to combine it.",
+      ],
+    ],
+  },
+];

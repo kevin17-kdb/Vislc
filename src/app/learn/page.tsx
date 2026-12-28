@@ -1,3 +1,5 @@
+import { Books } from "@/components/learn/Books";
+import { courses } from "@/lib/learn/courses";
 import { LessonBench } from "@/components/learn/LessonBench";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -14,31 +16,36 @@ const CURRICULUM_TRACKS: {
     items: [
       {
         title: "Data Structures & Sorting Lab",
-        summary: "QuickSort partitioning, MergeSort splitting, Heaps, BST, Trie, Union-Find & Segment Trees.",
+        summary:
+          "QuickSort partitioning, MergeSort splitting, Heaps, BST, Trie, Union-Find & Segment Trees.",
         href: "/fundamentals",
         tag: "Interactive Lab",
       },
       {
         title: "Sliding Window Maximum Sum",
-        summary: "Watch a physical window glide across numbers, subtracting the element leaving and adding the new one.",
+        summary:
+          "Watch a physical window glide across numbers, subtracting the element leaving and adding the new one.",
         href: "/labs/sliding-window",
         tag: "Reference Lesson",
       },
       {
         title: "Binary Search Space Halving",
-        summary: "See why checking the middle lets us throw away half the numbers at once.",
+        summary:
+          "See why checking the middle lets us throw away half the numbers at once.",
         href: "/labs/binary-search",
         tag: "Reference Lesson",
       },
       {
         title: "BFS & DFS Graph Traversal",
-        summary: "Compare level-by-level Queue waves against depth-first Stack exploration.",
+        summary:
+          "Compare level-by-level Queue waves against depth-first Stack exploration.",
         href: "/labs/bfs-vs-dfs",
         tag: "Reference Lesson",
       },
       {
         title: "2D Dynamic Programming Matrix",
-        summary: "Connect subproblem dependencies visually across LCS & Knapsack tables.",
+        summary:
+          "Connect subproblem dependencies visually across LCS & Knapsack tables.",
         href: "/labs/dp-2d-lcs",
         tag: "Reference Lesson",
       },
@@ -51,19 +58,22 @@ const CURRICULUM_TRACKS: {
     items: [
       {
         title: "OOP Objects, Memory & C# / .NET",
-        summary: "Interactive Car objects on Heap, Aliasing, Encapsulation, Polymorphic VTables, LINQ & async/await.",
+        summary:
+          "Interactive Car objects on Heap, Aliasing, Encapsulation, Polymorphic VTables, LINQ & async/await.",
         href: "/oop-csharp",
         tag: "Interactive Objects",
       },
       {
         title: "SQL & PostgreSQL Visual Lab",
-        summary: "Editable tables, real PGlite execution, animated JOIN row matching, Window frames & MVCC.",
+        summary:
+          "Editable tables, real PGlite execution, animated JOIN row matching, Window frames & MVCC.",
         href: "/sql",
         tag: "Real Postgres",
       },
       {
         title: "Operating Systems Lab",
-        summary: "CPU Gantt schedulers, virtual-to-physical TLB paging, and deadlock cycles.",
+        summary:
+          "CPU Gantt schedulers, virtual-to-physical TLB paging, and deadlock cycles.",
         href: "/os",
         tag: "Kernel Sim",
       },
@@ -76,19 +86,22 @@ const CURRICULUM_TRACKS: {
     items: [
       {
         title: "REST APIs & Apache Kafka",
-        summary: "Request lifecycle through DNS/Middleware/DB plus Kafka partition offsets & rebalancing.",
+        summary:
+          "Request lifecycle through DNS/Middleware/DB plus Kafka partition offsets & rebalancing.",
         href: "/backend",
         tag: "Cluster Sim",
       },
       {
         title: "Docker, Kubernetes & Cloud",
-        summary: "Container layers, Pod replica scheduling, rolling updates & multi-AZ traffic flow.",
+        summary:
+          "Container layers, Pod replica scheduling, rolling updates & multi-AZ traffic flow.",
         href: "/cloud-k8s",
         tag: "Cluster Sim",
       },
       {
         title: "AI Academy: ML, Deep Learning & GenAI",
-        summary: "Interactive Linear Regression residuals, Forward Propagation, Self-Attention & RAG pipelines.",
+        summary:
+          "Interactive Linear Regression residuals, Forward Propagation, Self-Attention & RAG pipelines.",
         href: "/ai",
         tag: "Math & AI",
       },
@@ -99,24 +112,40 @@ const CURRICULUM_TRACKS: {
 export default function LearnHubPage() {
   return (
     <div className="max-w-5xl mx-auto space-y-12 pb-12">
-      <header className="space-y-2 border-b border-[var(--glass-border)] pb-6">
-        <div className="flex flex-wrap items-baseline justify-between gap-3">
-          <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[var(--text-primary)]">
-            Learn visually
-          </h1>
-          <Link
-            href="/roadmap"
-            className="inline-flex items-center gap-1.5 text-sm text-[var(--accent-cyan)] hover:underline"
-          >
-            View roadmap <ArrowRight className="w-4 h-4" />
-          </Link>
+      <section className="study-intro">
+        <div>
+          <small>
+            {courses.length} courses　/　
+            {courses.reduce((n, c) => n + c.lessons.length, 0)} chapters
+          </small>
+          <h1>Learn at your pace</h1>
+          <p>
+            Start with the basics, work through examples and build a project.
+            Your progress stays in this browser.
+          </p>
+          <div>
+            <Link href="#experiments">Try a visual lab ↓</Link>
+            <Link href="/roadmap">Roadmap →</Link>
+          </div>
         </div>
-        <p className="text-[17px] text-[var(--text-secondary)] max-w-2xl leading-relaxed">
-          Change an input and follow each step. Open the full lab to explore more scenarios and inspect the code.
-        </p>
-      </header>
-      <LessonBench />
-
+        <div className="vista" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </div>
+      </section>
+      <Books
+        catalog={courses.map(({ slug, title, group, summary, lessons }) => ({
+          slug,
+          title,
+          group,
+          summary,
+          chapters: lessons.map((l) => l[0]),
+        }))}
+      />
+      <div id="experiments" className="scroll-mt-20">
+        <LessonBench />
+      </div>
       <div className="space-y-10">
         {CURRICULUM_TRACKS.map((group) => (
           <section key={group.section} className="space-y-3">

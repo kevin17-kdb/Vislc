@@ -80,6 +80,10 @@ const THEMES: {
   label: string;
   swatch: string;
 }[] = [
+  { id: "meadow", label: "Wildflower Meadow", swatch: "#80ac63" },
+  { id: "lagoon", label: "Tidal Lagoon", swatch: "#268c93" },
+  { id: "dune", label: "Desert Clay", swatch: "#d08044" },
+  { id: "alpine", label: "Alpine Dusk", swatch: "#7f8dce" },
   { id: "dark-glass", label: "Obsidian", swatch: "#141822" },
   { id: "light-glass", label: "Arctic Glass", swatch: "#e2effc" },
   { id: "midnight-glass", label: "Midnight Ocean", swatch: "#0b2442" },
@@ -129,6 +133,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   const breadcrumb = (() => {
     if (pathname === "/") return "Home";
+    if (pathname.startsWith("/learn/")) return "Learn / Course reader";
     if (pathname === "/learn") return "Learn / CS & Engineering";
     if (pathname === "/playground") return "Playground";
     if (pathname === "/roadmap") return "Learn / Coverage & Roadmap";
@@ -290,7 +295,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 type="button"
                 onClick={() => setThemeOpen((v) => !v)}
                 className="flex items-center gap-2 px-3 py-1.5 rounded-full glass-chip text-[12px] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                aria-label="Choose visual theme"
+                aria-label="Choose visual theme" aria-expanded={themeOpen}
               >
                 <Palette className="w-3.5 h-3.5 text-[var(--accent-cyan)]" />
                 <span className="hidden sm:inline">
@@ -299,12 +304,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </button>
 
               {themeOpen && (
-                <div className="absolute right-0 mt-2 w-48 rounded-2xl glass-panel-strong p-1.5 z-50 space-y-0.5">
+                <div className="absolute right-0 mt-2 w-56 max-h-[75dvh] overflow-y-auto rounded-2xl glass-panel-strong theme-list p-1.5 z-50 space-y-0.5">
                   {THEMES.map((t) => {
                     const selected = theme === t.id;
                     return (
                       <button
                         key={t.id}
+                        aria-pressed={selected}
                         type="button"
                         onClick={() => {
                           setTheme(t.id);
