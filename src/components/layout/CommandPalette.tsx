@@ -2,7 +2,14 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Search, Sparkles, ArrowRight, Map, FlaskConical, X } from "lucide-react";
+import {
+  Search,
+  Sparkles,
+  ArrowRight,
+  Map,
+  FlaskConical,
+  X,
+} from "lucide-react";
 import { CURRICULUM, FLAGSHIP_LABS } from "@/lib/curriculum";
 import { PATTERN_CATALOG } from "@/lib/patterns/catalog";
 import { library } from "@/lib/leetcode/library";
@@ -52,7 +59,18 @@ export function CommandPalette() {
     }));
 
     const plannedItems = CURRICULUM.phases
-      .filter((p) => !["phase-1", "phase-2", "phase-3", "phase-4", "phase-5", "phase-6", "phase-7"].includes(p.id))
+      .filter(
+        (p) =>
+          ![
+            "phase-1",
+            "phase-2",
+            "phase-3",
+            "phase-4",
+            "phase-5",
+            "phase-6",
+            "phase-7",
+          ].includes(p.id),
+      )
       .flatMap((phase) =>
         phase.modules.map((m) => ({
           id: `plan-${m.slug}`,
@@ -60,7 +78,7 @@ export function CommandPalette() {
           subtitle: `${phase.title} (Planned)`,
           href: `/roadmap#${m.slug}`,
           status: "planned" as const,
-        }))
+        })),
       );
 
     const q = query.trim().toLowerCase();
@@ -89,7 +107,8 @@ export function CommandPalette() {
       {
         id: "fundamentals",
         title: "DSA Fundamentals Lab",
-        subtitle: "Sorting Arena, Min-Heap, BST, Hash Map, Trie, Union-Find, Segment Tree",
+        subtitle:
+          "Sorting Arena, Min-Heap, BST, Hash Map, Trie, Union-Find, Segment Tree",
         href: "/fundamentals",
         status: "implemented" as const,
       },
@@ -110,7 +129,8 @@ export function CommandPalette() {
       {
         id: "sql",
         title: "SQL & PostgreSQL Visual Laboratory (PGlite)",
-        subtitle: "Live PostgreSQL, JOIN Animator, Window Functions, B-Tree & MVCC",
+        subtitle:
+          "Live PostgreSQL, JOIN Animator, Window Functions, B-Tree & MVCC",
         href: "/sql",
         status: "implemented" as const,
       },
@@ -124,35 +144,40 @@ export function CommandPalette() {
       {
         id: "oop-csharp",
         title: "OOP & C# / .NET Visual Laboratory",
-        subtitle: "Stack/Heap/Boxing, VTable Dispatch, LINQ Pipeline, async/await & DI",
+        subtitle:
+          "Stack/Heap/Boxing, VTable Dispatch, LINQ Pipeline, async/await & DI",
         href: "/oop-csharp",
         status: "implemented" as const,
       },
       {
         id: "backend-kafka",
         title: "REST API, Rate Limiter, JWT & Apache Kafka Lab",
-        subtitle: "API Gateway Lifecycle, Kafka Partitions, Consumer Lag & Broker Failover",
+        subtitle:
+          "API Gateway Lifecycle, Kafka Partitions, Consumer Lag & Broker Failover",
         href: "/backend",
         status: "implemented" as const,
       },
       {
         id: "cloud-k8s",
         title: "Docker, Kubernetes & Cloud Architecture Lab",
-        subtitle: "Dockerfile Cache, K8s Control Plane/HPA/Failover & Cloud Cost Sandbox",
+        subtitle:
+          "Dockerfile Cache, K8s Control Plane/HPA/Failover & Cloud Cost Sandbox",
         href: "/cloud-k8s",
         status: "implemented" as const,
       },
       {
         id: "ai-academy",
         title: "AI Academy (ML, Deep Learning & Generative AI)",
-        subtitle: "Gradient Descent, K-Means, Neural Net Backprop, Self-Attention, Sampling & RAG",
+        subtitle:
+          "Gradient Descent, K-Means, Neural Net Backprop, Self-Attention, Sampling & RAG",
         href: "/ai",
         status: "implemented" as const,
       },
       {
         id: "revision-sm2",
         title: "SM-2 Spaced Repetition Revision Centre",
-        subtitle: "Mixed-Pattern Recall Flashcards & Daily Study Session Tracker",
+        subtitle:
+          "Mixed-Pattern Recall Flashcards & Daily Study Session Tracker",
         href: "/revision",
         status: "implemented" as const,
       },
@@ -169,13 +194,16 @@ export function CommandPalette() {
       ...plannedItems,
     ];
 
-    if (!q) return all.slice(0,40);
-    if (/^(?:lc\s*)?#?\d+$/.test(q)) return problemItems.filter(i=>i.id==="lc-"+q.replace(/\D/g,""));
-    return all.filter(
-      (item) =>
-        item.title.toLowerCase().includes(q) ||
-        item.subtitle.toLowerCase().includes(q)
-    ).slice(0,80);
+    if (!q) return all.slice(0, 40);
+    if (/^(?:lc\s*)?#?\d+$/.test(q))
+      return problemItems.filter((i) => i.id === "lc-" + q.replace(/\D/g, ""));
+    return all
+      .filter(
+        (item) =>
+          item.title.toLowerCase().includes(q) ||
+          item.subtitle.toLowerCase().includes(q),
+      )
+      .slice(0, 80);
   }, [query]);
 
   if (!commandOpen) return null;

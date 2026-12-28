@@ -17,9 +17,9 @@ import {
   Upload,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import {presets} from "@/lib/leetcode/steps";
+import { DEDICATED_VIZ_SLUGS } from "@/lib/leetcode/dedicated";
 import { library } from "@/lib/leetcode/library";
-import {useSearchParams} from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import {
   createImportedProblem,
   parseImportedProblemsJson,
@@ -31,71 +31,22 @@ import {
 } from "@/store/explorerStore";
 import type { ProblemCategory, ProblemDifficulty } from "@/lib/leetcode/types";
 
-const DEDICATED_VIZ_SLUGS = new Set([
-  ...library.filter(p=>presets[p.id]).map(p=>p.slug),
-  "two-sum",
-  "add-two-numbers",
-  "longest-substring-without-repeating-characters",
-  "longest-palindromic-substring",
-  "reverse-integer",
-  "container-with-most-water",
-  "longest-common-prefix",
-  "3sum",
-  "letter-combinations-of-a-phone-number",
-  "remove-nth-node-from-end-of-list",
-  "valid-parentheses",
-  "merge-two-sorted-lists",
-  "generate-parentheses",
-  "remove-duplicates-from-sorted-array",
-  "search-in-rotated-sorted-array",
-  "find-first-and-last-position",
-  "valid-sudoku",
-  "combination-sum",
-  "trapping-rain-water",
-  "permutations",
-  "rotate-image",
-  "maximum-subarray",
-  "spiral-matrix",
-  "jump-game",
-  "merge-intervals",
-  "climbing-stairs",
-  "minimum-window-substring",
-  "largest-rectangle-in-histogram",
-  "best-time-to-buy-and-sell-stock",
-  "linked-list-cycle",
-  "lru-cache",
-  "min-stack",
-  "combine-two-tables",
-  "second-highest-salary",
-  "rank-scores",
-  "department-highest-salary",
-  "rising-temperature",
-  "house-robber",
-  "number-of-islands",
-  "reverse-linked-list",
-  "implement-trie-prefix-tree",
-  "minimum-size-subarray-sum",
-  "invert-binary-tree",
-  "sliding-window-maximum",
-  "longest-increasing-subsequence",
-  "coin-change",
-  "top-k-frequent-elements",
-  "binary-search",
-  "rotting-oranges",
-  "daily-temperatures",
-  "longest-common-subsequence",
-]);
-
 type CollectionFilter = "all" | "dedicated" | "beginner" | "sql" | "dp-graphs";
 
 const PAGE_SIZE = 50;
 
-export default function ExplorerPage(){return <React.Suspense fallback={<p>Loading problems…</p>}><Explorer/></React.Suspense>}
-function Explorer(){
- const params=useSearchParams()
- return <List key={params.toString()} initial={params.get("q")??""}/>
+export default function ExplorerPage() {
+  return (
+    <React.Suspense fallback={<p>Loading problems…</p>}>
+      <Explorer />
+    </React.Suspense>
+  );
 }
-function List({initial}:{initial:string}) {
+function Explorer() {
+  const params = useSearchParams();
+  return <List key={params.toString()} initial={params.get("q") ?? ""} />;
+}
+function List({ initial }: { initial: string }) {
   const router = useRouter();
   const {
     statusBySlug,
@@ -107,10 +58,14 @@ function List({initial}:{initial:string}) {
 
   const [query, setQuery] = useState(initial);
   const [collection, setCollection] = useState<CollectionFilter>("all");
-  const [difficulty, setDifficulty] = useState<"All" | ProblemDifficulty>("All");
+  const [difficulty, setDifficulty] = useState<"All" | ProblemDifficulty>(
+    "All",
+  );
   const [category, setCategory] = useState<"All" | ProblemCategory>("All");
   const [patternSlug, setPatternSlug] = useState<string>("All");
-  const [statusFilter, setStatusFilter] = useState<"All" | ProblemProgressStatus>("All");
+  const [statusFilter, setStatusFilter] = useState<
+    "All" | ProblemProgressStatus
+  >("All");
   const [page, setPage] = useState(0);
 
   // Importer drawer state
@@ -123,33 +78,46 @@ function List({initial}:{initial:string}) {
   const [importFeedback, setImportFeedback] = useState<string | null>(null);
 
   const allProblems = useMemo(() => {
-    const map = new Map<string, (typeof library)[number] | (typeof importedProblems)[number]>(library.map(p=>[p.slug,p]));
+    const map = new Map<
+      string,
+      (typeof library)[number] | (typeof importedProblems)[number]
+    >(library.map((p) => [p.slug, p] as const));
     importedProblems.forEach((p) => {
-      if (!map.has(p.slug) && !library.some(x=>x.canonical===p.slug)) map.set(p.slug, p);
+      if (!map.has(p.slug) && !library.some((x) => x.canonical === p.slug))
+        map.set(p.slug, p);
     });
     return Array.from(map.values()).sort((a, b) => a.id - b.id);
   }, [importedProblems]);
 
   const patternMap = useMemo(
     () => new Map(PATTERN_CATALOG.map((p) => [p.slug, p.title])),
-    []
+    [],
   );
 
   const solvedCount = useMemo(
     () => allProblems.filter((p) => statusBySlug[p.slug] === "solved").length,
-    [allProblems, statusBySlug]
+    [allProblems, statusBySlug],
   );
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return allProblems.filter((p) => {
       const st = statusBySlug[p.slug] ?? "todo";
-      if (collection === "dedicated" && !DEDICATED_VIZ_SLUGS.has(p.slug)) return false;
+      if (collection === "dedicated" && !DEDICATED_VIZ_SLUGS.has(p.slug))
+        return false;
       if (collection === "beginner" && p.difficulty !== "Easy") return false;
       if (collection === "sql" && p.category !== "SQL") return false;
       if (
         collection === "dp-graphs" &&
-        !["dp-1d-2d", "greedy-vs-dp", "tree-bfs-dfs", "graph-bfs-dfs", "topological-sort", "union-find", "shortest-path-mst"].includes(p.patternSlug)
+        ![
+          "dp-1d-2d",
+          "greedy-vs-dp",
+          "tree-bfs-dfs",
+          "graph-bfs-dfs",
+          "topological-sort",
+          "union-find",
+          "shortest-path-mst",
+        ].includes(p.patternSlug)
       ) {
         return false;
       }
@@ -158,20 +126,30 @@ function List({initial}:{initial:string}) {
       if (patternSlug !== "All" && p.patternSlug !== patternSlug) return false;
       if (statusFilter !== "All" && st !== statusFilter) return false;
       if (!q) return true;
-      return (
-        /^(?:lc\s*)?#?\d+$/.test(q) ? p.id === Number(q.replace(/\D/g,"")) : p.slug.includes(q) || p.patternSlug.replaceAll("-"," ").toLowerCase().includes(q) ||
-        p.title.toLowerCase().includes(q) ||
-        p.summary.toLowerCase().includes(q) ||
-        p.dataStructures.some((d) => d.toLowerCase().includes(q))
-      );
+      return /^(?:lc\s*)?#?\d+$/.test(q)
+        ? p.id === Number(q.replace(/\D/g, ""))
+        : p.slug.includes(q) ||
+            p.patternSlug.replaceAll("-", " ").toLowerCase().includes(q) ||
+            p.title.toLowerCase().includes(q) ||
+            p.summary.toLowerCase().includes(q) ||
+            p.dataStructures.some((d) => d.toLowerCase().includes(q));
     });
-  }, [allProblems, collection, query, difficulty, category, patternSlug, statusFilter, statusBySlug]);
+  }, [
+    allProblems,
+    collection,
+    query,
+    difficulty,
+    category,
+    patternSlug,
+    statusFilter,
+    statusBySlug,
+  ]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const safePage = Math.min(page, totalPages - 1);
   const pageItems = filtered.slice(
     safePage * PAGE_SIZE,
-    safePage * PAGE_SIZE + PAGE_SIZE
+    safePage * PAGE_SIZE + PAGE_SIZE,
   );
 
   const handleAddSingle = () => {
@@ -189,7 +167,9 @@ function List({initial}:{initial:string}) {
     addImportedProblems([item]);
     setCustomId("");
     setCustomTitle("");
-    setImportFeedback(`Added #${item.id}. ${item.title} -> mapped to ${item.patternSlug}.`);
+    setImportFeedback(
+      `Added #${item.id}. ${item.title} -> mapped to ${item.patternSlug}.`,
+    );
   };
 
   const handleBulkImport = (raw: string) => {
@@ -201,7 +181,7 @@ function List({initial}:{initial:string}) {
     addImportedProblems(res.problems);
     setBulkJson("");
     setImportFeedback(
-      `Imported ${res.problems.length} problem(s)! Every problem now opens in the interactive visualizer.`
+      `Imported ${res.problems.length} problem(s)! Every problem now opens in the interactive visualizer.`,
     );
   };
 
@@ -222,13 +202,15 @@ function List({initial}:{initial:string}) {
       <section className="pb-4 border-b border-[var(--glass-border)] flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div className="space-y-1.5 max-w-2xl">
           <div className="text-xs font-medium text-[var(--accent-cyan)]">
-            {allProblems.length} Problems Indexed · {DEDICATED_VIZ_SLUGS.size} Dedicated Problem Visualizers
+            {allProblems.length} Problems Indexed · {DEDICATED_VIZ_SLUGS.size}{" "}
+            Dedicated Problem Visualizers
           </div>
           <h1 className="text-3xl font-semibold tracking-tight text-[var(--text-primary)]">
             Problem library
           </h1>
           <p className="text-[15px] text-[var(--text-secondary)]">
-            Choose a solution trace to follow an algorithm, or explore a shared pattern demo.
+            Choose a solution trace to follow an algorithm, or explore a shared
+            pattern demo.
           </p>
         </div>
 
@@ -246,7 +228,7 @@ function List({initial}:{initial:string}) {
               "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border text-xs font-medium transition-colors",
               showImporter
                 ? "bg-sky-400/20 border-sky-400/45 text-[var(--accent-cyan)]"
-                : "glass-chip text-[var(--text-primary)] hover:border-sky-400/40"
+                : "glass-chip text-[var(--text-primary)] hover:border-sky-400/40",
             )}
           >
             <Upload className="w-3.5 h-3.5" />
@@ -254,8 +236,9 @@ function List({initial}:{initial:string}) {
           </button>
           <button
             type="button"
+            disabled={!filtered.length}
             onClick={() => {
-              const pool = filtered.length > 0 ? filtered : allProblems;
+              const pool = filtered;
               const pick = pool[Math.floor(Math.random() * pool.length)];
               if (pick) router.push(`/explorer/${pick.slug}`);
             }}
@@ -283,7 +266,16 @@ function List({initial}:{initial:string}) {
                 Expand Catalogue (Single Problem or Bulk Public JSON)
               </h2>
               <p className="text-xs text-[var(--text-secondary)]">
-                Supports LeetCode&apos;s public <code className="font-mono text-[var(--accent-cyan)]">/api/problems/all/</code> JSON (<code className="font-mono">stat_status_pairs</code>) or custom <code className="font-mono">[{"{id, title, difficulty, patternSlug}"}]</code> arrays. Stored locally in your browser.
+                Supports LeetCode&apos;s public{" "}
+                <code className="font-mono text-[var(--accent-cyan)]">
+                  /api/problems/all/
+                </code>{" "}
+                JSON (<code className="font-mono">stat_status_pairs</code>) or
+                custom{" "}
+                <code className="font-mono">
+                  [{"{id, title, difficulty, patternSlug}"}]
+                </code>{" "}
+                arrays. Stored locally in your browser.
               </p>
             </div>
             {importedProblems.length > 0 && (
@@ -295,7 +287,8 @@ function List({initial}:{initial:string}) {
                 }}
                 className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-rose-400/15 border border-rose-400/35 text-xs text-[var(--accent-rose)]"
               >
-                <Trash2 className="w-3.5 h-3.5" /> Clear {importedProblems.length} Imported
+                <Trash2 className="w-3.5 h-3.5" /> Clear{" "}
+                {importedProblems.length} Imported
               </button>
             )}
           </div>
@@ -318,12 +311,20 @@ function List({initial}:{initial:string}) {
             />
             <select
               value={customDiff}
-              onChange={(e) => setCustomDiff(e.target.value as ProblemDifficulty)}
+              onChange={(e) =>
+                setCustomDiff(e.target.value as ProblemDifficulty)
+              }
               className="px-3 py-1.5 rounded-xl bg-black/30 border border-[var(--glass-border)] text-xs"
             >
-              <option value="Easy" className="bg-slate-900">Easy</option>
-              <option value="Medium" className="bg-slate-900">Medium</option>
-              <option value="Hard" className="bg-slate-900">Hard</option>
+              <option value="Easy" className="bg-slate-900">
+                Easy
+              </option>
+              <option value="Medium" className="bg-slate-900">
+                Medium
+              </option>
+              <option value="Hard" className="bg-slate-900">
+                Hard
+              </option>
             </select>
             <select
               value={customPattern}
@@ -392,7 +393,10 @@ function List({initial}:{initial:string}) {
         {(
           [
             ["all", "All Indexed Problems"],
-            ["dedicated", `Dedicated Visualizers (${DEDICATED_VIZ_SLUGS.size})`],
+            [
+              "dedicated",
+              `Dedicated Visualizers (${DEDICATED_VIZ_SLUGS.size})`,
+            ],
             ["beginner", "Beginner Friendly (Easy)"],
             ["sql", "SQL & Database"],
             ["dp-graphs", "DP & Graph Theory"],
@@ -409,7 +413,7 @@ function List({initial}:{initial:string}) {
               "px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors",
               collection === id
                 ? "bg-sky-400/20 border border-sky-400/45 text-[var(--accent-cyan)]"
-                : "glass-chip text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                : "glass-chip text-[var(--text-secondary)] hover:text-[var(--text-primary)]",
             )}
           >
             {label}
@@ -429,7 +433,8 @@ function List({initial}:{initial:string}) {
                 setQuery(e.target.value);
                 setPage(0);
               }}
-              aria-label="Search problems" placeholder="Search by #ID, title, data structure..."
+              aria-label="Search problems"
+              placeholder="Search by #ID, title, data structure..."
               className="w-full bg-transparent text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
             />
           </div>
@@ -443,10 +448,18 @@ function List({initial}:{initial:string}) {
             aria-label="Filter by difficulty"
             className="px-3 py-1.5 rounded-xl bg-black/30 border border-[var(--glass-border)] text-xs text-[var(--text-primary)]"
           >
-            <option value="All" className="bg-slate-900">All Difficulties</option>
-            <option value="Easy" className="bg-slate-900">Easy</option>
-            <option value="Medium" className="bg-slate-900">Medium</option>
-            <option value="Hard" className="bg-slate-900">Hard</option>
+            <option value="All" className="bg-slate-900">
+              All Difficulties
+            </option>
+            <option value="Easy" className="bg-slate-900">
+              Easy
+            </option>
+            <option value="Medium" className="bg-slate-900">
+              Medium
+            </option>
+            <option value="Hard" className="bg-slate-900">
+              Hard
+            </option>
           </select>
 
           <select
@@ -458,9 +471,15 @@ function List({initial}:{initial:string}) {
             aria-label="Filter by category"
             className="px-3 py-1.5 rounded-xl bg-black/30 border border-[var(--glass-border)] text-xs text-[var(--text-primary)]"
           >
-            <option value="All" className="bg-slate-900">All Categories</option>
-            <option value="Algorithms" className="bg-slate-900">Algorithms</option>
-            <option value="SQL" className="bg-slate-900">SQL</option>
+            <option value="All" className="bg-slate-900">
+              All Categories
+            </option>
+            <option value="Algorithms" className="bg-slate-900">
+              Algorithms
+            </option>
+            <option value="SQL" className="bg-slate-900">
+              SQL
+            </option>
           </select>
 
           <select
@@ -472,7 +491,9 @@ function List({initial}:{initial:string}) {
             aria-label="Filter by pattern"
             className="px-3 py-1.5 rounded-xl bg-black/30 border border-[var(--glass-border)] text-xs text-[var(--text-primary)] max-w-[210px]"
           >
-            <option value="All" className="bg-slate-900">All 21 Patterns</option>
+            <option value="All" className="bg-slate-900">
+              All 21 Patterns
+            </option>
             {PATTERN_CATALOG.map((p) => (
               <option key={p.slug} value={p.slug} className="bg-slate-900">
                 {p.title}
@@ -489,19 +510,40 @@ function List({initial}:{initial:string}) {
             aria-label="Filter by completion status"
             className="px-3 py-1.5 rounded-xl bg-black/30 border border-[var(--glass-border)] text-xs text-[var(--text-primary)]"
           >
-            <option value="All" className="bg-slate-900">All Statuses</option>
-            <option value="todo" className="bg-slate-900">Todo</option>
-            <option value="solved" className="bg-slate-900">Solved</option>
-            <option value="revisit" className="bg-slate-900">Needs Revision</option>
+            <option value="All" className="bg-slate-900">
+              All Statuses
+            </option>
+            <option value="todo" className="bg-slate-900">
+              Todo
+            </option>
+            <option value="solved" className="bg-slate-900">
+              Solved
+            </option>
+            <option value="revisit" className="bg-slate-900">
+              Needs Revision
+            </option>
           </select>
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[var(--text-muted)]">
           <span>
-            Showing {pageItems.length} of {filtered.length} matching problems (Page {safePage + 1}/{totalPages})
+            Showing {pageItems.length} of {filtered.length} matching problems
+            (Page {safePage + 1}/{totalPages})
           </span>
-          {totalPages>1 && <select aria-label="Go to page" value={safePage} onChange={e=>setPage(Number(e.target.value))}>{Array.from({length:totalPages},(_,i)=><option key={i} value={i}>Page {i+1}</option>)}</select>}
-{totalPages > 1 && (
+          {totalPages > 1 && (
+            <select
+              aria-label="Go to page"
+              value={safePage}
+              onChange={(e) => setPage(Number(e.target.value))}
+            >
+              {Array.from({ length: totalPages }, (_, i) => (
+                <option key={i} value={i}>
+                  Page {i + 1}
+                </option>
+              ))}
+            </select>
+          )}
+          {totalPages > 1 && (
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
@@ -527,8 +569,25 @@ function List({initial}:{initial:string}) {
       {/* Problem Table */}
       <section className="glass-panel rounded-2xl overflow-hidden">
         <div className="overflow-x-auto">
-          {!filtered.length&&<p className="p-6">No matches. <button onClick={()=>{setQuery("");setPage(0);setCategory("All");setDifficulty("All");setPatternSlug("All");setStatusFilter("All");setCollection("all")}}>Clear all filters</button></p>}
-<table className="w-full text-left border-collapse">
+          {!filtered.length && (
+            <p className="p-6">
+              No matches.{" "}
+              <button
+                onClick={() => {
+                  setQuery("");
+                  setPage(0);
+                  setCategory("All");
+                  setDifficulty("All");
+                  setPatternSlug("All");
+                  setStatusFilter("All");
+                  setCollection("all");
+                }}
+              >
+                Clear all filters
+              </button>
+            </p>
+          )}
+          <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-[var(--glass-border)] text-[11px] font-mono uppercase tracking-wider text-[var(--text-muted)]">
                 <th className="py-3 px-4">Status</th>
@@ -569,7 +628,8 @@ function List({initial}:{initial:string}) {
                     <td className="py-3 px-4">
                       <div className="flex flex-wrap items-center gap-2">
                         <Link
-                          prefetch={false} href={`/explorer/${p.slug}`}
+                          prefetch={false}
+                          href={`/explorer/${p.slug}`}
                           className="font-semibold text-[var(--text-primary)] hover:text-[var(--accent-cyan)] transition-colors"
                         >
                           {p.title}
@@ -581,7 +641,8 @@ function List({initial}:{initial:string}) {
                         )}
                       </div>
                       <div className="text-[11px] text-[var(--text-muted)] truncate max-w-md">
-                        {"paid" in p && p.paid ? "Premium · " : ""}{p.summary}
+                        {"paid" in p && p.paid ? "Premium · " : ""}
+                        {p.summary}
                       </div>
                     </td>
                     <td className="py-3 px-4">
@@ -598,7 +659,7 @@ function List({initial}:{initial:string}) {
                           p.difficulty === "Medium" &&
                             "bg-amber-400/10 border-amber-400/30 text-[var(--accent-amber)]",
                           p.difficulty === "Hard" &&
-                            "bg-rose-400/10 border-rose-400/30 text-[var(--accent-rose)]"
+                            "bg-rose-400/10 border-rose-400/30 text-[var(--accent-rose)]",
                         )}
                       >
                         {p.difficulty}
@@ -619,7 +680,8 @@ function List({initial}:{initial:string}) {
                           <ExternalLink className="w-3.5 h-3.5" />
                         </a>
                         <Link
-                          prefetch={false} href={`/explorer/${p.slug}`}
+                          prefetch={false}
+                          href={`/explorer/${p.slug}`}
                           className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-cyan-400/15 border border-cyan-400/35 text-[var(--accent-cyan)] font-medium hover:bg-cyan-400/25"
                         >
                           Study <ArrowRight className="w-3 h-3" />

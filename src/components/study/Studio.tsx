@@ -5,8 +5,13 @@ import { library, type Entry } from "@/lib/leetcode/library";
 import { trace, presets } from "@/lib/leetcode/steps";
 import { useExplorerStore } from "@/store/explorerStore";
 import { PATTERN_CATALOG } from "@/lib/patterns/catalog";
+import dynamic from "next/dynamic";
+import { Primer } from "./Primer";
 import { Walkthrough } from "./Walkthrough";
 
+const PatternLab = dynamic(() =>
+  import("@/components/patterns/PatternLabView").then((m) => m.PatternLabView),
+);
 function Player({ id, home = false }: { id: number; home?: boolean }) {
   const [pos, seek] = useState(home ? 5 : 0);
   const [playing, play] = useState(false);
@@ -198,6 +203,7 @@ export function Study({
     setProblemNote,
   } = useExplorerStore();
   const pattern = PATTERN_CATALOG.find((t) => t.slug === p.patternSlug);
+  const [open, expand] = useState(false);
   const next = library[p.id];
   const lesson = presets[p.id];
   return (
@@ -240,13 +246,21 @@ export function Study({
               <small>SHARED PATTERN DEMO</small>
               <h2>{pattern.title}</h2>
               <p>{pattern.invariant}</p>
+              <button
+                className="vl-primary"
+                aria-expanded={open}
+                onClick={() => expand(!open)}
+              >
+                {open ? "Close demo" : "Run shared demo"}
+              </button>
+              {open && <PatternLab key={p.slug} pattern={pattern} />}
               <Link href={"/patterns/" + pattern.slug}>
                 Visualize the pattern →
               </Link>
             </>
           ) : (
             <>
-              <h2>Explore related concepts</h2>
+              <Primer entry={p} key={p.id} />
               <Link href={p.category === "SQL" ? "/sql" : "/fundamentals"}>
                 {p.category === "SQL"
                   ? "Open the SQL lab"

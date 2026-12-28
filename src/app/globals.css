@@ -186,7 +186,7 @@
   --ambient-2: rgba(167, 139, 250, 0.025);
 }
 
-@theme inline {
+:root {
   --font-sans:
     "Inter", "Geist", "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-mono:
@@ -743,3 +743,6 @@ body {
     grid-column: 1/-1;
   }
 }
+.vl-board pre{font:600 clamp(14px,2vw,22px)/1.7 var(--font-mono);white-space:pre-wrap;color:var(--mint)}
+[data-theme="light-glass"] .vl{--line:#cbd5e1;--blue:#0369a1;--mint:#067558}
+.vl-guide .vl-primary{justify-self:start}
