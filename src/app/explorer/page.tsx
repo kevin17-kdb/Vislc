@@ -17,7 +17,9 @@ import {
   Upload,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { LEETCODE_PROBLEMS } from "@/lib/leetcode/problems";
+import {presets} from "@/lib/leetcode/steps";
+import { library } from "@/lib/leetcode/library";
+import {useSearchParams} from "next/navigation";
 import {
   createImportedProblem,
   parseImportedProblemsJson,
@@ -30,6 +32,7 @@ import {
 import type { ProblemCategory, ProblemDifficulty } from "@/lib/leetcode/types";
 
 const DEDICATED_VIZ_SLUGS = new Set([
+  ...library.filter(p=>presets[p.id]).map(p=>p.slug),
   "two-sum",
   "add-two-numbers",
   "longest-substring-without-repeating-characters",
@@ -87,7 +90,12 @@ type CollectionFilter = "all" | "dedicated" | "beginner" | "sql" | "dp-graphs";
 
 const PAGE_SIZE = 50;
 
-export default function ExplorerPage() {
+export default function ExplorerPage(){return <React.Suspense fallback={<p>Loading problems…</p>}><Explorer/></React.Suspense>}
+function Explorer(){
+ const params=useSearchParams()
+ return <List key={params.toString()} initial={params.get("q")??""}/>
+}
+function List({initial}:{initial:string}) {
   const router = useRouter();
   const {
     statusBySlug,
@@ -97,12 +105,7 @@ export default function ExplorerPage() {
     clearImportedProblems,
   } = useExplorerStore();
 
-  const [query, setQuery] = useState(() => {
-    if (typeof window !== "undefined") {
-      return new URLSearchParams(window.location.search).get("q") ?? "";
-    }
-    return "";
-  });
+  const [query, setQuery] = useState(initial);
   const [collection, setCollection] = useState<CollectionFilter>("all");
   const [difficulty, setDifficulty] = useState<"All" | ProblemDifficulty>("All");
   const [category, setCategory] = useState<"All" | ProblemCategory>("All");
@@ -120,9 +123,9 @@ export default function ExplorerPage() {
   const [importFeedback, setImportFeedback] = useState<string | null>(null);
 
   const allProblems = useMemo(() => {
-    const map = new Map(LEETCODE_PROBLEMS.map((p) => [p.slug, p]));
+    const map = new Map<string, (typeof library)[number] | (typeof importedProblems)[number]>(library.map(p=>[p.slug,p]));
     importedProblems.forEach((p) => {
-      if (!map.has(p.slug)) map.set(p.slug, p);
+      if (!map.has(p.slug) && !library.some(x=>x.canonical===p.slug)) map.set(p.slug, p);
     });
     return Array.from(map.values()).sort((a, b) => a.id - b.id);
   }, [importedProblems]);
@@ -156,7 +159,7 @@ export default function ExplorerPage() {
       if (statusFilter !== "All" && st !== statusFilter) return false;
       if (!q) return true;
       return (
-        String(p.id).includes(q) ||
+        /^(?:lc\s*)?#?\d+$/.test(q) ? p.id === Number(q.replace(/\D/g,"")) : p.slug.includes(q) || p.patternSlug.replaceAll("-"," ").toLowerCase().includes(q) ||
         p.title.toLowerCase().includes(q) ||
         p.summary.toLowerCase().includes(q) ||
         p.dataStructures.some((d) => d.toLowerCase().includes(q))
@@ -215,17 +218,17 @@ export default function ExplorerPage() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto space-y-6">
+    <div className="catalog max-w-7xl mx-auto space-y-6">
       <section className="pb-4 border-b border-[var(--glass-border)] flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div className="space-y-1.5 max-w-2xl">
           <div className="text-xs font-medium text-[var(--accent-cyan)]">
-            {allProblems.length} Problems Indexed · 75 Functions Tested · {DEDICATED_VIZ_SLUGS.size} Dedicated Problem Visualizers
+            {allProblems.length} Problems Indexed · {DEDICATED_VIZ_SLUGS.size} Dedicated Problem Visualizers
           </div>
           <h1 className="text-3xl font-semibold tracking-tight text-[var(--text-primary)]">
-            Problems Explorer
+            Problem library
           </h1>
           <p className="text-[15px] text-[var(--text-secondary)]">
-            Learn by watching the algorithm first, then reveal code, hints, or import additional public LeetCode lists.
+            Choose a solution trace to follow an algorithm, or explore a shared pattern demo.
           </p>
         </div>
 
@@ -426,7 +429,7 @@ export default function ExplorerPage() {
                 setQuery(e.target.value);
                 setPage(0);
               }}
-              placeholder="Search by #ID, title, data structure..."
+              aria-label="Search problems" placeholder="Search by #ID, title, data structure..."
               className="w-full bg-transparent text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
             />
           </div>
@@ -497,7 +500,8 @@ export default function ExplorerPage() {
           <span>
             Showing {pageItems.length} of {filtered.length} matching problems (Page {safePage + 1}/{totalPages})
           </span>
-          {totalPages > 1 && (
+          {totalPages>1 && <select aria-label="Go to page" value={safePage} onChange={e=>setPage(Number(e.target.value))}>{Array.from({length:totalPages},(_,i)=><option key={i} value={i}>Page {i+1}</option>)}</select>}
+{totalPages > 1 && (
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
@@ -523,7 +527,8 @@ export default function ExplorerPage() {
       {/* Problem Table */}
       <section className="glass-panel rounded-2xl overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse">
+          {!filtered.length&&<p className="p-6">No matches. <button onClick={()=>{setQuery("");setPage(0);setCategory("All");setDifficulty("All");setPatternSlug("All");setStatusFilter("All");setCollection("all")}}>Clear all filters</button></p>}
+<table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-[var(--glass-border)] text-[11px] font-mono uppercase tracking-wider text-[var(--text-muted)]">
                 <th className="py-3 px-4">Status</th>
@@ -564,19 +569,19 @@ export default function ExplorerPage() {
                     <td className="py-3 px-4">
                       <div className="flex flex-wrap items-center gap-2">
                         <Link
-                          href={`/explorer/${p.slug}`}
+                          prefetch={false} href={`/explorer/${p.slug}`}
                           className="font-semibold text-[var(--text-primary)] hover:text-[var(--accent-cyan)] transition-colors"
                         >
                           {p.title}
                         </Link>
                         {DEDICATED_VIZ_SLUGS.has(p.slug) && (
                           <span className="text-[10px] font-mono text-[var(--accent-cyan)]">
-                            Dedicated Viz
+                            Solution trace
                           </span>
                         )}
                       </div>
                       <div className="text-[11px] text-[var(--text-muted)] truncate max-w-md">
-                        {p.summary}
+                        {"paid" in p && p.paid ? "Premium · " : ""}{p.summary}
                       </div>
                     </td>
                     <td className="py-3 px-4">
@@ -614,10 +619,10 @@ export default function ExplorerPage() {
                           <ExternalLink className="w-3.5 h-3.5" />
                         </a>
                         <Link
-                          href={`/explorer/${p.slug}`}
+                          prefetch={false} href={`/explorer/${p.slug}`}
                           className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-cyan-400/15 border border-cyan-400/35 text-[var(--accent-cyan)] font-medium hover:bg-cyan-400/25"
                         >
-                          Solve <ArrowRight className="w-3 h-3" />
+                          Study <ArrowRight className="w-3 h-3" />
                         </Link>
                       </div>
                     </td>

@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { Search, Sparkles, ArrowRight, Map, FlaskConical, X } from "lucide-react";
 import { CURRICULUM, FLAGSHIP_LABS } from "@/lib/curriculum";
 import { PATTERN_CATALOG } from "@/lib/patterns/catalog";
-import { LEETCODE_PROBLEMS } from "@/lib/leetcode/problems";
+import { library } from "@/lib/leetcode/library";
 import { useVizStore } from "@/store/vizStore";
 
 export function CommandPalette() {
@@ -43,10 +43,10 @@ export function CommandPalette() {
       status: "implemented" as const,
     }));
 
-    const problemItems = LEETCODE_PROBLEMS.map((lc) => ({
+    const problemItems = library.map((lc) => ({
       id: `lc-${lc.id}`,
       title: `#${lc.id}. ${lc.title}`,
-      subtitle: `LeetCode ${lc.category} · ${lc.difficulty} · ${lc.complexity.time}`,
+      subtitle: `LeetCode ${lc.category} · ${lc.difficulty} · ${lc.tags.join(" · ")}`,
       href: `/explorer/${lc.slug}`,
       status: "implemented" as const,
     }));
@@ -74,8 +74,8 @@ export function CommandPalette() {
       },
       {
         id: "explorer",
-        title: `LeetCode Explorer (${LEETCODE_PROBLEMS.length}+ Problems)`,
-        subtitle: "Blind 75 + NeetCode Core + SQL + Bulk Public JSON Importer",
+        title: `LeetCode Explorer (${library.length}+ Problems)`,
+        subtitle: "Search by number, title or topic",
         href: "/explorer",
         status: "implemented" as const,
       },
@@ -169,12 +169,13 @@ export function CommandPalette() {
       ...plannedItems,
     ];
 
-    if (!q) return all;
+    if (!q) return all.slice(0,40);
+    if (/^(?:lc\s*)?#?\d+$/.test(q)) return problemItems.filter(i=>i.id==="lc-"+q.replace(/\D/g,""));
     return all.filter(
       (item) =>
         item.title.toLowerCase().includes(q) ||
         item.subtitle.toLowerCase().includes(q)
-    );
+    ).slice(0,80);
   }, [query]);
 
   if (!commandOpen) return null;

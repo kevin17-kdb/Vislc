@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { LeetCodeProblem } from "@/lib/leetcode/types";
-import { LEETCODE_PROBLEMS } from "@/lib/leetcode/problems";
+import { library } from "@/lib/leetcode/library";
 import { buildProblemTrace } from "@/lib/leetcode/problemTraceDispatch";
 import {
   TWO_SUM_PRESETS,
@@ -220,14 +220,14 @@ export function ProblemWorkspace({ problem }: { problem: LeetCodeProblem }) {
   );
 
   const currentCatalogIdx = useMemo(
-    () => LEETCODE_PROBLEMS.findIndex((p) => p.slug === problem.slug),
+    () => library.findIndex((p) => p.slug === problem.slug),
     [problem.slug]
   );
   const prevProblem =
-    currentCatalogIdx > 0 ? LEETCODE_PROBLEMS[currentCatalogIdx - 1] : null;
+    currentCatalogIdx > 0 ? library[currentCatalogIdx - 1] : null;
   const nextProblem =
-    currentCatalogIdx >= 0 && currentCatalogIdx < LEETCODE_PROBLEMS.length - 1
-      ? LEETCODE_PROBLEMS[currentCatalogIdx + 1]
+    currentCatalogIdx >= 0 && currentCatalogIdx < library.length - 1
+      ? library[currentCatalogIdx + 1]
       : null;
 
   return (
