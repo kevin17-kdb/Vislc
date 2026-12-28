@@ -1138,7 +1138,7 @@ const SEEDS: CompactProblemSeed[] = [
     pyCode: `# Bitwise XOR sum + (a & b) << 1 carry`,
   },
   {
-    id: 2680, slug: "count-number-of-nice-subarrays", title: "Count Number of Nice Subarrays", difficulty: "Medium",
+    id: 1248, slug: "count-number-of-nice-subarrays", title: "Count Number of Nice Subarrays", difficulty: "Medium",
     patternSlug: "prefix-sum", ds: ["Prefix Odd Count"], time: "O(n)", space: "O(n)",
     summary: "Count subarrays containing exactly k odd integers.",
     intuition: "Replace odd -> 1 and even -> 0, then run Subarray Sum Equals K!",
