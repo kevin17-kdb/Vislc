@@ -13,10 +13,10 @@ import {
   Eye,
   Lightbulb,
   Play,
-  ShieldCheck,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { LeetCodeProblem } from "@/lib/leetcode/types";
+import { Solutions } from "@/components/study/Solutions";
 import {Execution} from "@/components/study/Execution";
 import { library } from "@/lib/leetcode/library";
 import { buildProblemTrace } from "@/lib/leetcode/problemTraceDispatch";
@@ -88,7 +88,6 @@ import {
 import { VizWorkspace } from "@/components/viz/VizWorkspace";
 import type { VisualStep } from "@/lib/viz/types";
 
-type LangTab = "typescript" | "python" | "java" | "cpp" | "csharp" | "sql";
 type SecondaryDrawerTab = "examples" | "solutions" | "hints" | "notes";
 
 function stripTypeAnnotationsForBrowser(tsCode: string): string {
@@ -133,10 +132,6 @@ export function ProblemWorkspace({ problem }: { problem: LeetCodeProblem }) {
   );
   const [revealedHints, setRevealedHints] = useState(0);
   const [drawerTab, setDrawerTab] = useState<SecondaryDrawerTab>("examples");
-  const [lang, setLang] = useState<LangTab>(
-    problem.category === "SQL" ? "sql" : "typescript"
-  );
-
   const [sandboxCode, setSandboxCode] = useState(
     problem.category === "SQL"
       ? "// SQL queries execute in SQL Visual Lab (PGlite).\nreturn 'Open SQL Lab to execute live PostgreSQL queries';"
@@ -206,19 +201,6 @@ export function ProblemWorkspace({ problem }: { problem: LeetCodeProblem }) {
       );
     }
   };
-
-  const langTabs: { id: LangTab; label: string }[] = [
-    ...(problem.solutions.sql ? [{ id: "sql" as const, label: "SQL" }] : []),
-    { id: "typescript", label: "TypeScript" },
-    { id: "python", label: "Python" },
-    { id: "java", label: "Java" },
-    { id: "cpp", label: "C++" },
-    { id: "csharp", label: "C#" },
-  ];
-
-  const hasPlaceholderStub = (problem.solutions[lang] ?? "").includes(
-    "// Apply "
-  );
 
   const currentCatalogIdx = useMemo(
     () => library.findIndex((p) => p.slug === problem.slug),
@@ -645,37 +627,9 @@ export function ProblemWorkspace({ problem }: { problem: LeetCodeProblem }) {
 
           {drawerTab === "solutions" && (
             <div className="space-y-5">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex flex-wrap items-center gap-1">
-                  {langTabs.map((t) => (
-                    <button
-                      key={t.id}
-                      type="button"
-                      onClick={() => setLang(t.id)}
-                      className={cn(
-                        "px-3 py-1 rounded-full text-xs font-mono transition-colors",
-                        lang === t.id
-                          ? "bg-sky-400/20 text-[var(--accent-cyan)] font-semibold"
-                          : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
-                      )}
-                    >
-                      {t.label}
-                    </button>
-                  ))}
-                </div>
-                <span className="inline-flex items-center gap-1 text-xs font-mono text-[var(--accent-emerald)]">
-                  <ShieldCheck className="w-3.5 h-3.5" />
-                  {hasPlaceholderStub
-                    ? "Outline stub (expand next batch)"
-                    : lang === "typescript"
-                      ? "Tested in suite"
-                      : "Reference solution"}
-                </span>
-              </div>
-
-              <pre className="rounded-2xl glass-surface-inset p-4 text-sm font-mono text-[var(--text-primary)] overflow-x-auto leading-relaxed">
-                <code>{problem.solutions[lang] ?? "// See TypeScript tab"}</code>
-              </pre>
+              {currentCatalogIdx >= 0 ? (
+                <Solutions key={problem.id} id={problem.id} local={problem.solutions} drawer />
+              ) : <pre><code>{problem.solutions.typescript}</code></pre>}
 
               <div className="space-y-2 pt-2 border-t border-[var(--glass-border)]">
                 <div className="flex items-center justify-between gap-2">

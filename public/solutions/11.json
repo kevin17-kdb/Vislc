@@ -1,0 +1,428 @@
+{
+ "550": {
+  "code": {
+   "python": "import pandas as pd\n\n\ndef gameplay_analysis(activity: pd.DataFrame) -> pd.DataFrame:\n    activity[\"first\"] = activity.groupby(\"player_id\").event_date.transform(min)\n    activity_2nd_day = activity[\n        activity[\"first\"] + pd.DateOffset(1) == activity[\"event_date\"]\n    ]\n\n    return pd.DataFrame(\n        {\"fraction\": [round(len(activity_2nd_day) / activity.player_id.nunique(), 2)]}\n    )",
+   "sql": "# Write your MySQL query statement below\nSELECT ROUND(AVG(b.event_date IS NOT NULL), 2) AS fraction\nFROM (\n    SELECT player_id, MIN(event_date) AS event_date\n    FROM Activity\n    GROUP BY 1\n) AS a\nLEFT JOIN Activity AS b ON a.player_id = b.player_id AND DATEDIFF(a.event_date, b.event_date) = -1;"
+  },
+  "path": "solution/0500-0599/0550.Game%20Play%20Analysis%20IV/README_EN.md",
+  "sources": {}
+ },
+ "551": {
+  "code": {
+   "cpp": "class Solution {\npublic:\n    bool checkRecord(string s) {\n        return count(s.begin(), s.end(), 'A') < 2 && s.find(\"LLL\") == string::npos;\n    }\n};",
+   "java": "class Solution {\n    public boolean checkRecord(String s) {\n        return s.indexOf(\"A\") == s.lastIndexOf(\"A\") && !s.contains(\"LLL\");\n    }\n}",
+   "python": "class Solution:\n    def checkRecord(self, s: str) -> bool:\n        return s.count('A') < 2 and 'LLL' not in s"
+  },
+  "path": "solution/0500-0599/0551.Student%20Attendance%20Record%20I/README_EN.md",
+  "sources": {}
+ },
+ "552": {
+  "code": {
+   "cpp": "class Solution {\npublic:\n    int checkRecord(int n) {\n        const int mod = 1e9 + 7;\n        int f[2][3] = {{1, 1, 1}, {1, 1, 1}};\n        for (int i = 0; i < n; ++i) {\n            int g[2][3]{};\n            for (int j = 0; j < 2; ++j) {\n                for (int k = 0; k < 3; ++k) {\n                    int ans = f[j][0];\n                    if (j == 0) {\n                        ans = (ans + f[1][0]) % mod;\n                    }\n                    if (k < 2) {\n                        ans = (ans + f[j][k + 1]) % mod;\n                    }\n                    g[j][k] = ans % mod;\n                }\n            }\n            for (int j = 0; j < 2; ++j) {\n                for (int k = 0; k < 3; ++k) {\n                    f[j][k] = g[j][k];\n                }\n            }\n        }\n        return f[0][0];\n    }\n};",
+   "java": "class Solution {\n    public int checkRecord(int n) {\n        final int mod = (int) 1e9 + 7;\n        int[][] f = {{1, 1, 1}, {1, 1, 1}};\n        for (int i = 0; i < n; ++i) {\n            int[][] g = new int[2][3];\n            for (int j = 0; j < 2; ++j) {\n                for (int k = 0; k < 3; ++k) {\n                    int ans = f[j][0];\n                    if (j == 0) {\n                        ans = (ans + f[1][0]) % mod;\n                    }\n                    if (k < 2) {\n                        ans = (ans + f[j][k + 1]) % mod;\n                    }\n                    g[j][k] = ans % mod;\n                }\n            }\n            f = g;\n        }\n        return f[0][0];\n    }\n}",
+   "python": "class Solution:\n    def checkRecord(self, n: int) -> int:\n        mod = 10**9 + 7\n        f = [[1] * 3 for _ in range(2)]\n        for _ in range(n):\n            g = [[0] * 3 for _ in range(2)]\n            for j in range(2):\n                for k in range(3):\n                    ans = f[j][0]\n                    if j == 0:\n                        ans += f[1][0]\n                    if k < 2:\n                        ans += f[j][k + 1]\n                    g[j][k] = ans % mod\n            f = g\n        return f[0][0]"
+  },
+  "path": "solution/0500-0599/0552.Student%20Attendance%20Record%20II/README_EN.md",
+  "sources": {}
+ },
+ "553": {
+  "code": {
+   "cpp": "class Solution {\npublic:\n    string optimalDivision(vector<int>& nums) {\n        int n = nums.size();\n        if (n == 1) return to_string(nums[0]);\n        if (n == 2) return to_string(nums[0]) + \"/\" + to_string(nums[1]);\n        string ans = to_string(nums[0]) + \"/(\";\n        for (int i = 1; i < n - 1; i++) ans.append(to_string(nums[i]) + \"/\");\n        ans.append(to_string(nums[n - 1]) + \")\");\n        return ans;\n    }\n};",
+   "java": "class Solution {\n    public String optimalDivision(int[] nums) {\n        int n = nums.length;\n        if (n == 1) {\n            return nums[0] + \"\";\n        }\n        if (n == 2) {\n            return nums[0] + \"/\" + nums[1];\n        }\n        StringBuilder ans = new StringBuilder(nums[0] + \"/(\");\n        for (int i = 1; i < n - 1; ++i) {\n            ans.append(nums[i] + \"/\");\n        }\n        ans.append(nums[n - 1] + \")\");\n        return ans.toString();\n    }\n}",
+   "python": "class Solution:\n    def optimalDivision(self, nums: list[int]) -> str:\n        n = len(nums)\n        if n == 1:\n            return str(nums[0])\n        if n == 2:\n            return f'{nums[0]}/{nums[1]}'\n        return f'{nums[0]}/({\"/\".join(map(str, nums[1:]))})'"
+  },
+  "path": "solution/0500-0599/0553.Optimal%20Division/README_EN.md",
+  "sources": {}
+ },
+ "554": {
+  "code": {
+   "cpp": "class Solution {\npublic:\n    int leastBricks(vector<vector<int>>& wall) {\n        unordered_map<long long, int> cnt;\n        for (const auto& row : wall) {\n            long long s = 0;\n            for (int i = 0; i + 1 < row.size(); ++i) {\n                s += row[i];\n                cnt[s]++;\n            }\n        }\n        int mx = 0;\n        for (const auto& [_, x] : cnt) {\n            mx = max(mx, x);\n        }\n        return wall.size() - mx;\n    }\n};",
+   "java": "class Solution {\n    public int leastBricks(List<List<Integer>> wall) {\n        Map<Long, Integer> cnt = new HashMap<>();\n        for (var row : wall) {\n            long s = 0;\n            for (int i = 0; i + 1 < row.size(); ++i) {\n                s += row.get(i);\n                cnt.merge(s, 1, Integer::sum);\n            }\n        }\n        int mx = 0;\n        for (var x : cnt.values()) {\n            mx = Math.max(mx, x);\n        }\n        return wall.size() - mx;\n    }\n}",
+   "python": "class Solution:\n    def leastBricks(self, wall: list[list[int]]) -> int:\n        cnt = Counter()\n        for row in wall:\n            s = 0\n            for x in row[:-1]:\n                s += x\n                cnt[s] += 1\n        return len(wall) - max(cnt.values(), default=0)"
+  },
+  "path": "solution/0500-0599/0554.Brick%20Wall/README_EN.md",
+  "sources": {}
+ },
+ "555": {
+  "code": {
+   "cpp": "class Solution {\npublic:\n    string splitLoopedString(vector<string>& strs) {\n        for (auto& s : strs) {\n            string t{s.rbegin(), s.rend()};\n            s = max(s, t);\n        }\n        int n = strs.size();\n        string ans = \"\";\n        for (int i = 0; i < strs.size(); ++i) {\n            auto& s = strs[i];\n            string t;\n            for (int j = i + 1; j < n; ++j) {\n                t += strs[j];\n            }\n            for (int j = 0; j < i; ++j) {\n                t += strs[j];\n            }\n            for (int j = 0; j < s.size(); ++j) {\n                auto a = s.substr(j);\n                auto b = s.substr(0, j);\n                auto cur = a + t + b;\n                if (ans < cur) {\n                    ans = cur;\n                }\n                reverse(a.begin(), a.end());\n                reverse(b.begin(), b.end());\n                cur = b + t + a;\n                if (ans < cur) {\n                    ans = cur;\n                }\n            }\n        }\n        return ans;\n    }\n};",
+   "java": "class Solution {\n    public String splitLoopedString(String[] strs) {\n        int n = strs.length;\n        for (int i = 0; i < n; ++i) {\n            String s = strs[i];\n            String t = new StringBuilder(s).reverse().toString();\n            if (s.compareTo(t) < 0) {\n                strs[i] = t;\n            }\n        }\n        String ans = \"\";\n        for (int i = 0; i < n; ++i) {\n            String s = strs[i];\n            StringBuilder sb = new StringBuilder();\n            for (int j = i + 1; j < n; ++j) {\n                sb.append(strs[j]);\n            }\n            for (int j = 0; j < i; ++j) {\n                sb.append(strs[j]);\n            }\n            String t = sb.toString();\n            for (int j = 0; j < s.length(); ++j) {\n                String a = s.substring(j);\n                String b = s.substring(0, j);\n                String cur = a + t + b;\n                if (ans.compareTo(cur) < 0) {\n                    ans = cur;\n                }\n                cur = new StringBuilder(b)\n                          .reverse()\n                          .append(t)\n                          .append(new StringBuilder(a).reverse().toString())\n                          .toString();\n                if (ans.compareTo(cur) < 0) {\n                    ans = cur;\n                }\n            }\n        }\n        return ans;\n    }\n}",
+   "python": "class Solution:\n    def splitLoopedString(self, strs: list[str]) -> str:\n        strs = [s[::-1] if s[::-1] > s else s for s in strs]\n        ans = ''.join(strs)\n        for i, s in enumerate(strs):\n            t = ''.join(strs[i + 1 :]) + ''.join(strs[:i])\n            for j in range(len(s)):\n                a = s[j:]\n                b = s[:j]\n                ans = max(ans, a + t + b)\n                ans = max(ans, b[::-1] + t + a[::-1])\n        return ans"
+  },
+  "path": "solution/0500-0599/0555.Split%20Concatenated%20Strings/README_EN.md",
+  "sources": {}
+ },
+ "556": {
+  "code": {
+   "cpp": "class Solution {\npublic:\n    int nextGreaterElement(int n) {\n        string s = to_string(n);\n        n = s.size();\n        int i = n - 2, j = n - 1;\n        for (; i >= 0 && s[i] >= s[i + 1]; --i)\n            ;\n        if (i < 0) return -1;\n        for (; s[i] >= s[j]; --j)\n            ;\n        swap(s[i], s[j]);\n        reverse(s.begin() + i + 1, s.end());\n        long ans = stol(s);\n        return ans > INT_MAX ? -1 : ans;\n    }\n};",
+   "java": "class Solution {\n    public int nextGreaterElement(int n) {\n        char[] cs = String.valueOf(n).toCharArray();\n        n = cs.length;\n        int i = n - 2, j = n - 1;\n        for (; i >= 0 && cs[i] >= cs[i + 1]; --i)\n            ;\n        if (i < 0) {\n            return -1;\n        }\n        for (; cs[i] >= cs[j]; --j)\n            ;\n        swap(cs, i, j);\n        reverse(cs, i + 1, n - 1);\n        long ans = Long.parseLong(String.valueOf(cs));\n        return ans > Integer.MAX_VALUE ? -1 : (int) ans;\n    }\n\n    private void swap(char[] cs, int i, int j) {\n        char t = cs[i];\n        cs[i] = cs[j];\n        cs[j] = t;\n    }\n\n    private void reverse(char[] cs, int i, int j) {\n        for (; i < j; ++i, --j) {\n            swap(cs, i, j);\n        }\n    }\n}",
+   "python": "class Solution:\n    def nextGreaterElement(self, n: int) -> int:\n        cs = list(str(n))\n        n = len(cs)\n        i, j = n - 2, n - 1\n        while i >= 0 and cs[i] >= cs[i + 1]:\n            i -= 1\n        if i < 0:\n            return -1\n        while cs[i] >= cs[j]:\n            j -= 1\n        cs[i], cs[j] = cs[j], cs[i]\n        cs[i + 1 :] = cs[i + 1 :][::-1]\n        ans = int(''.join(cs))\n        return -1 if ans > 2**31 - 1 else ans"
+  },
+  "path": "solution/0500-0599/0556.Next%20Greater%20Element%20III/README_EN.md",
+  "sources": {}
+ },
+ "557": {
+  "code": {
+   "cpp": "class Solution {\npublic:\n    string reverseWords(string s) {\n        stringstream ss(s);\n        string t;\n        string ans;\n        while (ss >> t) {\n            reverse(t.begin(), t.end());\n            ans += t;\n            ans.push_back(' ');\n        }\n        ans.pop_back();\n        return ans;\n    }\n};",
+   "java": "class Solution {\n    public String reverseWords(String s) {\n        String[] words = s.split(\" \");\n        for (int i = 0; i < words.length; ++i) {\n            words[i] = new StringBuilder(words[i]).reverse().toString();\n        }\n        return String.join(\" \", words);\n    }\n}",
+   "python": "class Solution:\n    def reverseWords(self, s: str) -> str:\n        return \" \".join(t[::-1] for t in s.split())"
+  },
+  "path": "solution/0500-0599/0557.Reverse%20Words%20in%20a%20String%20III/README_EN.md",
+  "sources": {}
+ },
+ "558": {
+  "code": {
+   "cpp": "/*\n// Definition for a QuadTree node.\nclass Node {\npublic:\n    bool val;\n    bool isLeaf;\n    Node* topLeft;\n    Node* topRight;\n    Node* bottomLeft;\n    Node* bottomRight;\n\n    Node() {\n        val = false;\n        isLeaf = false;\n        topLeft = NULL;\n        topRight = NULL;\n        bottomLeft = NULL;\n        bottomRight = NULL;\n    }\n\n    Node(bool _val, bool _isLeaf) {\n        val = _val;\n        isLeaf = _isLeaf;\n        topLeft = NULL;\n        topRight = NULL;\n        bottomLeft = NULL;\n        bottomRight = NULL;\n    }\n\n    Node(bool _val, bool _isLeaf, Node* _topLeft, Node* _topRight, Node* _bottomLeft, Node* _bottomRight) {\n        val = _val;\n        isLeaf = _isLeaf;\n        topLeft = _topLeft;\n        topRight = _topRight;\n        bottomLeft = _bottomLeft;\n        bottomRight = _bottomRight;\n    }\n};\n*/\n\nclass Solution {\npublic:\n    Node* intersect(Node* quadTree1, Node* quadTree2) {\n        return dfs(quadTree1, quadTree2);\n    }\n\n    Node* dfs(Node* t1, Node* t2) {\n        if (t1->isLeaf && t2->isLeaf) return new Node(t1->val || t2->val, true);\n        if (t1->isLeaf) return t1->val ? t1 : t2;\n        if (t2->isLeaf) return t2->val ? t2 : t1;\n        Node* res = new Node();\n        res->topLeft = dfs(t1->topLeft, t2->topLeft);\n        res->topRight = dfs(t1->topRight, t2->topRight);\n        res->bottomLeft = dfs(t1->bottomLeft, t2->bottomLeft);\n        res->bottomRight = dfs(t1->bottomRight, t2->bottomRight);\n        bool isLeaf = res->topLeft->isLeaf && res->topRight->isLeaf && res->bottomLeft->isLeaf && res->bottomRight->isLeaf;\n        bool sameVal = res->topLeft->val == res->topRight->val && res->topRight->val == res->bottomLeft->val && res->bottomLeft->val == res->bottomRight->val;\n        if (isLeaf && sameVal) res = res->topLeft;\n        return res;\n    }\n};",
+   "java": "/*\n// Definition for a QuadTree node.\nclass Node {\n    public boolean val;\n    public boolean isLeaf;\n    public Node topLeft;\n    public Node topRight;\n    public Node bottomLeft;\n    public Node bottomRight;\n\n    public Node() {}\n\n    public Node(boolean _val,boolean _isLeaf,Node _topLeft,Node _topRight,Node _bottomLeft,Node\n_bottomRight) { val = _val; isLeaf = _isLeaf; topLeft = _topLeft; topRight = _topRight; bottomLeft =\n_bottomLeft; bottomRight = _bottomRight;\n    }\n};\n*/\n\nclass Solution {\n    public Node intersect(Node quadTree1, Node quadTree2) {\n        return dfs(quadTree1, quadTree2);\n    }\n\n    private Node dfs(Node t1, Node t2) {\n        if (t1.isLeaf && t2.isLeaf) {\n            return new Node(t1.val || t2.val, true);\n        }\n        if (t1.isLeaf) {\n            return t1.val ? t1 : t2;\n        }\n        if (t2.isLeaf) {\n            return t2.val ? t2 : t1;\n        }\n        Node res = new Node();\n        res.topLeft = dfs(t1.topLeft, t2.topLeft);\n        res.topRight = dfs(t1.topRight, t2.topRight);\n        res.bottomLeft = dfs(t1.bottomLeft, t2.bottomLeft);\n        res.bottomRight = dfs(t1.bottomRight, t2.bottomRight);\n        boolean isLeaf = res.topLeft.isLeaf && res.topRight.isLeaf && res.bottomLeft.isLeaf\n            && res.bottomRight.isLeaf;\n        boolean sameVal = res.topLeft.val == res.topRight.val\n            && res.topRight.val == res.bottomLeft.val && res.bottomLeft.val == res.bottomRight.val;\n        if (isLeaf && sameVal) {\n            res = res.topLeft;\n        }\n        return res;\n    }\n}",
+   "python": "\"\"\"\n# Definition for a QuadTree node.\nclass Node:\n    def __init__(self, val, isLeaf, topLeft, topRight, bottomLeft, bottomRight):\n        self.val = val\n        self.isLeaf = isLeaf\n        self.topLeft = topLeft\n        self.topRight = topRight\n        self.bottomLeft = bottomLeft\n        self.bottomRight = bottomRight\n\"\"\"\n\n\nclass Solution:\n    def intersect(self, quadTree1: \"Node\", quadTree2: \"Node\") -> \"Node\":\n        def dfs(t1, t2):\n            if t1.isLeaf and t2.isLeaf:\n                return Node(t1.val or t2.val, True)\n            if t1.isLeaf:\n                return t1 if t1.val else t2\n            if t2.isLeaf:\n                return t2 if t2.val else t1\n            res = Node()\n            res.topLeft = dfs(t1.topLeft, t2.topLeft)\n            res.topRight = dfs(t1.topRight, t2.topRight)\n            res.bottomLeft = dfs(t1.bottomLeft, t2.bottomLeft)\n            res.bottomRight = dfs(t1.bottomRight, t2.bottomRight)\n            isLeaf = (\n                res.topLeft.isLeaf\n                and res.topRight.isLeaf\n                and res.bottomLeft.isLeaf\n                and res.bottomRight.isLeaf\n            )\n            sameVal = (\n                res.topLeft.val\n                == res.topRight.val\n                == res.bottomLeft.val\n                == res.bottomRight.val\n            )\n            if isLeaf and sameVal:\n                res = res.topLeft\n            return res\n\n        return dfs(quadTree1, quadTree2)"
+  },
+  "path": "solution/0500-0599/0558.Logical%20OR%20of%20Two%20Binary%20Grids%20Represented%20as%20Quad-Trees/README_EN.md",
+  "sources": {}
+ },
+ "559": {
+  "code": {
+   "cpp": "/*\n// Definition for a Node.\nclass Node {\npublic:\n    int val;\n    vector<Node*> children;\n\n    Node() {}\n\n    Node(int _val) {\n        val = _val;\n    }\n\n    Node(int _val, vector<Node*> _children) {\n        val = _val;\n        children = _children;\n    }\n};\n*/\n\nclass Solution {\npublic:\n    int maxDepth(Node* root) {\n        if (!root) {\n            return 0;\n        }\n        int mx = 0;\n        for (Node* child : root->children) {\n            mx = max(mx, maxDepth(child));\n        }\n        return mx + 1;\n    }\n};",
+   "java": "/*\n// Definition for a Node.\nclass Node {\n    public int val;\n    public List<Node> children;\n\n    public Node() {}\n\n    public Node(int _val) {\n        val = _val;\n    }\n\n    public Node(int _val, List<Node> _children) {\n        val = _val;\n        children = _children;\n    }\n};\n*/\n\nclass Solution {\n    public int maxDepth(Node root) {\n        if (root == null) {\n            return 0;\n        }\n        int mx = 0;\n        for (Node child : root.children) {\n            mx = Math.max(mx, maxDepth(child));\n        }\n        return 1 + mx;\n    }\n}",
+   "python": "\"\"\"\n# Definition for a Node.\nclass Node:\n    def __init__(self, val: Optional[int] = None, children: Optional[list['Node']] = None):\n        self.val = val\n        self.children = children\n\"\"\"\n\n\nclass Solution:\n    def maxDepth(self, root: \"Node\") -> int:\n        if root is None:\n            return 0\n        mx = 0\n        for child in root.children:\n            mx = max(mx, self.maxDepth(child))\n        return 1 + mx"
+  },
+  "path": "solution/0500-0599/0559.Maximum%20Depth%20of%20N-ary%20Tree/README_EN.md",
+  "sources": {}
+ },
+ "560": {
+  "code": {
+   "cpp": "class Solution {\npublic:\n    int subarraySum(vector<int>& nums, int k) {\n        unordered_map<int, int> cnt{{0, 1}};\n        int ans = 0, s = 0;\n        for (int x : nums) {\n            s += x;\n            ans += cnt[s - k];\n            ++cnt[s];\n        }\n        return ans;\n    }\n};",
+   "java": "class Solution {\n    public int subarraySum(int[] nums, int k) {\n        Map<Integer, Integer> cnt = new HashMap<>();\n        cnt.put(0, 1);\n        int ans = 0, s = 0;\n        for (int x : nums) {\n            s += x;\n            ans += cnt.getOrDefault(s - k, 0);\n            cnt.merge(s, 1, Integer::sum);\n        }\n        return ans;\n    }\n}",
+   "python": "class Solution:\n    def subarraySum(self, nums: list[int], k: int) -> int:\n        cnt = Counter({0: 1})\n        ans = s = 0\n        for x in nums:\n            s += x\n            ans += cnt[s - k]\n            cnt[s] += 1\n        return ans"
+  },
+  "path": "solution/0500-0599/0560.Subarray%20Sum%20Equals%20K/README_EN.md",
+  "sources": {}
+ },
+ "561": {
+  "code": {
+   "cpp": "class Solution {\npublic:\n    int arrayPairSum(vector<int>& nums) {\n        sort(nums.begin(), nums.end());\n        int ans = 0;\n        for (int i = 0; i < nums.size(); i += 2) {\n            ans += nums[i];\n        }\n        return ans;\n    }\n};",
+   "java": "class Solution {\n    public int arrayPairSum(int[] nums) {\n        Arrays.sort(nums);\n        int ans = 0;\n        for (int i = 0; i < nums.length; i += 2) {\n            ans += nums[i];\n        }\n        return ans;\n    }\n}",
+   "python": "class Solution:\n    def arrayPairSum(self, nums: list[int]) -> int:\n        nums.sort()\n        return sum(nums[::2])"
+  },
+  "path": "solution/0500-0599/0561.Array%20Partition/README_EN.md",
+  "sources": {}
+ },
+ "562": {
+  "code": {
+   "cpp": "class Solution {\npublic:\n    int longestLine(vector<vector<int>>& mat) {\n        int m = mat.size(), n = mat[0].size();\n        vector<vector<int>> a(m + 2, vector<int>(n + 2));\n        vector<vector<int>> b(m + 2, vector<int>(n + 2));\n        vector<vector<int>> c(m + 2, vector<int>(n + 2));\n        vector<vector<int>> d(m + 2, vector<int>(n + 2));\n        int ans = 0;\n        for (int i = 1; i <= m; ++i) {\n            for (int j = 1; j <= n; ++j) {\n                if (mat[i - 1][j - 1]) {\n                    a[i][j] = a[i - 1][j] + 1;\n                    b[i][j] = b[i][j - 1] + 1;\n                    c[i][j] = c[i - 1][j - 1] + 1;\n                    d[i][j] = d[i - 1][j + 1] + 1;\n                    ans = max(ans, max(a[i][j], max(b[i][j], max(c[i][j], d[i][j]))));\n                }\n            }\n        }\n        return ans;\n    }\n};",
+   "java": "class Solution {\n    public int longestLine(int[][] mat) {\n        int m = mat.length, n = mat[0].length;\n        int[][] a = new int[m + 2][n + 2];\n        int[][] b = new int[m + 2][n + 2];\n        int[][] c = new int[m + 2][n + 2];\n        int[][] d = new int[m + 2][n + 2];\n        int ans = 0;\n        for (int i = 1; i <= m; ++i) {\n            for (int j = 1; j <= n; ++j) {\n                if (mat[i - 1][j - 1] == 1) {\n                    a[i][j] = a[i - 1][j] + 1;\n                    b[i][j] = b[i][j - 1] + 1;\n                    c[i][j] = c[i - 1][j - 1] + 1;\n                    d[i][j] = d[i - 1][j + 1] + 1;\n                    ans = max(ans, a[i][j], b[i][j], c[i][j], d[i][j]);\n                }\n            }\n        }\n        return ans;\n    }\n\n    private int max(int... arr) {\n        int ans = 0;\n        for (int v : arr) {\n            ans = Math.max(ans, v);\n        }\n        return ans;\n    }\n}",
+   "python": "class Solution:\n    def longestLine(self, mat: list[list[int]]) -> int:\n        m, n = len(mat), len(mat[0])\n        a = [[0] * (n + 2) for _ in range(m + 2)]\n        b = [[0] * (n + 2) for _ in range(m + 2)]\n        c = [[0] * (n + 2) for _ in range(m + 2)]\n        d = [[0] * (n + 2) for _ in range(m + 2)]\n        ans = 0\n        for i in range(1, m + 1):\n            for j in range(1, n + 1):\n                if mat[i - 1][j - 1]:\n                    a[i][j] = a[i - 1][j] + 1\n                    b[i][j] = b[i][j - 1] + 1\n                    c[i][j] = c[i - 1][j - 1] + 1\n                    d[i][j] = d[i - 1][j + 1] + 1\n                    ans = max(ans, a[i][j], b[i][j], c[i][j], d[i][j])\n        return ans"
+  },
+  "path": "solution/0500-0599/0562.Longest%20Line%20of%20Consecutive%20One%20in%20Matrix/README_EN.md",
+  "sources": {}
+ },
+ "563": {
+  "code": {
+   "cpp": "/**\n * Definition for a binary tree node.\n * struct TreeNode {\n *     int val;\n *     TreeNode *left;\n *     TreeNode *right;\n *     TreeNode() : val(0), left(nullptr), right(nullptr) {}\n *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}\n * };\n */\nclass Solution {\npublic:\n    int findTilt(TreeNode* root) {\n        int ans = 0;\n        auto dfs = [&](this auto&& dfs, TreeNode* root) -> int {\n            if (!root) {\n                return 0;\n            }\n            int l = dfs(root->left), r = dfs(root->right);\n            ans += abs(l - r);\n            return l + r + root->val;\n        };\n        dfs(root);\n        return ans;\n    }\n};",
+   "java": "/**\n * Definition for a binary tree node.\n * public class TreeNode {\n *     int val;\n *     TreeNode left;\n *     TreeNode right;\n *     TreeNode() {}\n *     TreeNode(int val) { this.val = val; }\n *     TreeNode(int val, TreeNode left, TreeNode right) {\n *         this.val = val;\n *         this.left = left;\n *         this.right = right;\n *     }\n * }\n */\nclass Solution {\n    private int ans;\n\n    public int findTilt(TreeNode root) {\n        dfs(root);\n        return ans;\n    }\n\n    private int dfs(TreeNode root) {\n        if (root == null) {\n            return 0;\n        }\n        int l = dfs(root.left), r = dfs(root.right);\n        ans += Math.abs(l - r);\n        return l + r + root.val;\n    }\n}",
+   "python": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\nclass Solution:\n    def findTilt(self, root: Optional[TreeNode]) -> int:\n        def dfs(root: Optional[TreeNode]) -> int:\n            if root is None:\n                return 0\n            l, r = dfs(root.left), dfs(root.right)\n            nonlocal ans\n            ans += abs(l - r)\n            return l + r + root.val\n\n        ans = 0\n        dfs(root)\n        return ans"
+  },
+  "path": "solution/0500-0599/0563.Binary%20Tree%20Tilt/README_EN.md",
+  "sources": {}
+ },
+ "564": {
+  "code": {
+   "cpp": "using i128 = __int128_t;\n\nclass Solution {\npublic:\n    string nearestPalindromic(string n) {\n        i128 x = parse(n);\n        int l = n.size();\n        set<i128> res;\n        res.insert(pow10(l - 1) - 1);\n        res.insert(pow10(l) + 1);\n        i128 left = parse(n.substr(0, (l + 1) / 2));\n        for (int d = -1; d <= 1; ++d) {\n            i128 i = left + d;\n            i128 j = l % 2 == 0 ? i : i / 10;\n            while (j) {\n                i = i * 10 + j % 10;\n                j /= 10;\n            }\n            res.insert(i);\n        }\n        res.erase(x);\n        i128 ans = -1;\n        for (i128 t : res) {\n            i128 dt = iabs(t - x);\n            i128 da = iabs(ans - x);\n            if (ans == -1 || dt < da || (dt == da && t < ans)) {\n                ans = t;\n            }\n        }\n        return toStr(ans);\n    }\n\nprivate:\n    i128 parse(const string& s) {\n        i128 x = 0;\n        for (char c : s) {\n            x = x * 10 + (c - '0');\n        }\n        return x;\n    }\n\n    i128 pow10(int k) {\n        i128 x = 1;\n        while (k--) {\n            x *= 10;\n        }\n        return x;\n    }\n\n    i128 iabs(i128 x) {\n        return x < 0 ? -x : x;\n    }\n\n    string toStr(i128 x) {\n        if (x == 0) {\n            return \"0\";\n        }\n        string s;\n        while (x) {\n            s.push_back(char('0' + x % 10));\n            x /= 10;\n        }\n        reverse(s.begin(), s.end());\n        return s;\n    }\n};",
+   "java": "import java.math.BigInteger;\n\nclass Solution {\n    public String nearestPalindromic(String n) {\n        BigInteger x = new BigInteger(n);\n        int l = n.length();\n        Set<BigInteger> res = new HashSet<>();\n        res.add(BigInteger.TEN.pow(l - 1).subtract(BigInteger.ONE));\n        res.add(BigInteger.TEN.pow(l).add(BigInteger.ONE));\n        BigInteger left = new BigInteger(n.substring(0, (l + 1) / 2));\n        for (int d = -1; d <= 1; ++d) {\n            BigInteger i = left.add(BigInteger.valueOf(d));\n            BigInteger j = l % 2 == 0 ? i : i.divide(BigInteger.TEN);\n            while (j.signum() > 0) {\n                i = i.multiply(BigInteger.TEN).add(j.mod(BigInteger.TEN));\n                j = j.divide(BigInteger.TEN);\n            }\n            res.add(i);\n        }\n        res.remove(x);\n        BigInteger ans = null;\n        for (BigInteger t : res) {\n            BigInteger dist = t.subtract(x).abs();\n            if (ans == null || dist.compareTo(ans.subtract(x).abs()) < 0\n                || (dist.compareTo(ans.subtract(x).abs()) == 0 && t.compareTo(ans) < 0)) {\n                ans = t;\n            }\n        }\n        return ans.toString();\n    }\n}",
+   "python": "class Solution:\n    def nearestPalindromic(self, n: str) -> str:\n        x = int(n)\n        l = len(n)\n        res = {10 ** (l - 1) - 1, 10**l + 1}\n        left = int(n[: (l + 1) >> 1])\n        for i in range(left - 1, left + 2):\n            j = i if l % 2 == 0 else i // 10\n            while j:\n                i = i * 10 + j % 10\n                j //= 10\n            res.add(i)\n        res.discard(x)\n\n        ans = -1\n        for t in res:\n            if (\n                ans == -1\n                or abs(t - x) < abs(ans - x)\n                or (abs(t - x) == abs(ans - x) and t < ans)\n            ):\n                ans = t\n        return str(ans)"
+  },
+  "path": "solution/0500-0599/0564.Find%20the%20Closest%20Palindrome/README_EN.md",
+  "sources": {}
+ },
+ "565": {
+  "code": {
+   "cpp": "class Solution {\npublic:\n    int arrayNesting(vector<int>& nums) {\n        int n = nums.size();\n        vector<bool> vis(n);\n        int res = 0;\n        for (int i = 0; i < n; ++i) {\n            if (vis[i]) continue;\n            int cur = nums[i], m = 1;\n            vis[cur] = true;\n            while (nums[cur] != nums[i]) {\n                cur = nums[cur];\n                ++m;\n                vis[cur] = true;\n            }\n            res = max(res, m);\n        }\n        return res;\n    }\n};",
+   "java": "class Solution {\n    public int arrayNesting(int[] nums) {\n        int n = nums.length;\n        boolean[] vis = new boolean[n];\n        int res = 0;\n        for (int i = 0; i < n; i++) {\n            if (vis[i]) {\n                continue;\n            }\n            int cur = nums[i], m = 1;\n            vis[cur] = true;\n            while (nums[cur] != nums[i]) {\n                cur = nums[cur];\n                m++;\n                vis[cur] = true;\n            }\n            res = Math.max(res, m);\n        }\n        return res;\n    }\n}",
+   "python": "class Solution:\n    def arrayNesting(self, nums: list[int]) -> int:\n        n = len(nums)\n        vis = [False] * n\n        res = 0\n        for i in range(n):\n            if vis[i]:\n                continue\n            cur, m = nums[i], 1\n            vis[cur] = True\n            while nums[cur] != nums[i]:\n                cur = nums[cur]\n                m += 1\n                vis[cur] = True\n            res = max(res, m)\n        return res"
+  },
+  "path": "solution/0500-0599/0565.Array%20Nesting/README_EN.md",
+  "sources": {}
+ },
+ "566": {
+  "code": {
+   "cpp": "class Solution {\npublic:\n    vector<vector<int>> matrixReshape(vector<vector<int>>& mat, int r, int c) {\n        int m = mat.size(), n = mat[0].size();\n        if (m * n != r * c) {\n            return mat;\n        }\n        vector<vector<int>> ans(r, vector<int>(c));\n        for (int i = 0; i < m * n; ++i) {\n            ans[i / c][i % c] = mat[i / n][i % n];\n        }\n        return ans;\n    }\n};",
+   "java": "class Solution {\n    public int[][] matrixReshape(int[][] mat, int r, int c) {\n        int m = mat.length, n = mat[0].length;\n        if (m * n != r * c) {\n            return mat;\n        }\n        int[][] ans = new int[r][c];\n        for (int i = 0; i < m * n; ++i) {\n            ans[i / c][i % c] = mat[i / n][i % n];\n        }\n        return ans;\n    }\n}",
+   "python": "class Solution:\n    def matrixReshape(self, mat: list[list[int]], r: int, c: int) -> list[list[int]]:\n        m, n = len(mat), len(mat[0])\n        if m * n != r * c:\n            return mat\n        ans = [[0] * c for _ in range(r)]\n        for i in range(m * n):\n            ans[i // c][i % c] = mat[i // n][i % n]\n        return ans"
+  },
+  "path": "solution/0500-0599/0566.Reshape%20the%20Matrix/README_EN.md",
+  "sources": {}
+ },
+ "567": {
+  "code": {
+   "cpp": "class Solution {\npublic:\n    bool checkInclusion(string s1, string s2) {\n        int need = 0;\n        int cnt[26]{};\n        for (char c : s1) {\n            if (++cnt[c - 'a'] == 1) {\n                ++need;\n            }\n        }\n        int m = s1.size(), n = s2.size();\n        for (int i = 0; i < n; ++i) {\n            int c = s2[i] - 'a';\n            if (--cnt[c] == 0) {\n                --need;\n            }\n            if (i >= m) {\n                c = s2[i - m] - 'a';\n                if (++cnt[c] == 1) {\n                    ++need;\n                }\n            }\n            if (need == 0) {\n                return true;\n            }\n        }\n        return false;\n    }\n};",
+   "java": "class Solution {\n    public boolean checkInclusion(String s1, String s2) {\n        int need = 0;\n        int[] cnt = new int[26];\n        for (char c : s1.toCharArray()) {\n            if (++cnt[c - 'a'] == 1) {\n                ++need;\n            }\n        }\n        int m = s1.length(), n = s2.length();\n        for (int i = 0; i < n; ++i) {\n            int c = s2.charAt(i) - 'a';\n            if (--cnt[c] == 0) {\n                --need;\n            }\n            if (i >= m) {\n                c = s2.charAt(i - m) - 'a';\n                if (++cnt[c] == 1) {\n                    ++need;\n                }\n            }\n            if (need == 0) {\n                return true;\n            }\n        }\n        return false;\n    }\n}",
+   "python": "class Solution:\n    def checkInclusion(self, s1: str, s2: str) -> bool:\n        cnt = Counter(s1)\n        need = len(cnt)\n        m = len(s1)\n        for i, c in enumerate(s2):\n            cnt[c] -= 1\n            if cnt[c] == 0:\n                need -= 1\n            if i >= m:\n                cnt[s2[i - m]] += 1\n                if cnt[s2[i - m]] == 1:\n                    need += 1\n            if need == 0:\n                return True\n        return False"
+  },
+  "path": "solution/0500-0599/0567.Permutation%20in%20String/README_EN.md",
+  "sources": {}
+ },
+ "568": {
+  "code": {
+   "cpp": "class Solution {\npublic:\n    int maxVacationDays(vector<vector<int>>& flights, vector<vector<int>>& days) {\n        int n = flights.size();\n        int K = days[0].size();\n        int f[K + 1][n];\n        memset(f, -0x3f, sizeof(f));\n        f[0][0] = 0;\n        for (int k = 1; k <= K; ++k) {\n            for (int j = 0; j < n; ++j) {\n                f[k][j] = f[k - 1][j];\n                for (int i = 0; i < n; ++i) {\n                    if (flights[i][j] == 1) {\n                        f[k][j] = max(f[k][j], f[k - 1][i]);\n                    }\n                }\n                f[k][j] += days[j][k - 1];\n            }\n        }\n        int ans = 0;\n        for (int j = 0; j < n; ++j) {\n            ans = max(ans, f[K][j]);\n        }\n        return ans;\n    }\n};",
+   "java": "class Solution {\n    public int maxVacationDays(int[][] flights, int[][] days) {\n        int n = flights.length;\n        int K = days[0].length;\n        final int inf = 1 << 30;\n        int[][] f = new int[K + 1][n];\n        for (var g : f) {\n            Arrays.fill(g, -inf);\n        }\n        f[0][0] = 0;\n        for (int k = 1; k <= K; ++k) {\n            for (int j = 0; j < n; ++j) {\n                f[k][j] = f[k - 1][j];\n                for (int i = 0; i < n; ++i) {\n                    if (flights[i][j] == 1) {\n                        f[k][j] = Math.max(f[k][j], f[k - 1][i]);\n                    }\n                }\n                f[k][j] += days[j][k - 1];\n            }\n        }\n        int ans = 0;\n        for (int j = 0; j < n; ++j) {\n            ans = Math.max(ans, f[K][j]);\n        }\n        return ans;\n    }\n}",
+   "python": "class Solution:\n    def maxVacationDays(self, flights: list[list[int]], days: list[list[int]]) -> int:\n        n = len(flights)\n        K = len(days[0])\n        f = [[-inf] * n for _ in range(K + 1)]\n        f[0][0] = 0\n        for k in range(1, K + 1):\n            for j in range(n):\n                f[k][j] = f[k - 1][j]\n                for i in range(n):\n                    if flights[i][j]:\n                        f[k][j] = max(f[k][j], f[k - 1][i])\n                f[k][j] += days[j][k - 1]\n        return max(f[-1][j] for j in range(n))"
+  },
+  "path": "solution/0500-0599/0568.Maximum%20Vacation%20Days/README_EN.md",
+  "sources": {}
+ },
+ "569": {
+  "code": {
+   "sql": "# Write your MySQL query statement below\nWITH\n    t AS (\n        SELECT\n            *,\n            ROW_NUMBER() OVER (\n                PARTITION BY company\n                ORDER BY salary ASC\n            ) AS rk,\n            COUNT(id) OVER (PARTITION BY company) AS n\n        FROM Employee\n    )\nSELECT\n    id,\n    company,\n    salary\nFROM t\nWHERE rk >= n / 2 AND rk <= n / 2 + 1;"
+  },
+  "path": "solution/0500-0599/0569.Median%20Employee%20Salary/README_EN.md",
+  "sources": {}
+ },
+ "570": {
+  "code": {
+   "python": "import pandas as pd\n\n\ndef find_managers(employee: pd.DataFrame) -> pd.DataFrame:\n    # Group the employees by managerId and count the number of direct reports\n    manager_report_count = (\n        employee.groupby(\"managerId\").size().reset_index(name=\"directReports\")\n    )\n\n    # Filter managers with at least five direct reports\n    result = manager_report_count[manager_report_count[\"directReports\"] >= 5]\n\n    # Merge with the Employee table to get the names of these managers\n    result = result.merge(\n        employee[[\"id\", \"name\"]], left_on=\"managerId\", right_on=\"id\", how=\"inner\"\n    )\n\n    # Select only the 'name' column and drop the 'id' and 'directReports' columns\n    result = result[[\"name\"]]\n\n    return result",
+   "sql": "# Write your MySQL query statement below\nSELECT name\nFROM Employee\nJOIN (\n    SELECT managerId AS id, COUNT(1) AS cnt\n    FROM Employee\n    GROUP BY 1\n    HAVING cnt >= 5\n) AS t\n    USING (id);"
+  },
+  "path": "solution/0500-0599/0570.Managers%20with%20at%20Least%205%20Direct%20Reports/README_EN.md",
+  "sources": {}
+ },
+ "571": {
+  "code": {
+   "sql": "# Write your MySQL query statement below\nWITH\n    t AS (\n        SELECT\n            *,\n            SUM(frequency) OVER (ORDER BY num ASC) AS rk1,\n            SUM(frequency) OVER (ORDER BY num DESC) AS rk2,\n            SUM(frequency) OVER () AS s\n        FROM Numbers\n    )\nSELECT ROUND(AVG(num), 1) AS median\nFROM t\nWHERE rk1 >= s / 2 AND rk2 >= s / 2;"
+  },
+  "path": "solution/0500-0599/0571.Find%20Median%20Given%20Frequency%20of%20Numbers/README_EN.md",
+  "sources": {}
+ },
+ "572": {
+  "code": {
+   "cpp": "/**\n * Definition for a binary tree node.\n * struct TreeNode {\n *     int val;\n *     TreeNode *left;\n *     TreeNode *right;\n *     TreeNode() : val(0), left(nullptr), right(nullptr) {}\n *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}\n *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}\n * };\n */\nclass Solution {\npublic:\n    bool isSubtree(TreeNode* root, TreeNode* subRoot) {\n        if (!root) {\n            return false;\n        }\n        return same(root, subRoot) || isSubtree(root->left, subRoot) || isSubtree(root->right, subRoot);\n    }\n\n    bool same(TreeNode* p, TreeNode* q) {\n        if (!p || !q) {\n            return p == q;\n        }\n        return p->val == q->val && same(p->left, q->left) && same(p->right, q->right);\n    }\n};",
+   "java": "/**\n * Definition for a binary tree node.\n * public class TreeNode {\n *     int val;\n *     TreeNode left;\n *     TreeNode right;\n *     TreeNode() {}\n *     TreeNode(int val) { this.val = val; }\n *     TreeNode(int val, TreeNode left, TreeNode right) {\n *         this.val = val;\n *         this.left = left;\n *         this.right = right;\n *     }\n * }\n */\nclass Solution {\n    public boolean isSubtree(TreeNode root, TreeNode subRoot) {\n        if (root == null) {\n            return false;\n        }\n        return same(root, subRoot) || isSubtree(root.left, subRoot)\n            || isSubtree(root.right, subRoot);\n    }\n\n    private boolean same(TreeNode p, TreeNode q) {\n        if (p == null || q == null) {\n            return p == q;\n        }\n        return p.val == q.val && same(p.left, q.left) && same(p.right, q.right);\n    }\n}",
+   "python": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\nclass Solution:\n    def isSubtree(self, root: Optional[TreeNode], subRoot: Optional[TreeNode]) -> bool:\n        def same(p: Optional[TreeNode], q: Optional[TreeNode]) -> bool:\n            if p is None or q is None:\n                return p is q\n            return p.val == q.val and same(p.left, q.left) and same(p.right, q.right)\n\n        if root is None:\n            return False\n        return (\n            same(root, subRoot)\n            or self.isSubtree(root.left, subRoot)\n            or self.isSubtree(root.right, subRoot)\n        )"
+  },
+  "path": "solution/0500-0599/0572.Subtree%20of%20Another%20Tree/README_EN.md",
+  "sources": {}
+ },
+ "573": {
+  "code": {
+   "cpp": "class Solution {\npublic:\n    int minDistance(int height, int width, vector<int>& tree, vector<int>& squirrel, vector<vector<int>>& nuts) {\n        int tr = tree[0], tc = tree[1];\n        int sr = squirrel[0], sc = squirrel[1];\n        int s = 0;\n        for (const auto& e : nuts) {\n            s += abs(e[0] - tr) + abs(e[1] - tc);\n        }\n        s <<= 1;\n        int ans = INT_MAX;\n        for (const auto& e : nuts) {\n            int a = abs(e[0] - tr) + abs(e[1] - tc);\n            int b = abs(e[0] - sr) + abs(e[1] - sc);\n            ans = min(ans, s - a + b);\n        }\n        return ans;\n    }\n};",
+   "java": "import static java.lang.Math.*;\n\nclass Solution {\n    public int minDistance(int height, int width, int[] tree, int[] squirrel, int[][] nuts) {\n        int tr = tree[0], tc = tree[1];\n        int sr = squirrel[0], sc = squirrel[1];\n        int s = 0;\n        for (var e : nuts) {\n            s += abs(e[0] - tr) + abs(e[1] - tc);\n        }\n        s <<= 1;\n        int ans = Integer.MAX_VALUE;\n        for (var e : nuts) {\n            int a = abs(e[0] - tr) + abs(e[1] - tc);\n            int b = abs(e[0] - sr) + abs(e[1] - sc);\n            ans = min(ans, s - a + b);\n        }\n        return ans;\n    }\n}",
+   "python": "class Solution:\n    def minDistance(\n        self,\n        height: int,\n        width: int,\n        tree: list[int],\n        squirrel: list[int],\n        nuts: list[list[int]],\n    ) -> int:\n        tr, tc = tree\n        sr, sc = squirrel\n        s = sum(abs(r - tr) + abs(c - tc) for r, c in nuts) * 2\n        ans = inf\n        for r, c in nuts:\n            a = abs(r - tr) + abs(c - tc)\n            b = abs(r - sr) + abs(c - sc)\n            ans = min(ans, s - a + b)\n        return ans"
+  },
+  "path": "solution/0500-0599/0573.Squirrel%20Simulation/README_EN.md",
+  "sources": {}
+ },
+ "574": {
+  "code": {
+   "sql": "# Write your MySQL query statement below\nSELECT Name\nFROM (\n    SELECT CandidateId AS id\n    FROM Vote\n    GROUP BY CandidateId\n    ORDER BY COUNT(id) DESC\n    LIMIT 1\n) AS t\nINNER JOIN Candidate AS c ON t.id = c.id;"
+  },
+  "path": "solution/0500-0599/0574.Winning%20Candidate/README_EN.md",
+  "sources": {}
+ },
+ "575": {
+  "code": {
+   "cpp": "class Solution {\npublic:\n    int distributeCandies(vector<int>& candyType) {\n        unordered_set<int> s(candyType.begin(), candyType.end());\n        return min(candyType.size() >> 1, s.size());\n    }\n};",
+   "java": "class Solution {\n    public int distributeCandies(int[] candyType) {\n        Set<Integer> s = new HashSet<>();\n        for (int c : candyType) {\n            s.add(c);\n        }\n        return Math.min(candyType.length >> 1, s.size());\n    }\n}",
+   "python": "class Solution:\n    def distributeCandies(self, candyType: list[int]) -> int:\n        return min(len(candyType) >> 1, len(set(candyType)))"
+  },
+  "path": "solution/0500-0599/0575.Distribute%20Candies/README_EN.md",
+  "sources": {}
+ },
+ "576": {
+  "code": {
+   "cpp": "class Solution {\npublic:\n    int findPaths(int m, int n, int maxMove, int startRow, int startColumn) {\n        int f[m][n][maxMove + 1];\n        memset(f, -1, sizeof(f));\n        const int mod = 1e9 + 7;\n        const int dirs[5] = {-1, 0, 1, 0, -1};\n        auto dfs = [&](this auto&& dfs, int i, int j, int k) -> int {\n            if (i < 0 || i >= m || j < 0 || j >= n) {\n                return k >= 0;\n            }\n            if (k <= 0) {\n                return 0;\n            }\n            if (f[i][j][k] != -1) {\n                return f[i][j][k];\n            }\n            int ans = 0;\n            for (int d = 0; d < 4; ++d) {\n                int x = i + dirs[d], y = j + dirs[d + 1];\n                ans = (ans + dfs(x, y, k - 1)) % mod;\n            }\n            return f[i][j][k] = ans;\n        };\n        return dfs(startRow, startColumn, maxMove);\n    }\n};",
+   "java": "class Solution {\n    private int m, n;\n    private Integer[][][] f;\n    private final int mod = (int) 1e9 + 7;\n\n    public int findPaths(int m, int n, int maxMove, int startRow, int startColumn) {\n        this.m = m;\n        this.n = n;\n        f = new Integer[m][n][maxMove + 1];\n        return dfs(startRow, startColumn, maxMove);\n    }\n\n    private int dfs(int i, int j, int k) {\n        if (i < 0 || i >= m || j < 0 || j >= n) {\n            return k >= 0 ? 1 : 0;\n        }\n        if (k <= 0) {\n            return 0;\n        }\n        if (f[i][j][k] != null) {\n            return f[i][j][k];\n        }\n        int ans = 0;\n        final int[] dirs = {-1, 0, 1, 0, -1};\n        for (int d = 0; d < 4; ++d) {\n            int x = i + dirs[d], y = j + dirs[d + 1];\n            ans = (ans + dfs(x, y, k - 1)) % mod;\n        }\n        return f[i][j][k] = ans;\n    }\n}",
+   "python": "class Solution:\n    def findPaths(\n        self, m: int, n: int, maxMove: int, startRow: int, startColumn: int\n    ) -> int:\n        @cache\n        def dfs(i: int, j: int, k: int) -> int:\n            if not 0 <= i < m or not 0 <= j < n:\n                return int(k >= 0)\n            if k <= 0:\n                return 0\n            ans = 0\n            for a, b in pairwise(dirs):\n                x, y = i + a, j + b\n                ans = (ans + dfs(x, y, k - 1)) % mod\n            return ans\n\n        mod = 10**9 + 7\n        dirs = (-1, 0, 1, 0, -1)\n        return dfs(startRow, startColumn, maxMove)"
+  },
+  "path": "solution/0500-0599/0576.Out%20of%20Boundary%20Paths/README_EN.md",
+  "sources": {}
+ },
+ "577": {
+  "code": {
+   "sql": "# Write your MySQL query statement below\nSELECT name, bonus\nFROM Employee\nLEFT JOIN Bonus USING (empId)\nWHERE IFNULL(bonus, 0) < 1000;"
+  },
+  "path": "solution/0500-0599/0577.Employee%20Bonus/README_EN.md",
+  "sources": {}
+ },
+ "578": {
+  "code": {
+   "sql": "# Write your MySQL query statement below\nSELECT question_id AS survey_log\nFROM SurveyLog\nGROUP BY 1\nORDER BY SUM(action = 'answer') / SUM(action = 'show') DESC, 1\nLIMIT 1;"
+  },
+  "path": "solution/0500-0599/0578.Get%20Highest%20Answer%20Rate%20Question/README_EN.md",
+  "sources": {}
+ },
+ "579": {
+  "code": {
+   "sql": "# Write your MySQL query statement below\nSELECT\n    id,\n    month,\n    SUM(salary) OVER (\n        PARTITION BY id\n        ORDER BY month\n        RANGE 2 PRECEDING\n    ) AS Salary\nFROM employee\nWHERE\n    (id, month) NOT IN (\n        SELECT\n            id,\n            MAX(month)\n        FROM Employee\n        GROUP BY id\n    )\nORDER BY id, month DESC;"
+  },
+  "path": "solution/0500-0599/0579.Find%20Cumulative%20Salary%20of%20an%20Employee/README_EN.md",
+  "sources": {}
+ },
+ "580": {
+  "code": {
+   "sql": "# Write your MySQL query statement below\nSELECT dept_name, COUNT(student_id) AS student_number\nFROM Department\nLEFT JOIN Student USING (dept_id)\nGROUP BY dept_id\nORDER BY 2 DESC, 1;"
+  },
+  "path": "solution/0500-0599/0580.Count%20Student%20Number%20in%20Departments/README_EN.md",
+  "sources": {}
+ },
+ "581": {
+  "code": {
+   "cpp": "class Solution {\npublic:\n    int findUnsortedSubarray(vector<int>& nums) {\n        vector<int> arr = nums;\n        sort(arr.begin(), arr.end());\n        int l = 0, r = arr.size() - 1;\n        while (l <= r && arr[l] == nums[l]) {\n            l++;\n        }\n        while (l <= r && arr[r] == nums[r]) {\n            r--;\n        }\n        return r - l + 1;\n    }\n};",
+   "java": "class Solution {\n    public int findUnsortedSubarray(int[] nums) {\n        int[] arr = nums.clone();\n        Arrays.sort(arr);\n        int l = 0, r = arr.length - 1;\n        while (l <= r && nums[l] == arr[l]) {\n            l++;\n        }\n        while (l <= r && nums[r] == arr[r]) {\n            r--;\n        }\n        return r - l + 1;\n    }\n}",
+   "python": "class Solution:\n    def findUnsortedSubarray(self, nums: list[int]) -> int:\n        arr = sorted(nums)\n        l, r = 0, len(nums) - 1\n        while l <= r and nums[l] == arr[l]:\n            l += 1\n        while l <= r and nums[r] == arr[r]:\n            r -= 1\n        return r - l + 1"
+  },
+  "path": "solution/0500-0599/0581.Shortest%20Unsorted%20Continuous%20Subarray/README_EN.md",
+  "sources": {}
+ },
+ "582": {
+  "code": {
+   "cpp": "class Solution {\npublic:\n    vector<int> killProcess(vector<int>& pid, vector<int>& ppid, int kill) {\n        unordered_map<int, vector<int>> g;\n        int n = pid.size();\n        for (int i = 0; i < n; ++i) {\n            g[ppid[i]].push_back(pid[i]);\n        }\n        vector<int> ans;\n        function<void(int)> dfs = [&](int i) {\n            ans.push_back(i);\n            for (int j : g[i]) {\n                dfs(j);\n            }\n        };\n        dfs(kill);\n        return ans;\n    }\n};",
+   "java": "class Solution {\n    private Map<Integer, List<Integer>> g = new HashMap<>();\n    private List<Integer> ans = new ArrayList<>();\n\n    public List<Integer> killProcess(List<Integer> pid, List<Integer> ppid, int kill) {\n        int n = pid.size();\n        for (int i = 0; i < n; ++i) {\n            g.computeIfAbsent(ppid.get(i), k -> new ArrayList<>()).add(pid.get(i));\n        }\n        dfs(kill);\n        return ans;\n    }\n\n    private void dfs(int i) {\n        ans.add(i);\n        for (int j : g.getOrDefault(i, Collections.emptyList())) {\n            dfs(j);\n        }\n    }\n}",
+   "python": "class Solution:\n    def killProcess(self, pid: list[int], ppid: list[int], kill: int) -> list[int]:\n        def dfs(i: int):\n            ans.append(i)\n            for j in g[i]:\n                dfs(j)\n\n        g = defaultdict(list)\n        for i, p in zip(pid, ppid):\n            g[p].append(i)\n        ans = []\n        dfs(kill)\n        return ans"
+  },
+  "path": "solution/0500-0599/0582.Kill%20Process/README_EN.md",
+  "sources": {}
+ },
+ "583": {
+  "code": {
+   "cpp": "class Solution {\npublic:\n    int minDistance(string word1, string word2) {\n        int m = word1.length(), n = word2.length();\n        vector<vector<int>> f(m + 1, vector<int>(n + 1));\n        for (int i = 0; i <= m; ++i) {\n            f[i][0] = i;\n        }\n        for (int j = 0; j <= n; ++j) {\n            f[0][j] = j;\n        }\n        for (int i = 1; i <= m; ++i) {\n            for (int j = 1; j <= n; ++j) {\n                char a = word1[i - 1];\n                char b = word2[j - 1];\n                if (a == b) {\n                    f[i][j] = f[i - 1][j - 1];\n                } else {\n                    f[i][j] = min(f[i - 1][j], f[i][j - 1]) + 1;\n                }\n            }\n        }\n        return f[m][n];\n    }\n};",
+   "java": "class Solution {\n    public int minDistance(String word1, String word2) {\n        int m = word1.length(), n = word2.length();\n        int[][] f = new int[m + 1][n + 1];\n        for (int i = 0; i <= m; ++i) {\n            f[i][0] = i;\n        }\n        for (int j = 0; j <= n; ++j) {\n            f[0][j] = j;\n        }\n        for (int i = 1; i <= m; ++i) {\n            for (int j = 1; j <= n; ++j) {\n                char a = word1.charAt(i - 1);\n                char b = word2.charAt(j - 1);\n                if (a == b) {\n                    f[i][j] = f[i - 1][j - 1];\n                } else {\n                    f[i][j] = Math.min(f[i - 1][j], f[i][j - 1]) + 1;\n                }\n            }\n        }\n        return f[m][n];\n    }\n}",
+   "python": "class Solution:\n    def minDistance(self, word1: str, word2: str) -> int:\n        m, n = len(word1), len(word2)\n        f = [[0] * (n + 1) for _ in range(m + 1)]\n        for i in range(1, m + 1):\n            f[i][0] = i\n        for j in range(1, n + 1):\n            f[0][j] = j\n        for i, a in enumerate(word1, 1):\n            for j, b in enumerate(word2, 1):\n                if a == b:\n                    f[i][j] = f[i - 1][j - 1]\n                else:\n                    f[i][j] = min(f[i - 1][j], f[i][j - 1]) + 1\n        return f[m][n]"
+  },
+  "path": "solution/0500-0599/0583.Delete%20Operation%20for%20Two%20Strings/README_EN.md",
+  "sources": {}
+ },
+ "584": {
+  "code": {
+   "sql": "# Write your MySQL query statement below\nSELECT name\nFROM Customer\nWHERE IFNULL(referee_id, 0) != 2;"
+  },
+  "path": "solution/0500-0599/0584.Find%20Customer%20Referee/README_EN.md",
+  "sources": {}
+ },
+ "585": {
+  "code": {
+   "sql": "# Write your MySQL query statement below\nWITH\n    T AS (\n        SELECT\n            tiv_2016,\n            COUNT(1) OVER (PARTITION BY tiv_2015) AS cnt1,\n            COUNT(1) OVER (PARTITION BY lat, lon) AS cnt2\n        FROM Insurance\n    )\nSELECT ROUND(SUM(tiv_2016), 2) AS tiv_2016\nFROM T\nWHERE cnt1 > 1 AND cnt2 = 1;"
+  },
+  "path": "solution/0500-0599/0585.Investments%20in%202016/README_EN.md",
+  "sources": {}
+ },
+ "586": {
+  "code": {
+   "sql": "# Write your MySQL query statement below\nSELECT customer_number\nFROM orders\nGROUP BY customer_number\nORDER BY COUNT(1) DESC\nLIMIT 1;"
+  },
+  "path": "solution/0500-0599/0586.Customer%20Placing%20the%20Largest%20Number%20of%20Orders/README_EN.md",
+  "sources": {}
+ },
+ "587": {
+  "code": {
+   "cpp": "class Solution {\npublic:\n    vector<vector<int>> outerTrees(vector<vector<int>>& trees) {\n        int n = trees.size();\n        if (n < 4) return trees;\n        sort(trees.begin(), trees.end());\n        vector<int> vis(n);\n        vector<int> stk(n + 10);\n        int cnt = 1;\n        for (int i = 1; i < n; ++i) {\n            while (cnt > 1 && cross(trees[stk[cnt - 1]], trees[stk[cnt - 2]], trees[i]) < 0) vis[stk[--cnt]] = false;\n            vis[i] = true;\n            stk[cnt++] = i;\n        }\n        int m = cnt;\n        for (int i = n - 1; i >= 0; --i) {\n            if (vis[i]) continue;\n            while (cnt > m && cross(trees[stk[cnt - 1]], trees[stk[cnt - 2]], trees[i]) < 0) --cnt;\n            stk[cnt++] = i;\n        }\n        vector<vector<int>> ans;\n        for (int i = 0; i < cnt - 1; ++i) ans.push_back(trees[stk[i]]);\n        return ans;\n    }\n\n    int cross(vector<int>& a, vector<int>& b, vector<int>& c) {\n        return (b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0]);\n    }\n};",
+   "java": "class Solution {\n    public int[][] outerTrees(int[][] trees) {\n        int n = trees.length;\n        if (n < 4) {\n            return trees;\n        }\n        Arrays.sort(trees, (a, b) -> { return a[0] == b[0] ? a[1] - b[1] : a[0] - b[0]; });\n        boolean[] vis = new boolean[n];\n        int[] stk = new int[n + 10];\n        int cnt = 1;\n        for (int i = 1; i < n; ++i) {\n            while (cnt > 1 && cross(trees[stk[cnt - 1]], trees[stk[cnt - 2]], trees[i]) < 0) {\n                vis[stk[--cnt]] = false;\n            }\n            vis[i] = true;\n            stk[cnt++] = i;\n        }\n        int m = cnt;\n        for (int i = n - 1; i >= 0; --i) {\n            if (vis[i]) {\n                continue;\n            }\n            while (cnt > m && cross(trees[stk[cnt - 1]], trees[stk[cnt - 2]], trees[i]) < 0) {\n                --cnt;\n            }\n            stk[cnt++] = i;\n        }\n        int[][] ans = new int[cnt - 1][2];\n        for (int i = 0; i < ans.length; ++i) {\n            ans[i] = trees[stk[i]];\n        }\n        return ans;\n    }\n\n    private int cross(int[] a, int[] b, int[] c) {\n        return (b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0]);\n    }\n}",
+   "python": "class Solution:\n    def outerTrees(self, trees: list[list[int]]) -> list[list[int]]:\n        def cross(i, j, k):\n            a, b, c = trees[i], trees[j], trees[k]\n            return (b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0])\n\n        n = len(trees)\n        if n < 4:\n            return trees\n        trees.sort()\n        vis = [False] * n\n        stk = [0]\n        for i in range(1, n):\n            while len(stk) > 1 and cross(stk[-2], stk[-1], i) < 0:\n                vis[stk.pop()] = False\n            vis[i] = True\n            stk.append(i)\n        m = len(stk)\n        for i in range(n - 2, -1, -1):\n            if vis[i]:\n                continue\n            while len(stk) > m and cross(stk[-2], stk[-1], i) < 0:\n                stk.pop()\n            stk.append(i)\n        stk.pop()\n        return [trees[i] for i in stk]"
+  },
+  "path": "solution/0500-0599/0587.Erect%20the%20Fence/README_EN.md",
+  "sources": {}
+ },
+ "588": {
+  "code": {
+   "cpp": "struct TrieNode {\n  map<string, shared_ptr<TrieNode>> children;  // lexicographical\n  bool isFile = false;\n  string content;\n};\n\nclass FileSystem {\n public:\n  vector<string> ls(string path) {\n    auto [node, lastDir] = createDirAndGetPair(path);\n    if (node->isFile)\n      return {lastDir};\n\n    vector<string> ans;\n\n    for (const auto& [file, _] : node->children)\n      ans.push_back(file);\n\n    return ans;\n  }\n\n  void mkdir(string path) {\n    createDirAndGetPair(path);\n  }\n\n  void addContentToFile(string filePath, string content) {\n    shared_ptr<TrieNode> node = createDirAndGetPair(filePath).first;\n    node->isFile = true;\n    node->content += content;\n  }\n\n  string readContentFromFile(string filePath) {\n    shared_ptr<TrieNode> node = createDirAndGetPair(filePath).first;\n    return node->content;\n  }\n\n private:\n  shared_ptr<TrieNode> root = make_shared<TrieNode>();\n\n  // e.g. createDirAndGetPair(\"/a//b\") -> {TrieNode b, string \"b\"}\n  pair<shared_ptr<TrieNode>, string> createDirAndGetPair(const string& path) {\n    const vector<string> dirs = getDirs(path);\n    shared_ptr<TrieNode> node = root;\n\n    for (const string& dir : dirs) {\n      if (!node->children.contains(dir))\n        node->children[dir] = make_shared<TrieNode>();\n      node = node->children[dir];\n    }\n\n    return {node, dirs.empty() ? \"\" : dirs.back()};\n  }\n\n  // e.g. getDirs(\"/a//b\") -> [\"a\", \"b\"]\n  vector<string> getDirs(const string& path) {\n    vector<string> dirs;\n    istringstream iss(path);\n\n    for (string dir; getline(iss, dir, '/');)\n      if (!dir.empty())  // Make sure that \"/a//b\" == \"/a/b\".\n        dirs.push_back(dir);\n\n    return dirs;\n  }\n};",
+   "java": "class Trie {\n    String name;\n    boolean isFile;\n    StringBuilder content = new StringBuilder();\n    Map<String, Trie> children = new HashMap<>();\n\n    Trie insert(String path, boolean isFile) {\n        Trie node = this;\n        String[] ps = path.split(\"/\");\n        for (int i = 1; i < ps.length; ++i) {\n            String p = ps[i];\n            if (!node.children.containsKey(p)) {\n                node.children.put(p, new Trie());\n            }\n            node = node.children.get(p);\n        }\n        node.isFile = isFile;\n        if (isFile) {\n            node.name = ps[ps.length - 1];\n        }\n        return node;\n    }\n\n    Trie search(String path) {\n        Trie node = this;\n        String[] ps = path.split(\"/\");\n        for (int i = 1; i < ps.length; ++i) {\n            String p = ps[i];\n            if (!node.children.containsKey(p)) {\n                return null;\n            }\n            node = node.children.get(p);\n        }\n        return node;\n    }\n}\n\nclass FileSystem {\n    private Trie root = new Trie();\n\n    public FileSystem() {\n    }\n\n    public List<String> ls(String path) {\n        List<String> ans = new ArrayList<>();\n        Trie node = root.search(path);\n        if (node == null) {\n            return ans;\n        }\n        if (node.isFile) {\n            ans.add(node.name);\n            return ans;\n        }\n        for (String v : node.children.keySet()) {\n            ans.add(v);\n        }\n        Collections.sort(ans);\n        return ans;\n    }\n\n    public void mkdir(String path) {\n        root.insert(path, false);\n    }\n\n    public void addContentToFile(String filePath, String content) {\n        Trie node = root.insert(filePath, true);\n        node.content.append(content);\n    }\n\n    public String readContentFromFile(String filePath) {\n        Trie node = root.search(filePath);\n        return node.content.toString();\n    }\n}\n\n/**\n * Your FileSystem object will be instantiated and called as such:\n * FileSystem obj = new FileSystem();\n * List<String> param_1 = obj.ls(path);\n * obj.mkdir(path);\n * obj.addContentToFile(filePath,content);\n * String param_4 = obj.readContentFromFile(filePath);\n */",
+   "python": "class Trie:\n    def __init__(self):\n        self.name = None\n        self.isFile = False\n        self.content = []\n        self.children = {}\n\n    def insert(self, path, isFile):\n        node = self\n        ps = path.split('/')\n        for p in ps[1:]:\n            if p not in node.children:\n                node.children[p] = Trie()\n            node = node.children[p]\n        node.isFile = isFile\n        if isFile:\n            node.name = ps[-1]\n        return node\n\n    def search(self, path):\n        node = self\n        if path == '/':\n            return node\n        ps = path.split('/')\n        for p in ps[1:]:\n            if p not in node.children:\n                return None\n            node = node.children[p]\n        return node\n\n\nclass FileSystem:\n    def __init__(self):\n        self.root = Trie()\n\n    def ls(self, path: str) -> list[str]:\n        node = self.root.search(path)\n        if node is None:\n            return []\n        if node.isFile:\n            return [node.name]\n        return sorted(node.children.keys())\n\n    def mkdir(self, path: str) -> None:\n        self.root.insert(path, False)\n\n    def addContentToFile(self, filePath: str, content: str) -> None:\n        node = self.root.insert(filePath, True)\n        node.content.append(content)\n\n    def readContentFromFile(self, filePath: str) -> str:\n        node = self.root.search(filePath)\n        return ''.join(node.content)\n\n\n# Your FileSystem object will be instantiated and called as such:\n# obj = FileSystem()\n# param_1 = obj.ls(path)\n# obj.mkdir(path)\n# obj.addContentToFile(filePath,content)\n# param_4 = obj.readContentFromFile(filePath)"
+  },
+  "path": "solution/0500-0599/0588.Design%20In-Memory%20File%20System/README_EN.md",
+  "sources": {
+   "cpp": "solutions/588.%20Design%20In-Memory%20File%20System/588.cpp"
+  }
+ },
+ "589": {
+  "code": {
+   "cpp": "/*\n// Definition for a Node.\nclass Node {\npublic:\n    int val;\n    vector<Node*> children;\n\n    Node() {}\n\n    Node(int _val) {\n        val = _val;\n    }\n\n    Node(int _val, vector<Node*> _children) {\n        val = _val;\n        children = _children;\n    }\n};\n*/\n\nclass Solution {\npublic:\n    vector<int> preorder(Node* root) {\n        vector<int> ans;\n        function<void(Node*)> dfs = [&](Node* root) {\n            if (!root) {\n                return;\n            }\n            ans.push_back(root->val);\n            for (auto& child : root->children) {\n                dfs(child);\n            }\n        };\n        dfs(root);\n        return ans;\n    }\n};",
+   "java": "/*\n// Definition for a Node.\nclass Node {\n    public int val;\n    public List<Node> children;\n\n    public Node() {}\n\n    public Node(int _val) {\n        val = _val;\n    }\n\n    public Node(int _val, List<Node> _children) {\n        val = _val;\n        children = _children;\n    }\n};\n*/\n\nclass Solution {\n    private List<Integer> ans = new ArrayList<>();\n\n    public List<Integer> preorder(Node root) {\n        dfs(root);\n        return ans;\n    }\n\n    private void dfs(Node root) {\n        if (root == null) {\n            return;\n        }\n        ans.add(root.val);\n        for (Node child : root.children) {\n            dfs(child);\n        }\n    }\n}",
+   "python": "\"\"\"\n# Definition for a Node.\nclass Node:\n    def __init__(self, val=None, children=None):\n        self.val = val\n        self.children = children\n\"\"\"\n\n\nclass Solution:\n    def preorder(self, root: \"Node\") -> list[int]:\n        def dfs(root):\n            if root is None:\n                return\n            ans.append(root.val)\n            for child in root.children:\n                dfs(child)\n\n        ans = []\n        dfs(root)\n        return ans"
+  },
+  "path": "solution/0500-0599/0589.N-ary%20Tree%20Preorder%20Traversal/README_EN.md",
+  "sources": {}
+ },
+ "590": {
+  "code": {
+   "cpp": "/*\n// Definition for a Node.\nclass Node {\npublic:\n    int val;\n    vector<Node*> children;\n\n    Node() {}\n\n    Node(int _val) {\n        val = _val;\n    }\n\n    Node(int _val, vector<Node*> _children) {\n        val = _val;\n        children = _children;\n    }\n};\n*/\n\nclass Solution {\npublic:\n    vector<int> postorder(Node* root) {\n        vector<int> ans;\n        function<void(Node*)> dfs = [&](Node* root) {\n            if (!root) {\n                return;\n            }\n            for (auto& child : root->children) {\n                dfs(child);\n            }\n            ans.push_back(root->val);\n        };\n        dfs(root);\n        return ans;\n    }\n};",
+   "java": "/*\n// Definition for a Node.\nclass Node {\n    public int val;\n    public List<Node> children;\n\n    public Node() {}\n\n    public Node(int _val) {\n        val = _val;\n    }\n\n    public Node(int _val, List<Node> _children) {\n        val = _val;\n        children = _children;\n    }\n};\n*/\n\nclass Solution {\n    private List<Integer> ans = new ArrayList<>();\n\n    public List<Integer> postorder(Node root) {\n        dfs(root);\n        return ans;\n    }\n\n    private void dfs(Node root) {\n        if (root == null) {\n            return;\n        }\n        for (Node child : root.children) {\n            dfs(child);\n        }\n        ans.add(root.val);\n    }\n}",
+   "python": "\"\"\"\n# Definition for a Node.\nclass Node:\n    def __init__(self, val=None, children=None):\n        self.val = val\n        self.children = children\n\"\"\"\n\n\nclass Solution:\n    def postorder(self, root: 'Node') -> list[int]:\n        def dfs(root):\n            if root is None:\n                return\n            for child in root.children:\n                dfs(child)\n            ans.append(root.val)\n\n        ans = []\n        dfs(root)\n        return ans"
+  },
+  "path": "solution/0500-0599/0590.N-ary%20Tree%20Postorder%20Traversal/README_EN.md",
+  "sources": {}
+ },
+ "591": {
+  "code": {
+   "cpp": "class Solution {\npublic:\n    bool isValid(string code) {\n        stack<string> stk;\n        for (int i = 0; i < code.size(); ++i) {\n            if (i && stk.empty()) return false;\n            if (code.substr(i, 9) == \"<![CDATA[\") {\n                i = code.find(\"]]>\", i + 9);\n                if (i < 0) return false;\n                i += 2;\n            } else if (code.substr(i, 2) == \"</\") {\n                int j = i + 2;\n                i = code.find('>', j);\n                if (i < 0) return false;\n                string t = code.substr(j, i - j);\n                if (!check(t) || stk.empty() || stk.top() != t) return false;\n                stk.pop();\n            } else if (code.substr(i, 1) == \"<\") {\n                int j = i + 1;\n                i = code.find('>', j);\n                if (i < 0) return false;\n                string t = code.substr(j, i - j);\n                if (!check(t)) return false;\n                stk.push(t);\n            }\n        }\n        return stk.empty();\n    }\n\n    bool check(string tag) {\n        int n = tag.size();\n        if (n < 1 || n > 9) return false;\n        for (char& c : tag)\n            if (!isupper(c))\n                return false;\n        return true;\n    }\n};",
+   "java": "class Solution {\n    public boolean isValid(String code) {\n        Deque<String> stk = new ArrayDeque<>();\n        for (int i = 0; i < code.length(); ++i) {\n            if (i > 0 && stk.isEmpty()) {\n                return false;\n            }\n            if (code.startsWith(\"<![CDATA[\", i)) {\n                i = code.indexOf(\"]]>\", i + 9);\n                if (i < 0) {\n                    return false;\n                }\n                i += 2;\n            } else if (code.startsWith(\"</\", i)) {\n                int j = i + 2;\n                i = code.indexOf(\">\", j);\n                if (i < 0) {\n                    return false;\n                }\n                String t = code.substring(j, i);\n                if (!check(t) || stk.isEmpty() || !stk.pop().equals(t)) {\n                    return false;\n                }\n            } else if (code.startsWith(\"<\", i)) {\n                int j = i + 1;\n                i = code.indexOf(\">\", j);\n                if (i < 0) {\n                    return false;\n                }\n                String t = code.substring(j, i);\n                if (!check(t)) {\n                    return false;\n                }\n                stk.push(t);\n            }\n        }\n        return stk.isEmpty();\n    }\n\n    private boolean check(String tag) {\n        int n = tag.length();\n        if (n < 1 || n > 9) {\n            return false;\n        }\n        for (char c : tag.toCharArray()) {\n            if (!Character.isUpperCase(c)) {\n                return false;\n            }\n        }\n        return true;\n    }\n}",
+   "python": "class Solution:\n    def isValid(self, code: str) -> bool:\n        def check(tag):\n            return 1 <= len(tag) <= 9 and all(c.isupper() for c in tag)\n\n        stk = []\n        i, n = 0, len(code)\n        while i < n:\n            if i and not stk:\n                return False\n            if code[i : i + 9] == '<![CDATA[':\n                i = code.find(']]>', i + 9)\n                if i < 0:\n                    return False\n                i += 2\n            elif code[i : i + 2] == '</':\n                j = i + 2\n                i = code.find('>', j)\n                if i < 0:\n                    return False\n                t = code[j:i]\n                if not check(t) or not stk or stk.pop() != t:\n                    return False\n            elif code[i] == '<':\n                j = i + 1\n                i = code.find('>', j)\n                if i < 0:\n                    return False\n                t = code[j:i]\n                if not check(t):\n                    return False\n                stk.append(t)\n            i += 1\n        return not stk"
+  },
+  "path": "solution/0500-0599/0591.Tag%20Validator/README_EN.md",
+  "sources": {}
+ },
+ "592": {
+  "code": {
+   "cpp": "class Solution {\n public:\n  string fractionAddition(string expression) {\n    istringstream iss(expression);\n    char _;\n    int a;\n    int b;\n    int A = 0;\n    int B = 1;\n\n    // Init: A / B = 0 / 1\n    // A / B + a / b = (Ab + aB) / Bb\n    // So, in each round, set A = Ab + aB, B = Bb.\n    while (iss >> a >> _ >> b) {\n      A = A * b + a * B;\n      B *= b;\n      const int g = abs(__gcd(A, B));\n      A /= g;\n      B /= g;\n    }\n\n    return to_string(A) + \"/\" + to_string(B);\n  }\n};",
+   "java": "class Solution {\n    public String fractionAddition(String expression) {\n        int x = 0, y = 6 * 7 * 8 * 9 * 10;\n        if (Character.isDigit(expression.charAt(0))) {\n            expression = \"+\" + expression;\n        }\n        int i = 0, n = expression.length();\n        while (i < n) {\n            int sign = expression.charAt(i) == '-' ? -1 : 1;\n            ++i;\n            int j = i;\n            while (j < n && expression.charAt(j) != '+' && expression.charAt(j) != '-') {\n                ++j;\n            }\n            String s = expression.substring(i, j);\n            String[] t = s.split(\"/\");\n            int a = Integer.parseInt(t[0]), b = Integer.parseInt(t[1]);\n            x += sign * a * y / b;\n            i = j;\n        }\n        int z = gcd(Math.abs(x), y);\n        x /= z;\n        y /= z;\n        return x + \"/\" + y;\n    }\n\n    private int gcd(int a, int b) {\n        return b == 0 ? a : gcd(b, a % b);\n    }\n}",
+   "python": "class Solution:\n    def fractionAddition(self, expression: str) -> str:\n        x, y = 0, 6 * 7 * 8 * 9 * 10\n        if expression[0].isdigit():\n            expression = '+' + expression\n        i, n = 0, len(expression)\n        while i < n:\n            sign = -1 if expression[i] == '-' else 1\n            i += 1\n            j = i\n            while j < n and expression[j] not in '+-':\n                j += 1\n            s = expression[i:j]\n            a, b = s.split('/')\n            x += sign * int(a) * y // int(b)\n            i = j\n        z = gcd(x, y)\n        x //= z\n        y //= z\n        return f'{x}/{y}'"
+  },
+  "path": "solution/0500-0599/0592.Fraction%20Addition%20and%20Subtraction/README_EN.md",
+  "sources": {
+   "cpp": "solutions/592.%20Fraction%20Addition%20and%20Subtraction/592.cpp"
+  }
+ },
+ "593": {
+  "code": {
+   "cpp": "class Solution {\npublic:\n    bool validSquare(vector<int>& p1, vector<int>& p2, vector<int>& p3, vector<int>& p4) {\n        return check(p1, p2, p3) && check(p1, p3, p4) && check(p1, p2, p4) && check(p2, p3, p4);\n    }\n\n    bool check(vector<int>& a, vector<int>& b, vector<int>& c) {\n        int x1 = a[0], y1 = a[1];\n        int x2 = b[0], y2 = b[1];\n        int x3 = c[0], y3 = c[1];\n        int d1 = (x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2);\n        int d2 = (x1 - x3) * (x1 - x3) + (y1 - y3) * (y1 - y3);\n        int d3 = (x2 - x3) * (x2 - x3) + (y2 - y3) * (y2 - y3);\n        if (d1 == d2 && d1 + d2 == d3 && d1 > 0) return true;\n        if (d1 == d3 && d1 + d3 == d2 && d1 > 0) return true;\n        if (d2 == d3 && d2 + d3 == d1 && d2 > 0) return true;\n        return false;\n    }\n};",
+   "java": "class Solution {\n    public boolean validSquare(int[] p1, int[] p2, int[] p3, int[] p4) {\n        return check(p1, p2, p3) && check(p1, p3, p4) && check(p1, p2, p4) && check(p2, p3, p4);\n    }\n\n    private boolean check(int[] a, int[] b, int[] c) {\n        int x1 = a[0], y1 = a[1];\n        int x2 = b[0], y2 = b[1];\n        int x3 = c[0], y3 = c[1];\n        int d1 = (x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2);\n        int d2 = (x1 - x3) * (x1 - x3) + (y1 - y3) * (y1 - y3);\n        int d3 = (x2 - x3) * (x2 - x3) + (y2 - y3) * (y2 - y3);\n        if (d1 == d2 && d1 + d2 == d3 && d1 > 0) {\n            return true;\n        }\n        if (d1 == d3 && d1 + d3 == d2 && d1 > 0) {\n            return true;\n        }\n        if (d2 == d3 && d2 + d3 == d1 && d2 > 0) {\n            return true;\n        }\n        return false;\n    }\n}",
+   "python": "class Solution:\n    def validSquare(\n        self, p1: list[int], p2: list[int], p3: list[int], p4: list[int]\n    ) -> bool:\n        def check(a, b, c):\n            (x1, y1), (x2, y2), (x3, y3) = a, b, c\n            d1 = (x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2)\n            d2 = (x1 - x3) * (x1 - x3) + (y1 - y3) * (y1 - y3)\n            d3 = (x2 - x3) * (x2 - x3) + (y2 - y3) * (y2 - y3)\n            return any(\n                [\n                    d1 == d2 and d1 + d2 == d3 and d1,\n                    d2 == d3 and d2 + d3 == d1 and d2,\n                    d1 == d3 and d1 + d3 == d2 and d1,\n                ]\n            )\n\n        return (\n            check(p1, p2, p3)\n            and check(p2, p3, p4)\n            and check(p1, p3, p4)\n            and check(p1, p2, p4)\n        )"
+  },
+  "path": "solution/0500-0599/0593.Valid%20Square/README_EN.md",
+  "sources": {}
+ },
+ "594": {
+  "code": {
+   "cpp": "class Solution {\npublic:\n    int findLHS(vector<int>& nums) {\n        unordered_map<int, int> cnt;\n        for (int x : nums) {\n            ++cnt[x];\n        }\n        int ans = 0;\n        for (auto& [x, c] : cnt) {\n            if (cnt.contains(x + 1)) {\n                ans = max(ans, c + cnt[x + 1]);\n            }\n        }\n        return ans;\n    }\n};",
+   "java": "class Solution {\n    public int findLHS(int[] nums) {\n        Map<Integer, Integer> cnt = new HashMap<>();\n        for (int x : nums) {\n            cnt.merge(x, 1, Integer::sum);\n        }\n        int ans = 0;\n        for (var e : cnt.entrySet()) {\n            int x = e.getKey(), c = e.getValue();\n            if (cnt.containsKey(x + 1)) {\n                ans = Math.max(ans, c + cnt.get(x + 1));\n            }\n        }\n        return ans;\n    }\n}",
+   "python": "class Solution:\n    def findLHS(self, nums: list[int]) -> int:\n        cnt = Counter(nums)\n        return max((c + cnt[x + 1] for x, c in cnt.items() if cnt[x + 1]), default=0)"
+  },
+  "path": "solution/0500-0599/0594.Longest%20Harmonious%20Subsequence/README_EN.md",
+  "sources": {}
+ },
+ "595": {
+  "code": {
+   "sql": "# Write your MySQL query statement below\nSELECT name, population, area\nFROM World\nWHERE area >= 3000000 OR population >= 25000000;"
+  },
+  "path": "solution/0500-0599/0595.Big%20Countries/README_EN.md",
+  "sources": {}
+ },
+ "596": {
+  "code": {
+   "sql": "# Write your MySQL query statement below\nSELECT class\nFROM Courses\nGROUP BY 1\nHAVING COUNT(1) >= 5;"
+  },
+  "path": "solution/0500-0599/0596.Classes%20With%20at%20Least%205%20Students/README_EN.md",
+  "sources": {}
+ },
+ "597": {
+  "code": {
+   "sql": "# Write your MySQL query statement below\nSELECT ROUND(\n    IFNULL(\n        (\n            SELECT COUNT(DISTINCT requester_id, accepter_id)\n            FROM RequestAccepted\n        ) / (SELECT COUNT(DISTINCT sender_id, send_to_id) FROM FriendRequest),\n        0\n    ),\n    2\n) AS accept_rate;"
+  },
+  "path": "solution/0500-0599/0597.Friend%20Requests%20I%20Overall%20Acceptance%20Rate/README_EN.md",
+  "sources": {}
+ },
+ "598": {
+  "code": {
+   "cpp": "class Solution {\npublic:\n    int maxCount(int m, int n, vector<vector<int>>& ops) {\n        for (const auto& op : ops) {\n            m = min(m, op[0]);\n            n = min(n, op[1]);\n        }\n        return m * n;\n    }\n};",
+   "java": "class Solution {\n    public int maxCount(int m, int n, int[][] ops) {\n        for (int[] op : ops) {\n            m = Math.min(m, op[0]);\n            n = Math.min(n, op[1]);\n        }\n        return m * n;\n    }\n}",
+   "python": "class Solution:\n    def maxCount(self, m: int, n: int, ops: list[list[int]]) -> int:\n        for a, b in ops:\n            m = min(m, a)\n            n = min(n, b)\n        return m * n"
+  },
+  "path": "solution/0500-0599/0598.Range%20Addition%20II/README_EN.md",
+  "sources": {}
+ },
+ "599": {
+  "code": {
+   "cpp": "class Solution {\npublic:\n    vector<string> findRestaurant(vector<string>& list1, vector<string>& list2) {\n        unordered_map<string, int> d;\n        for (int i = 0; i < list2.size(); ++i) {\n            d[list2[i]] = i;\n        }\n        vector<string> ans;\n        int mi = INT_MAX;\n        for (int i = 0; i < list1.size(); ++i) {\n            if (d.contains(list1[i])) {\n                int j = d[list1[i]];\n                if (i + j < mi) {\n                    mi = i + j;\n                    ans.clear();\n                    ans.push_back(list1[i]);\n                } else if (i + j == mi) {\n                    ans.push_back(list1[i]);\n                }\n            }\n        }\n        return ans;\n    }\n};",
+   "java": "class Solution {\n    public String[] findRestaurant(String[] list1, String[] list2) {\n        Map<String, Integer> d = new HashMap<>();\n        for (int i = 0; i < list2.length; ++i) {\n            d.put(list2[i], i);\n        }\n        List<String> ans = new ArrayList<>();\n        int mi = 1 << 30;\n        for (int i = 0; i < list1.length; ++i) {\n            if (d.containsKey(list1[i])) {\n                int j = d.get(list1[i]);\n                if (i + j < mi) {\n                    mi = i + j;\n                    ans.clear();\n                    ans.add(list1[i]);\n                } else if (i + j == mi) {\n                    ans.add(list1[i]);\n                }\n            }\n        }\n        return ans.toArray(new String[0]);\n    }\n}",
+   "python": "class Solution:\n    def findRestaurant(self, list1: list[str], list2: list[str]) -> list[str]:\n        d = {s: i for i, s in enumerate(list2)}\n        ans = []\n        mi = inf\n        for i, s in enumerate(list1):\n            if s in d:\n                j = d[s]\n                if i + j < mi:\n                    mi = i + j\n                    ans = [s]\n                elif i + j == mi:\n                    ans.append(s)\n        return ans"
+  },
+  "path": "solution/0500-0599/0599.Minimum%20Index%20Sum%20of%20Two%20Lists/README_EN.md",
+  "sources": {}
+ }
+}

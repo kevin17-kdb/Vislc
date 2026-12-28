@@ -19,3 +19,11 @@ Run `node --experimental-strip-types scripts/check-replays.mjs` to validate cove
 Use the Learn page to change inputs, play an experiment or inspect a single step. The SQL preview models a small join and aggregation. The SQL workspace charts numeric columns of actual query results. Run `node --experimental-strip-types scripts/check-lessons.mjs` to check the lesson scenarios.
 
 Some replays use operation descriptions in place of source lines. Their line numbers identify the recorded operations. The trace credits distinguish these from the original teaching models and adapted examples.
+
+## Reference solutions
+
+Choose a language above a replay to open the reference implementation. The selection persists in browser storage when available. A recording always follows its original operations and can differ from the selected reference. Reference code is displayed as text and never evaluated by the player.
+
+Run `node scripts/check-solutions.mjs` for coverage and source checks. The bundled files contain 4,028 entries with code, including 3,608 with Python, C++ and Java. Missing references link to community solutions. This check does not compile or judge the submissions.
+
+To rebuild the batches, check out both source revisions in `public/solutions/NOTICE.txt`, then run `python scripts/pack-solutions.py /path/to/doocs/leetcode /path/to/walkccc/LeetCode`. Keep the revision links in Solutions.tsx in sync when updating the sources.

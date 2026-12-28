@@ -46,9 +46,15 @@ export function Values({name, value, previous, state, code}:{
     const prior = linked ? (previous as State)?.ListNode : typeof previous==="string"?Array.from(previous):previous;
     const indices = Object.entries(state).filter(([k,n])=>typeof n==="number" && Number.isInteger(n) &&
       (code.includes(name+"["+k+"]") || (Object.values(state).filter(Array.isArray).length<=1 && /^(i|j|l|r|lo|hi|left|right|mid|idx|start|end)$/.test(k))));
+    const numeric = !linked && sequence.length > 1 && sequence.length <= 32 &&
+      sequence.every(n => typeof n === "number" && n >= 0 && Number.isFinite(n));
+    const peak = numeric ? Math.max(...sequence) : 0;
     return <div className="rx-cells">{sequence.map((v,i)=>
-      <span key={i} data-hot={!same(v,Array.isArray(prior)?prior[i]:undefined)}>
-        <small>{i}</small><b>{display(v)}</b>
+      <span key={i} data-pointer={!linked && indices.some(([,n])=>n===i)}
+        data-hot={!same(v,Array.isArray(prior)?prior[i]:undefined)}>
+        <small>{i}</small>
+        {peak>0 && <i aria-hidden="true"><i style={{height: (v/peak)*100+"%"}}/></i>}
+        <b>{display(v)}</b>
         <em>{linked?(i===sequence.length-1?"∅":"→"):indices.filter(([,n])=>n===i).map(([k])=>k).join(" ")}</em>
       </span>)}</div>;
   }
@@ -57,6 +63,7 @@ export function Values({name, value, previous, state, code}:{
     return pairs.length?<div className="rx-pairs">{pairs.map(([k,v])=>
       <code key={k} data-hot={!same((previous as State)?.[k],v)}>{k} → {display(v)}</code>)}</div>:<code>{"{}"}</code>;
   }
-  return <code>{display(value)}</code>;
+  return <code>{typeof previous === "number" && typeof value === "number" && previous !== value &&
+    <span className="rx-old">{previous} → </span>}{display(value)}</code>;
 }
 

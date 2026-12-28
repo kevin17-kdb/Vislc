@@ -4,6 +4,8 @@ import { useEffect, useMemo, useState } from "react";
 import { describe, display, frames, type Recording } from "@/lib/leetcode/replay";
 import recordings from "@/lib/leetcode/recordings.json";
 
+import { Solutions } from "./Solutions";
+import { RotateCcw, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import {Values} from "./StateValues";
 import guided from "@/lib/leetcode/examples.json";
 import { ExampleGuide, type Example } from "./ExampleGuide";
@@ -28,23 +30,24 @@ export function Timeline({record}:{record:Recording}) {
     onKeyDown={e=>{if(e.target!==e.currentTarget)return;
       if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();go(at+(e.key==="ArrowLeft"?-1:1))}}}>
     <div className="rx-head">
-      <strong>{record.source==="studio" ? (record.sql?"SQL teaching example":"Illustrative Python model") : record.sql?"SQL query replay":"Python execution replay"}</strong>
+      <strong>{record.source==="studio" ? (record.sql?"SQL teaching example":"Illustrative Python model") : record.sql?"SQL query replay":"Python replay"}</strong>
       <span>{record.sampled||run.some(s=>s.skipped)?"Sampled steps · ":""}{at+1} / {run.length}</span>
     </div>
+    <div className="rx-meter"><div style={{width: ((at+1)/run.length*100)+"%"}}/></div>
     <div className="rx-grid">
       <div className="rx-view">
-        <div className="rx-meta">{step.scope} {step.depth>0&&" · depth "+step.depth}</div>
+        <div className="rx-meta"><span className="change-key">Changed</span>{step.scope} {step.depth>0&&" · depth "+step.depth}</div>
         <div className="rx-state">
           {Object.entries(step.values).map(([k,v])=>
-            <div key={k} className="rx-var" data-changed={step.changed.includes(k)}>
+            <div key={k} className="rx-var" data-changed={at>0 && step.changed.includes(k)}>
               <strong>{k}</strong>
-              <Values name={k} value={v} previous={step.before[k]} code={step.code} state={step.values}/>
+              <Values name={k} value={v} previous={at ? step.before[k] : v} code={step.code} state={step.values}/>
             </div>)}
         </div>
         {at===last && <div className="rx-answer">✓ Matched output　<code>{display(record.answer)}</code></div>}
       </div>
       <div className="rx-path">
-        <div className="rx-meta">Execution order</div>
+        <div className="rx-meta">Execution order · select a step</div>
         {run.slice(Math.max(0,at-2),at+4).map((s,i)=>{
           const n=Math.max(0,at-2)+i;
           return <button key={n} onClick={()=>go(n)} aria-current={n===at?"step":undefined}>
@@ -54,10 +57,10 @@ export function Timeline({record}:{record:Recording}) {
     </div>
     <div className="rx-note" aria-live="polite">{describe(run,at,record)}</div>
     <div className="rx-controls">
-      <button onClick={()=>go(0)} aria-label="Restart replay">↺</button>
-      <button onClick={()=>go(at-1)} disabled={!at} aria-label="Previous operation">‹</button>
-      <button className="rx-play" onClick={()=>{if(at===last)set(0);play(!playing)}}>{playing?"Pause":at===last?"Replay":"▶ Play"}</button>
-      <button onClick={()=>go(at+1)} disabled={at===last} aria-label="Next operation">›</button>
+      <button onClick={()=>go(0)} aria-label="Restart replay"><RotateCcw size={16}/></button>
+      <button onClick={()=>go(at-1)} disabled={!at} aria-label="Previous operation"><ChevronLeft size={19}/></button>
+      <button className="rx-play" onClick={()=>{if(at===last)set(0);play(!playing)}}>{playing?<Pause size={15}/>:<Play size={15}/>} {playing?"Pause":at===last?"Replay":"Play"}</button>
+      <button onClick={()=>go(at+1)} disabled={at===last} aria-label="Next operation"><ChevronRight size={19}/></button>
       <input aria-label="Execution position" type="range" min={0} max={last} value={at} onChange={e=>go(+e.target.value)}/>
       <select aria-label="Replay speed" value={speed} onChange={e=>rate(+e.target.value)}>{[.5,1,1.5,2,4].map(n=><option key={n} value={n}>{n}×</option>)}</select>
     </div>
@@ -75,11 +78,11 @@ export function Execution({id}:{id:number}) {
 function StudyModes({id}:{id:number}) {
   const [guide,showGuide]=useState(!recordedIds.has(id));
   return <>
+    <Solutions id={id}/>
     {exampleIds.has(id)&&recordedIds.has(id)&&
-      <div role="group" aria-label="Study mode" className="mb-3 flex flex-wrap gap-2">
+      <div role="group" aria-label="Study mode" className="study-modes">
         {["Watch replay","Predict the output"].map((label,index)=>
           <button key={label} type="button" aria-pressed={guide===Boolean(index)}
-            className="rounded-lg border border-current px-4 py-2 text-sm aria-pressed:bg-[var(--accent-violet)] aria-pressed:text-white"
             onClick={()=>showGuide(Boolean(index))}>{label}</button>)}
       </div>}
     <RecordingView key={String(guide)} id={id} guide={guide}/>

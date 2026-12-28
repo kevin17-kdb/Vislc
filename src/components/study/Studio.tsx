@@ -52,8 +52,8 @@ function Player({ id, home = false }: { id: number; home?: boolean }) {
               <small>{i}</small>
               <b>{x}</b>
               <em>
-                {i === frame.left ? "L" : ""}
-                {i === frame.right ? "R" : ""}
+                {i === frame.left && i === frame.right ? "L R" :
+                  i === frame.left ? "L" : i === frame.right ? "R" : ""}
               </em>
             </div>
           ))}
