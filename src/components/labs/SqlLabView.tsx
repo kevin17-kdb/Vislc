@@ -20,6 +20,7 @@ import {
 } from "@/lib/sql/sqlVisualizers";
 import { MatrixGridRenderer } from "@/components/renderers/MatrixGridRenderer";
 import { TreeGraphRenderer } from "@/components/renderers/TreeGraphRenderer";
+import { ResultChart } from "@/components/learn/ResultChart";
 import { VizWorkspace } from "@/components/viz/VizWorkspace";
 
 type SqlTab =
@@ -262,6 +263,7 @@ export function SqlLabView() {
                     <span>{output.durationMs} ms</span>
                   </div>
 
+                  <ResultChart result={output}/>
                   {output.error ? (
                     <div className="rounded-xl bg-rose-400/15 border border-rose-400/40 p-3 text-xs font-mono text-[var(--accent-rose)]">
                       {output.error}

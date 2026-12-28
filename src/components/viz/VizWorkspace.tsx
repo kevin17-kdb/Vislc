@@ -20,6 +20,7 @@ import type {
   WorkspaceMode,
 } from "@/lib/viz/types";
 import { useVizStore } from "@/store/vizStore";
+import { TraceMap } from "@/components/learn/TraceMap";
 import { PlaybackBar } from "./PlaybackBar";
 import { VariableInspector } from "./VariableInspector";
 import { CodeSyncPanel } from "./CodeSyncPanel";
@@ -70,6 +71,7 @@ export function VizWorkspace<TState>({
 }: VizWorkspaceProps<TState>) {
   const {
     currentStep,
+    goToStep,
     learningMode,
     workspaceMode,
     showComparison,
@@ -288,6 +290,7 @@ export function VizWorkspace<TState>({
 
             {/* Docked Playback Controls */}
             <PlaybackBar embedded />
+            {workspaceMode !== "focus" && workspaceMode !== "practice" && <TraceMap key={primaryTrace.id} trace={primaryTrace} position={currentStep} jump={goToStep}/>}
           </div>
 
           {/* Subtle Key Takeaway Line Below Stage (Only in Understand/Explore mode) */}

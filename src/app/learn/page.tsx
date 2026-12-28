@@ -1,3 +1,4 @@
+import { LessonBench } from "@/components/learn/LessonBench";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
@@ -107,13 +108,14 @@ export default function LearnHubPage() {
             href="/roadmap"
             className="inline-flex items-center gap-1.5 text-sm text-[var(--accent-cyan)] hover:underline"
           >
-            View honest curriculum status <ArrowRight className="w-4 h-4" />
+            View roadmap <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
         <p className="text-[17px] text-[var(--text-secondary)] max-w-2xl leading-relaxed">
-          Pick any computer science subject below to interact with live simulations first — code stays secondary until the mental model clicks.
+          Change an input and follow each step. Open the full lab to explore more scenarios and inspect the code.
         </p>
       </header>
+      <LessonBench />
 
       <div className="space-y-10">
         {CURRICULUM_TRACKS.map((group) => (
