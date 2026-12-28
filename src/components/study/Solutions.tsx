@@ -3,10 +3,11 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { CodeXml, Copy, ChevronUp } from "lucide-react";
 import { library } from "@/lib/leetcode/library";
+import { extraSolutions } from "@/lib/leetcode/extraSolutions";
 import type { MultiLangSolution } from "@/lib/leetcode/types";
 
 const labels = {
-  sql: "SQL", python: "Python", cpp: "C++", java: "Java",
+  sql: "SQL", cpp: "C++", python: "Python", java: "Java",
   ts: "TypeScript", js: "JavaScript", cs: "C#", bash: "Bash",
 };
 type Language = keyof typeof labels;
@@ -37,7 +38,7 @@ export function Solutions({ id, drawer = false, local }: {
   const [data, setData] = useState<Reference>();
   const [retry, refresh] = useState(0);
   const [failed, fail] = useState(false);
-  const [open, expand] = useState(drawer);
+  const [open, expand] = useState(true);
   const preferred = useSyncExternalStore(subscribe, preference, () => "");
   useEffect(() => {
     const controller = new AbortController();
@@ -55,7 +56,7 @@ export function Solutions({ id, drawer = false, local }: {
   if (failed) return <div className="solution-bar">Solutions unavailable
     <button onClick={() => { fail(false); refresh(retry + 1); }}>Retry</button></div>;
   if (!data) return <div className="solution-bar">Loading solutions…</div>;
-  const code = {...data.code};
+  const code = {...extraSolutions[id], ...data.code};
   if (local && !code.sql) {
     if (/function |=>/.test(local.typescript)) code.ts = local.typescript;
     if (local.csharp.includes("{")) code.cs = local.csharp;
@@ -73,28 +74,34 @@ export function Solutions({ id, drawer = false, local }: {
       <strong><CodeXml size={18}/> Solution</strong>
       <div role="group" aria-label="Solution language">
         {languages.map(l => <button key={l} aria-pressed={lang === l}
-          aria-expanded={open && lang === l} onClick={() => { choose(l); expand(true); }}>
+          aria-expanded={open && lang === l} onClick={event => {
+            choose(l);
+            expand(true);
+            const panel = event.currentTarget.closest(".study-split");
+            if (panel && window.matchMedia("(max-width:960px)").matches)
+              panel.querySelector(".reference")?.scrollIntoView({block:"start"});
+          }}>
           {labels[l]}
         </button>)}
       </div>
       {open && !drawer && <button aria-label="Hide solution" onClick={() => expand(false)}><ChevronUp size={18}/></button>}
     </div>
     {open && <div className="reference">
-      <Code key={lang} text={code[lang]!}/>
+      <Code language={labels[lang]} key={lang} text={code[lang]!}/>
       <div className="credit">
         {data.code[lang] ? <><a href={url}>{source ? "Peng-Yu Chen · MIT" : "Doocs · CC BY-SA 4.0"}</a> · <a href="/solutions/NOTICE.txt">Credits</a></> : "Vislc"}
-        {" · Reference code may use a different approach from the replay."}
+        {" · The recording runs independently of this code."}
       </div>
     </div>}
   </section>;
 }
 
-function Code({text}: {text:string}) {
+function Code({text, language}: {text:string; language:string}) {
   const [status, setStatus] = useState("Copy");
-  const [wrap, setWrap] = useState(false);
+  const [wrap, setWrap] = useState(true);
   const lines = text.split("\n");
   return <>
-    <div className="code-tools">
+    <div className="code-tools"><strong>{language} solution</strong>
     <button className="copy-code" aria-pressed={wrap} onClick={() => setWrap(!wrap)}>Wrap lines</button>
     <button className="copy-code" onClick={async () => {
       try { await navigator.clipboard.writeText(text); setStatus("Copied"); }
@@ -103,6 +110,6 @@ function Code({text}: {text:string}) {
     </div>
     <pre data-wrap={wrap} tabIndex={0}><code>{lines.map((line,i) =>
       <span key={i} data-number={i+1}>{line.split(/(\b(?:class|def|public|private|return|if|else|elif|while|for|in|int|void|bool|long|new|const|var|static|SELECT|FROM|WHERE|JOIN)\b)/g)
-        .map((token,j) => j%2 ? <b key={j}>{token}</b> : token)}{i < lines.length-1 ? "\n" : ""}</span>)}</code></pre>
+        .map((token,j) => j%2 ? <b key={j}>{token}</b> : token)}{!wrap && i < lines.length-1 ? "\n" : ""}</span>)}</code></pre>
   </>;
 }

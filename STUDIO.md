@@ -22,8 +22,8 @@ Some replays use operation descriptions in place of source lines. Their line num
 
 ## Reference solutions
 
-Choose a language above a replay to open the reference implementation. The selection persists in browser storage when available. A recording always follows its original operations and can differ from the selected reference. Reference code is displayed as text and never evaluated by the player.
+Choose a language next to the walkthrough. C++ is the default when available. Expand the execution trace to inspect the recorded operations. The selection persists in browser storage when available. A recording always follows its original operations and can differ from the selected reference. Reference code is displayed as text and never evaluated by the player.
 
-Run `node scripts/check-solutions.mjs` for coverage and source checks. The bundled files contain 4,028 entries with code, including 3,608 with Python, C++ and Java. Missing references link to community solutions. This check does not compile or judge the submissions.
+Run `node scripts/check-solutions.mjs` for coverage and source checks. The bundled files and extraSolutions.ts contain 4,028 entries with code, including 3,610 with Python, C++ and Java. Missing references link to community solutions. This check does not compile or judge the submissions.
 
 To rebuild the batches, check out both source revisions in `public/solutions/NOTICE.txt`, then run `python scripts/pack-solutions.py /path/to/doocs/leetcode /path/to/walkccc/LeetCode`. Keep the revision links in Solutions.tsx in sync when updating the sources.

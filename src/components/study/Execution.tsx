@@ -13,7 +13,7 @@ import { ExampleGuide, type Example } from "./ExampleGuide";
 const exampleIds = new Set<number>(guided);
 export const recordedIds = new Set<number>(recordings);
 
-export function Timeline({record}:{record:Recording}) {
+export function Timeline({record,id}:{record:Recording;id:number}) {
   const run=useMemo(()=>frames(record),[record]);
   const [at,set]=useState(0);
   const [speed,rate]=useState(1);
@@ -30,11 +30,12 @@ export function Timeline({record}:{record:Recording}) {
     onKeyDown={e=>{if(e.target!==e.currentTarget)return;
       if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();go(at+(e.key==="ArrowLeft"?-1:1))}}}>
     <div className="rx-head">
-      <strong>{record.source==="studio" ? (record.sql?"SQL teaching example":"Illustrative Python model") : record.sql?"SQL query replay":"Python replay"}</strong>
+      <strong>{record.sql ? "Query walkthrough" : "Visual walkthrough"}</strong>
       <span>{record.sampled||run.some(s=>s.skipped)?"Sampled steps · ":""}{at+1} / {run.length}</span>
     </div>
     <div className="rx-meter"><div style={{width: ((at+1)/run.length*100)+"%"}}/></div>
-    <div className="rx-grid">
+    <div className="rx-grid study-split">
+      <div className="run-column">
       <div className="rx-view">
         <div className="rx-meta"><span className="change-key">Changed</span>{step.scope} {step.depth>0&&" · depth "+step.depth}</div>
         <div className="rx-state">
@@ -46,16 +47,7 @@ export function Timeline({record}:{record:Recording}) {
         </div>
         {at===last && <div className="rx-answer">✓ Matched output　<code>{display(record.answer)}</code></div>}
       </div>
-      <div className="rx-path">
-        <div className="rx-meta">Execution order · select a step</div>
-        {run.slice(Math.max(0,at-2),at+4).map((s,i)=>{
-          const n=Math.max(0,at-2)+i;
-          return <button key={n} onClick={()=>go(n)} aria-current={n===at?"step":undefined}>
-            <span>{s.line||"IN"}</span><code>{s.code}</code>
-          </button>})}
-      </div>
-    </div>
-    <div className="rx-note" aria-live="polite">{describe(run,at,record)}</div>
+    <div className="rx-note" aria-live="polite"><strong>{!at?"Input":at===last?"Output":step.skipped?"Jump":step.changed.length?"Update":"Step"}</strong> {describe(run,at,record)}</div>
     <div className="rx-controls">
       <button onClick={()=>go(0)} aria-label="Restart replay"><RotateCcw size={16}/></button>
       <button onClick={()=>go(at-1)} disabled={!at} aria-label="Previous operation"><ChevronLeft size={19}/></button>
@@ -64,7 +56,21 @@ export function Timeline({record}:{record:Recording}) {
       <input aria-label="Execution position" type="range" min={0} max={last} value={at} onChange={e=>go(+e.target.value)}/>
       <select aria-label="Replay speed" value={speed} onChange={e=>rate(+e.target.value)}>{[.5,1,1.5,2,4].map(n=><option key={n} value={n}>{n}×</option>)}</select>
     </div>
-    <footer>{record.sql?"Query plan and result rows. Row order may differ. ":""}One checked example · Highlights show changes. Index labels show matching positions. Long values may be shortened.{" "}
+      <details className="trace-details">
+        <summary>{record.sql ? "SQL query plan" : record.source==="observed" ? "Recorded operations" : "Python execution trace"}</summary>
+      <div className="rx-path">
+        <div className="rx-meta">Execution order · select a step</div>
+        {run.slice(Math.max(0,at-2),at+4).map((s,i)=>{
+          const n=Math.max(0,at-2)+i;
+          return <button key={n} onClick={()=>go(n)} aria-current={n===at?"step":undefined}>
+            <span>{s.line||"IN"}</span><code>{s.code}</code>
+          </button>})}
+      </div>
+      </details>
+      </div>
+      <Solutions id={id} drawer/>
+    </div>
+    <footer>{record.sql?"Query plan and result rows. Row order may differ. ":""}{record.source==="studio"?"Illustrative model. ":""}One recorded example. Long values may be shortened.{" "}
       {record.source==="observed" ? <a href="https://github.com/kamyu104/LeetCode-Solutions">Observed states · summarized operations</a> : record.source==="studio" ? "Vislc · illustrative algorithm on a fixed input" : <a href={record.source==="dataset"?"https://github.com/newfacade/LeetCodeDataset":"https://github.com/doocs/leetcode"}>{record.source==="dataset"?"LeetCodeDataset":"Doocs"}</a>}
       {" · "}<a href="/traces/NOTICE.txt">Sources and licenses</a>
     </footer>
@@ -78,7 +84,7 @@ export function Execution({id}:{id:number}) {
 function StudyModes({id}:{id:number}) {
   const [guide,showGuide]=useState(!recordedIds.has(id));
   return <>
-    <Solutions id={id}/>
+    {guide && <Solutions id={id}/>}
     {exampleIds.has(id)&&recordedIds.has(id)&&
       <div role="group" aria-label="Study mode" className="study-modes">
         {["Watch replay","Predict the output"].map((label,index)=>
@@ -107,6 +113,6 @@ function RecordingView({id,guide}:{id:number;guide:boolean}) {
   },[id,guide,retry]);
   if(!recordedIds.has(id)&&!exampleIds.has(id))return null;
   if(Array.isArray(record))return <ExampleGuide id={id} examples={record}/>;
-  if(failed)return <button onClick={()=>{fail(false);refresh(retry+1)}}>Replay unavailable · Retry</button>;
-  return record?<Timeline record={record}/>:<p>Loading visualization…</p>;
+  if(failed)return <><Solutions id={id}/><button onClick={()=>{fail(false);refresh(retry+1)}}>Replay unavailable · Retry</button></>;
+  return record?<Timeline id={id} record={record}/>:<p>Loading visualization…</p>;
 }

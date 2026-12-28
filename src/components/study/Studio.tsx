@@ -58,7 +58,10 @@ function Player({ id, home = false }: { id: number; home?: boolean }) {
             </div>
           ))}
         </div>
-        <code>{frame.state}</code>
+        <div className="window-stats">
+          <span>Window length <b>{Math.max(0, frame.right-frame.left+1)}</b></span>
+          {frame.state.split("    ").map(pair => <code key={pair}>{pair}</code>)}
+        </div>
       </div>
       <div className="vl-caption" aria-live="polite">
         <strong>{frame.title}</strong>

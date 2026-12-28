@@ -54,6 +54,6 @@ export function describe(run: ReturnType<typeof frames>, at: number, record: Rec
   if (next.depth > step.depth) return "Enter "+next.scope+" and follow its local variables.";
   if (next.depth < step.depth) return "Return to "+next.scope+" and resume the caller.";
   if (/^(if|elif|while|for)\b/.test(step.code))
-    return "Follow the condition. Execution continues at line "+next.line+".";
-  return "The visible values stay the same. Continue to line "+next.line+".";
+    return "Follow the condition. Execution continues at trace line "+next.line+".";
+  return "The visible values stay the same. Continue to trace line "+next.line+".";
 }
