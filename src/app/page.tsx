@@ -1,5 +1,4 @@
-import { HomeStudioClient } from "@/components/home/HomeStudioClient";
-
-export default function HomePage() {
-  return <HomeStudioClient />;
+import { Home } from "@/components/study/Studio";
+export default function Page() {
+  return <Home />;
 }
